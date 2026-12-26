@@ -46,7 +46,7 @@ const view = (D: any, L: Live | undefined, mode: Mode) => {
 const say = (m: Man, mode: Mode) => (mode === "good" ? (m.good === null ? "n/a" : pc(m.good)) : m.rating === null ? "n/a" : m.rating.toFixed(1));
 const chip = (m: Man, mode: Mode) => `<b class="rate ${mode === "good" ? (m.good === null ? "r0" : m.good < 0.15 ? "r1" : m.good < 0.25 ? "r2" : m.good < 0.35 ? "r3" : "r4") : band(m.rating)}">${say(m, mode)}</b>`;
 const STEPS: Record<Mode, readonly (readonly [string, string])[]> = { match: BANDS, average: BANDS, good: [["r1", "Under 15%"], ["r2", "15 to 25%"], ["r3", "25 to 35%"], ["r4", "35% or more"]] };
-const TOLD: Record<Mode, string> = { match: "Each man's rating at full time in the match played out on this page. One possible match: the next one would look different.", average: "The average over every simulated match. Good and bad days even out, so these numbers always lie close to 6.5. The range on the card below says more.", good: "The chance that he ends the match with a rating of 7 or better, if he plays." };
+const TOLD: Record<Mode, string> = { match: "Every player's rating at full time in the simulated match on this page. Another simulation would give other ratings.", average: "The average over every simulated match. Good and bad days even out, so these numbers always lie close to 6.5. The range on the card below says more.", good: "The chance that he ends the match with a rating of 7 or better, if he plays." };
 const face = (D: any, name: string) => { const s = D.photos[name]?.src; return s ? `<img src="${s}" alt="" width="40" height="46" loading="lazy">` : `<span class="none">${esc(initials(name))}</span>`; };
 
 /** From a poor match to a great one: the thin line holds nine matches in ten, the thick one the middle half. */
@@ -60,12 +60,12 @@ const card = (D: any, m: Man, mode: Mode, top: Man, won: Man | undefined) => {
   const crown = m === won ? "Man of the match in this simulated match" : m === top ? "Likeliest man of the match" : "";
   return `<div class="top">${face(D, m.player)}<div><h3>${esc(m.player)}</h3><p>${mark(m.side)}${esc(D[m.side].short)}, ${esc((p.position ?? "").toLowerCase())}</p>${crown ? `<p class="crown">${crown}</p>` : ""}</div>${chip(m, mode === "good" ? "average" : mode)}</div>
 <p class="answer"><b>${pc(m.best)}</b><span>chance to be man of the match</span></p>
-${r ? `<div><p class="lead">When he plays: ${r.p05.toFixed(1)} to ${r.p95.toFixed(1)} in nine matches out of ten${live && m.rating !== null ? `, ${m.rating.toFixed(1)} in this one` : ""}</p>${spread(r, live ? m.rating : null)}</div>` : ""}
+${r ? `<div><p class="lead">When he plays: ${r.p05.toFixed(1)} to ${r.p95.toFixed(1)} in nine out of ten matches${live && m.rating !== null ? `, ${m.rating.toFixed(1)} in this simulation` : ""}</p>${spread(r, live ? m.rating : null)}</div>` : ""}
 <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 };
 
 export const ratings = (D: any, L?: Live) => (D.players.home.some((p: any) => p.rating) ? `<div class="ratings" data-ratings>
-<div><div class="seg" role="group" aria-label="Which ratings">${([["match", "This match"], ["average", "Average"], ["good", "7 or better"]] as const).filter(([k]) => L || k !== "match").map(([k, l], i) => `<button data-of="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div><p class="fine" data-told aria-live="polite"></p></div>
+<div><div class="seg" role="group" aria-label="Which ratings">${([["match", "This simulation"], ["average", "Average"], ["good", "7 or better"]] as const).filter(([k]) => L || k !== "match").map(([k, l], i) => `<button data-of="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div><p class="fine" data-told aria-live="polite"></p></div>
 <div class="field" data-field></div>
 <div class="best"><div class="one" data-one aria-live="polite"></div><div data-race></div></div></div>` : "");
 

@@ -3,7 +3,7 @@ import { mark } from "./ink.ts";
 import { esc, pc } from "./text.ts";
 import { mulberry } from "./aim.ts";
 type Side = "home" | "away";
-const SIDES: Side[] = ["home", "away"], sum = (v: number[]) => v.reduce((a, b) => a + b, 0), n1 = (v: number) => v.toFixed(1), tip = (t: string) => `data-tip="${esc(t)}"`, whole = (p: number) => pc(p);
+const SIDES: Side[] = ["home", "away"], sum = (v: number[]) => v.reduce((a, b) => a + b, 0), n1 = (v: number) => v.toFixed(1), tip = (t: string) => `data-tip="${esc(t)}"`, whole = (p: number) => (p > 0 ? pc(p) : "out");
 
 /* ---------- data, made once when the page is built ---------- */
 export type Coming = { code: string; home: boolean; day: string };
@@ -28,7 +28,7 @@ export const kicksOf = (zones: Zone[], seed: number): Kick[] => {
     return { x, y, how, goal: z.goal, to: how === "direct" ? [105, 34 + (rand() - 0.5) * 6.4] : how === "cross" ? [94 + rand() * 7, 34 + (rand() - 0.5) * 13 + (34 - y) * 0.08] : [Math.min(104, x + (rand() - 0.35) * 9), Math.min(67, Math.max(1, y + (rand() - 0.5) * 12))] };
   }));
 };
-const HOW = { direct: "Struck at goal", cross: "Swung into the box", short: "Played short" } as const;
+const HOW = { direct: "Shot at goal", cross: "Crossed into the box", short: "Played short" } as const;
 export const kickMap = (D: any, side: Side) => {
   const W = 680, K = W / 68, DEEP = 47, PAD = 16, H = PAD + DEEP * K, list = kicksOf(D.dead[side].free_kicks, side === "home" ? 5 : 6), P = (x: number, y: number) => `${(y * K).toFixed(1)} ${(PAD + (105 - x) * K).toFixed(1)}`, box = (half: number, deep: number) => `<rect x="${W / 2 - half * K}" y="${PAD}" width="${half * 2 * K}" height="${deep * K}"/>`, rank = { short: 0, cross: 1, direct: 2 };
   const one = (k: Kick, i: number) => { const far = Math.round(Math.hypot(105 - k.x, 34 - k.y)), mx = (k.x + k.to[0]) / 2, my = (k.y + k.to[1]) / 2, bow = k.how === "cross" ? (k.y > 34 ? 1 : -1) * 4.2 : k.how === "direct" ? (k.y > 34 ? 1 : -1) * 1.4 : 0, len = Math.hypot(k.to[0] - k.x, k.to[1] - k.y) * K * 1.1; return `<g class="${k.how}" ${tip(`${HOW[k.how]}, from ${far} metres. A free kick from here ends in a goal ${pc(k.goal)} of the time`)} style="--l:${len.toFixed(0)};--i:${i}"><path class="fly" d="M${P(k.x, k.y)}Q${P(mx, my + bow)} ${P(k.to[0], k.to[1])}"/><circle cx="${(k.y * K).toFixed(1)}" cy="${(PAD + (105 - k.x) * K).toFixed(1)}" r="${k.how === "short" ? 3 : 4.5}"/></g>`; };
@@ -39,7 +39,7 @@ const KINDS = [["penalty", "Penalty"], ["direct free kick", "Free kick at goal"]
 const face = (D: any, player: string) => { const s = D.photos[player]?.src; return s ? `<img src="${s}" alt="" width="40" height="46" loading="lazy">` : `<span class="none">${esc(player.split(" ").map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join(""))}</span>`; };
 export const kickers = (D: any, side: Side) => {
   const all = D.dead[side].takers as { kind: string; player: string; p: number }[], d = D.dead[side].distance, z = D.dead[side].free_kicks as Zone[], times = (k: "direct" | "cross") => sum(z.map((q) => q.expected * q[k]));
-  return `<h3>${mark(side)}${esc(D[side].name)}</h3>${z.length ? `<p class="lead"><b>${n1(sum(z.map((q) => q.expected)))}</b> free kicks in the last 45 metres, <b>${times("direct").toFixed(2)}</b> struck at goal</p><p class="fine">Half of the strikes come from ${Math.round(d.p25)} to ${Math.round(d.p75)} metres, one in twenty from closer than ${Math.round(d.p05)}.</p>` : ""}
+  return `<h3>${mark(side)}${esc(D[side].name)}</h3>${z.length ? `<p class="lead"><b>${n1(sum(z.map((q) => q.expected)))}</b> free kicks in the last 45 metres, <b>${times("direct").toFixed(2)}</b> shot at goal</p><p class="fine">Half of those shots come from ${Math.round(d.p25)} to ${Math.round(d.p75)} metres, one in twenty from closer than ${Math.round(d.p05)}.</p>` : ""}
 <div class="who">${KINDS.map(([k, l]) => { const men = all.filter((t) => t.kind === k).toSorted((a, b) => b.p - a.p); return men.length ? `<div><h4>${l}</h4><ol>${men.slice(0, 3).map((t) => `<li>${face(D, t.player)}<span>${esc(t.player)}</span><b>${whole(t.p)}</b></li>`).join("")}</ol><p class="fine">Anyone else: ${pc(sum(men.slice(3).map((t) => t.p)))}</p></div>` : ""; }).join("")}</div>`;
 };
 export const freeKicks = (D: any) => {
@@ -54,9 +54,9 @@ export const wireKicks = (root: HTMLElement, D: any) => {
 
 /* ---------- who can play ---------- */
 const state = (m: Man) => (m.banned ? `Banned, ${m.banned} ${m.banned === 1 ? "match" : "matches"}` : m.status === "missing" ? `Missed ${m.missed} in a row` : m.status === "playing" ? "In the last squad" : "Not known");
-const move = (m: Man) => { const l = m.leaving, a = m.arriving; if (a) return `<b>Joins</b><span>${esc(a.status)}${a.from ? `, from ${esc(a.from)}` : ""}</span>`; if (!l) return "none"; return `<b>${pc(l.chance)}</b><span>${l.status === "estimated" ? "no news" : esc(l.status)}${l.to ? `, ${esc(l.to)}` : ""}</span>`; };
+const move = (m: Man) => { const l = m.leaving, a = m.arriving; if (a) return `<b>Joins</b><span>${esc(a.status)}${a.from ? `, from ${esc(a.from)}` : ""}</span>`; if (!l) return "no"; return `<b>${pc(l.chance)}</b><span>${l.status === "estimated" ? "no news" : esc(l.status)}${l.to ? `, ${esc(l.to)}` : ""}</span>`; };
 const LEVEL = [[0.25, "l1", "Under 25%"], [0.5, "l2", "25 to 50%"], [0.75, "l3", "50 to 75%"], [2, "l4", "Over 75%"]] as const, level = (v: number) => LEVEL.find(([most]) => v < most)![1];
-const rows = (D: any, s: Side, list: Man[]) => list.map((m) => { const plays = (D.players[s] as any[]).find((p) => p.player === m.player)?.plays as number | undefined; return `<tr><th scope="row"><div class="who-is">${face(D, m.player)}<p><b>${esc(m.player)}</b><span>${state(m)}</span></p></div></th><td class="plays">${plays === undefined ? "n/a" : whole(plays)}</td>${m.next.map((v, i) => `<td class="can ${level(v)}" ${tip(`${m.player}: ${pc(v)} likely to be available ${i ? `in match ${i + 1} from here` : "for this match"}`)}>${whole(v)}</td>`).join("")}<td class="move">${move(m)}</td></tr>`; }).join("");
+const rows = (D: any, s: Side, list: Man[]) => list.map((m) => { const plays = (D.players[s] as any[]).find((p) => p.player === m.player)?.plays as number | undefined; return `<tr><th scope="row"><div class="who-is">${face(D, m.player)}<p><b>${esc(m.player)}</b><span>${state(m)}</span></p></div></th><td class="plays">${whole(plays ?? 0)}</td>${m.next.map((v, i) => `<td class="can ${level(v)}" ${tip(`${m.player}: ${v > 0 ? `${pc(v)} chance to be available` : "not available"} ${i ? `${i} ${i === 1 ? "match" : "matches"} later` : "for this match"}`)}>${whole(v)}</td>`).join("")}<td class="move">${move(m)}</td></tr>`; }).join("");
 export const canPlay = (D: any) => SIDES.map((s) => {
   const q = D.squad[s] as { matches: Coming[]; men: Man[] }; if (!q.men.length) return ""; /* a man who has not been in a squad for months is news to nobody */ const old = (m: Man) => Number(!m.banned && m.status === "missing" && m.missed >= 14); const news = (m: Man) => !!m.banned || m.status === "missing" || (m.leaving && m.leaving.status !== "estimated") || !!m.arriving, sorted = q.men.toSorted((a, b) => (a.next[0] ?? 1) - (b.next[0] ?? 1)), first = sorted.filter(news).toSorted((a, b) => old(a) - old(b)).slice(0, 8), rest = sorted.filter((m) => !first.includes(m));
   const head = `<thead><tr><th scope="col"><span class="side">${mark(s)}${esc(D[s].short)}</span></th><th scope="col">Plays<span>this match</span></th>${q.matches.map((m, i) => `<th scope="col" ${tip(`${m.home ? "At home to" : "Away at"} ${m.code}, ${m.day}`)}>${esc(m.code)}<span>${i ? (m.home ? "home" : "away") : "now"}</span></th>`).join("")}<th scope="col">Leaves in January</th></tr></thead>`;

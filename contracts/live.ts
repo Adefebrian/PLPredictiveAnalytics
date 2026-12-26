@@ -65,7 +65,7 @@ export type LiveShifts = {
   fixtures: Record<string, { home: Shift; draw: Shift; away: Shift }>;
   /** By award id, then "club|name" of the candidate. */
   awards: Record<string, Record<string, Shift>>;
-  /** By play-off tie id, then club slug: reaching the tie, and winning it. */
+  /** By play-off tie id, then club slug: being in the tie on either side, and winning it. */
   bracket: Record<string, Record<string, { reach: Shift; win: Shift }>>;
 };
 

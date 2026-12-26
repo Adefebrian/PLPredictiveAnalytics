@@ -34,3 +34,10 @@ audit/results/
 # Built pages with everybody's photograph in them, and a recorded real match other people own
 docs/design/night/*.html
 scripts/checks/real.bin
+
+# Keys of the owner: never in the repository
+.claudflare
+.cloudflare
+.env
+.env.*
+.dev.vars

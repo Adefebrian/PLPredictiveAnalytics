@@ -8,14 +8,14 @@ import gsap from "gsap";
 import { club, inLeague } from "../lib/data.ts";
 import { clamp, ease, h, mix, reduced, text } from "../lib/dom.ts";
 import { chance, DOES, list, ordinal, plain, prob, sentence } from "../lib/format.ts";
-import { change, gap, means, ofClub } from "../lib/live.ts";
+import { about, change, gap, means, ofClub, there } from "../lib/live.ts";
 import type { ClubEvent } from "../../../contracts/live.ts";
 import { crest, quote, seg, slip, wipe } from "../ui/parts.ts";
 import { href } from "../season/run.ts";
 import type { Shared, View } from "./index.ts";
 import { ASKS, BRIEF, createTable, EVENT, eventOf, LEAST, rowH, rowX, scaleOf, TITLE, type Ask, type Table } from "./table.ts";
 import { L } from "./pitch.ts";
-import { bothTables } from "./view-tables.ts";
+import { bothTables, sure } from "./view-tables.ts";
 import type { Pose } from "./world.ts";
 import { plainBadges } from "../lib/marks.ts";
 
@@ -32,14 +32,18 @@ export async function seasonView(s: Shared): Promise<View> {
 
   /* ---------- page ---------- */
   const tinyNote = h("p", null);
-  const left = season.season.clubs.reduce((a, c) => a + (c.competition === "Premier League" ? 38 : 46) - c.now.played, 0) / 2, own = h("select", { onchange: () => { const c = own.value || null; wayA.href = href({ mode: "walk", club: c }); wayB.href = href({ mode: "end", club: c }); text(wayA.querySelector("small")!, c ? `Only the matches of ${club(c).short_name} stop the clock` : `${Math.round(left)} matches in date order, both leagues`); } }, h("option", { value: "" }, "All clubs"), (["Premier League", "Championship"] as const).map((l) => h("optgroup", { label: l }, inLeague(season, l).map((c) => h("option", { value: c.slug }, club(c.slug).name))))) as HTMLSelectElement;
-  const wayA = h("a", { class: "btn solid", href: "/season/walk" }, h("b", null, "Match by match"), h("small", null, `${Math.round(left)} matches in date order, both leagues`)) as HTMLAnchorElement, wayB = h("a", { class: "btn", href: "/season/end" }, h("b", null, "Straight to the end"), h("small", null, "Final tables, play-offs, top scorers")) as HTMLAnchorElement;
+  const left = Math.round(season.season.clubs.reduce((a, c) => a + (c.competition === "Premier League" ? 38 : 46) - c.now.played, 0) / 2).toLocaleString("en-GB");
+  const way = (to: string, name: string, more: string, solid = false) => h("a", { class: solid ? "btn solid" : "btn", href: to }, h("b", null, name), h("small", null, more)) as HTMLAnchorElement;
+  const toClub = way("/club", "One club", "Pick from all 44"), wayA = way("/season/walk", "Match by match", `${left} matches`), wayB = way("/season/end", "Skip to the end", "How it finishes");
+  /** The club chosen at the top goes along. */
+  const steer = () => { const c = s.club; wayA.href = href({ mode: "walk", club: c }); wayB.href = href({ mode: "end", club: c }); toClub.href = c ? `/club/${c}` : "/club"; text(toClub.querySelector("b")!, c ? club(c).short_name : "One club"); text(toClub.querySelector("small")!, c ? "Its whole season" : "Pick from all 44"); };
   const hero = h("section", { class: "beat hero", "data-motion-moment": "" }, h("div", { class: "first" },
     h("div", { class: "say" },
-      h("h1", null, `${club(lead.slug).name} win the league in ${prob(lead.events.title)} of ${sims} simulated seasons`),
-      h("p", null, `Each ${mark} covers as much ground as its club's chance of the title.`)),
-    h("section", { class: "choose panel cut", "aria-labelledby": "way" }, h("h2", { id: "way" }, "Now watch one season happen"),
-      h("div", { class: "two" }, wayA, wayB), h("label", { class: "own" }, h("span", null, "Follow one club"), own), h("p", { class: "fine" }, "One possible season, not the forecast. The bar at the top changes the way at any time."))));
+      h("h1", null, `${club(lead.slug).name} have a ${prob(lead.events.title)} chance of winning the Premier League`),
+      h("p", null, `Premier League and Championship 2026/27, forecast from ${sims} simulated seasons. The bigger the ${mark}, the bigger the chance of the title.`)),
+    h("section", { class: "choose panel cut", "aria-label": "Where to start", onpointerover: steer, onclick: steer },
+      h("h2", null, "See the forecast"), h("div", { class: "three" }, way("/tables", "Forecast tables", "Where every club ends", true), way("/fixtures", "Fixtures", `${left} matches to play`), toClub),
+      h("h2", { class: "or" }, "Or watch one simulated season", h("small", null, "An example, not the forecast")), h("div", { class: "two" }, wayA, wayB))));
   const small = h("section", { class: "beat small" },
     h("div", { class: "say cut" },
       h("h2", null, h("mark", null, club(last.slug).name)), h("p", { class: "huge" }, prob(last.events.title)),
@@ -56,15 +60,28 @@ export async function seasonView(s: Shared): Promise<View> {
   const says = h("div", { class: "says" }), dock = h("section", { class: "dock cut", "aria-label": "Season controls" }, says, h("div", { class: "tools" }, h("div", { class: "grp" }, play, h("label", { class: "week" }, when, slider)), asks, full));
   const tail = h("section", { class: "after" },
     h("div", { class: "wrap" },
-      h("h2", null, "What happens next"),
+      h("h2", null, "More to see"),
       h("div", { class: "ways" },
-        h("a", { href: "/fixtures" }, h("strong", null, "Watch a match"), h("span", null, "One sampled match in 3D or 2D, with a full forecast report")),
+        h("a", { href: "/fixtures" }, h("strong", null, "Watch a match"), h("span", null, "One simulated match in 3D or 2D, and its forecast")),
         h("a", { href: "/play-offs" }, h("strong", null, "The play-offs"), h("span", null, "Six clubs, one place in the Premier League")),
-        h("a", { href: "/club" }, h("strong", null, "Follow one club"), h("span", null, "Points, places, fixtures and players for any of the 44"))),
-      h("h3", null, "What this model leaves out"),
-      h("ul", { class: "limits" }, season.season.limits.map((l) => h("li", null, l))),
-      h("p", { class: "fine" }, `Model ${season.season.model}, ${sims} simulated seasons, results up to ${new Date(season.season.data_through).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. `, h("a", { href: "/credits" }, "Sources and credits"))));
+        h("a", { href: "/awards" }, h("strong", null, "The awards"), h("span", null, "Top scorer, most assists and player of the season"))),
+      h("h2", { class: "next" }, "How far to trust it"),
+      h("ul", { class: "mind" }, minds().map((l) => h("li", null, l))),
+      h("details", { class: "how" }, h("summary", null, `Read all ${season.season.limits.length} technical notes`), h("ul", { class: "limits" }, season.season.limits.map((l) => h("li", null, l)))),
+      h("p", { class: "fine" }, `Model ${season.season.model}, ${sims} simulated seasons, results up to ${new Date(season.season.data_through).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. `, there() ? [h("a", { href: "/record" }, "Track record"), ", "] : null, h("a", { href: "/credits" }, "sources and credits"), ".")));
 
+  /** The few things a reader has to know, in plain words. Every figure is read from the forecast; a note that is not in it is not said. */
+  function minds(): string[] {
+    const [P, C] = [sure(pl), sure(ch)], held = season.season.limits.map((l) => /held ([\d.]+%) of the time in the Premier League \((\d+) seasons\) and ([\d.]+%) in the Championship \((\d+) seasons\)/.exec(l)).find(Boolean), has = (r: RegExp) => season.season.limits.some((l) => r.test(l));
+    return [
+      `A chance is a share: ${prob(lead.events.title)} means it happened in that share of ${sims} simulated seasons. It is not a promise.`,
+      `Exact places are hard to call. In the Premier League a club ends exactly in its likeliest place in ${chance(P.exact)} of seasons, and at most one place away in ${chance(P.near)}. In the Championship: ${chance(C.exact)} and ${chance(C.near)}.`,
+      held ? `Tested on past seasons: the points range that should be right nine times in ten was right ${held[1]} of the time in the Premier League (${held[2]} seasons) and ${held[3]} in the Championship (${held[4]} seasons).` : "",
+      has(/closing odds were better at results/) ? "Bookmakers' closing odds were better than an earlier version of this model at calling single matches." : "",
+      has(/no licensed injury feed/) && has(/cups are not simulated/) ? "It has no live injury news, and it does not simulate the cups." : "",
+      about(),
+    ].filter(Boolean);
+  }
   function setAsk(a: Ask) { table?.ask(a); labels(); tell(); }
   function choose(slug: string | null) { table?.pick(slug); rowLinks.forEach((b, i) => b.setAttribute("aria-pressed", String([...pl, ...ch][i]!.slug === slug))); tell(); if (slug) { const m = says.querySelector("mark"); if (m) slip(m as HTMLElement); wipe([dock]); } }
   function labels() { rowLinks.forEach((el, i) => { const c = [...pl, ...ch][i]!; el.setAttribute("aria-label", `${club(c.slug).name}, ${table ? ASKS[table.now.ask].label : "Champions"}: ${prob(eventOf(c, table?.now.ask ?? "top"))}. Show where its seasons end`); el.dataset.tip = sentence(club(c.slug).name, DOES[EVENT(table?.now.ask ?? "top", c.competition === "Premier League")]!, eventOf(c, table?.now.ask ?? "top"), season.season.simulations); }); }
@@ -82,7 +99,7 @@ export async function seasonView(s: Shared): Promise<View> {
   function setWeek(v: number) {
     const next = v > W1; slider.value = String(Math.round(v));
     // the two leagues do not play the same number of matchweeks, so the slider names a day
-    const w = season.weeks.find((q) => q.week === Math.round(v)); text(when, v <= W0 ? "Today" : next ? "Next season" : v >= W1 || !w ? "Final day" : `By ${new Date(w.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })}`);
+    const w = season.weeks.find((q) => q.week === Math.round(v)); text(when, v <= W0 ? "Now" : next ? "Next season" : v >= W1 || !w ? "Final day" : `By ${new Date(w.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })}`);
     slider.setAttribute("aria-valuetext", v <= W0 || next || v >= W1 || !w ? when.textContent! : `${when.textContent}: matchweek ${w.week} in the Premier League, ${w.championship} in the Championship`);
     table?.week(Math.min(v, W1), next ? 1 : 0);
     if (next !== was) { was = next; tell(); }
@@ -144,12 +161,12 @@ export async function seasonView(s: Shared): Promise<View> {
     // the titles stand over the first row that is in view, whose edges are where the camera puts them
     const y0 = heads.getBoundingClientRect().bottom, r = [...table.rows].sort((a, b) => a.x - b.x).find((q) => world.project(q.x - q.h / 2, 0, z0).y > y0 - 6); if (!r) return; const small = innerWidth <= 700;
     const e = table.edges(), at = (m: number) => world.project(r.x - r.h / 2, 0, z0 - m).x, one = r.to < 20 ? 0 : 1, last = slider.valueAsNumber > W1; heads.style.setProperty("--l", `${small ? 8 : at(0).toFixed(0)}px`); heads.style.setProperty("--p", `${at(e.points).toFixed(0)}px`); heads.style.setProperty("--c", `${at(e.chance).toFixed(0)}px`);
-    text(league, last ? (one ? "Championship next season" : "Premier League next season") : one ? "Championship" : "Premier League"); points.hidden = !e.points; text(points, slider.valueAsNumber <= W0 ? "Points today" : slider.valueAsNumber >= W1 ? "Final points" : small ? when.textContent!.replace("By", "Points") : `Points b${when.textContent!.slice(1)}`); text(chances, last ? "What changes" : table.now.pick ? `${club(table.now.pick)[small ? "code" : "short_name"]} end here` : (small ? BRIEF : TITLE)[table.now.ask][one]);
+    text(league, last ? (one ? "Championship next season" : "Premier League next season") : one ? "Championship" : "Premier League"); points.hidden = !e.points; text(points, slider.valueAsNumber <= W0 ? "Points now" : slider.valueAsNumber >= W1 ? "Final points" : small ? when.textContent!.replace("By", "Points") : `Points b${when.textContent!.slice(1)}`); text(chances, last ? "What changes" : table.now.pick ? `${club(table.now.pick)[small ? "code" : "short_name"]} end here` : (small ? BRIEF : TITLE)[table.now.ask][one]);
   };
 
   return {
     enter: async () => {
-      if (on) return; on = true;
+      if (on) return; on = true; steer();
       document.body.dataset.view = "season";
       if (!world) { s.app.append(hero, h("section", { class: "page tables flat" }, h("div", { class: "wrap" }, bothTables(season))), tail); document.body.classList.add("ready"); return; }
       s.app.append(hero, small, field, tail, dock, heads);

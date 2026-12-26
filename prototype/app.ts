@@ -55,8 +55,10 @@ const data = (c: Context, value: unknown) => value == null
 app.use("/api/*", async (c, next) => { const B = await base(), M = c.req.query("forecast") === "live" ? await live(B) : B; if (!M) return c.json({ error: "there is no live forecast now" }, 404); c.set("M", M); await next(); c.header("x-forecast", M.mark()); c.header("x-code", version()); });
 /** The results the live forecast counts and the base does not, read from the two folders themselves. Newest first. */
 const since = async (B: Model, L: Model) => { const [b, l] = await Promise.all([B.F.fixtures(), L.F.fixtures()]), had = new Set(b.filter((f) => f.score).map((f) => f.id)); return l.filter((f) => f.score && !had.has(f.id)).map(({ id, home, away, score, kickoff_utc }) => ({ id, home, away, score: score!, kickoff_utc })).sort((x, y) => y.kickoff_utc.localeCompare(x.kickoff_utc)); };
-app.get("/api/live", async (c) => { const B = await base(), L = await live(B); return data(c, L && { ...L.state, since: await since(B, L) }); });
-app.get("/api/live/record", async (c) => { const B = await base(), L = await live(B); return data(c, L && { state: { ...L.state, since: await since(B, L) }, record: await json<LiveRecord[]>(join(L.dir, "record.json"), []) }); });
+/** What the reader is told about the two: the state of the live one, the results since, and the day the base stops at. */
+const tell = async (B: Model, L: NonNullable<Awaited<ReturnType<typeof live>>>) => ({ ...L.state, since: await since(B, L), through: (await B.F.season()).data_through });
+app.get("/api/live", async (c) => { const B = await base(), L = await live(B); return data(c, L && (await tell(B, L))); });
+app.get("/api/live/record", async (c) => { const B = await base(), L = await live(B); return data(c, L && { state: await tell(B, L), record: await json<LiveRecord[]>(join(L.dir, "record.json"), []) }); });
 app.get("/api/season", async (c) => {
   const F = c.var.M.F, [season, clubs, bracket, fixtures] = await Promise.all([F.season(), F.clubs(), F.bracket(), F.fixtures()]);
   return data(c, { season, clubs, bracket, weeks: calendar(fixtures) });
@@ -182,7 +184,7 @@ const html = async (p: Page, body: string | null) => {
     .replace("{{body}}", () => body ?? `<noscript><p>This forecast needs JavaScript.</p></noscript>`).replace("{{script}}", body == null ? `<script type="module" src="/main.js"></script>` : "").replace("<body ", body == null ? "<body " : `<body class="ready" `);
 };
 /** An address that leads nowhere gets the site's own page, without a script, so it can never be blank. */
-const nowhere = () => html({ title: "No such page", about: "There is nothing at this address.", still: "ground", path: "/404", night: false }, `<header class="site"><a class="brand" href="/">Season forecast</a><nav aria-label="Sections">${[["/", "Season"], ["/tables", "Tables"], ["/fixtures", "Fixtures"], ["/club", "Clubs"], ["/awards", "Awards"]].map(([u, l]) => `<a href="${u}">${l}</a>`).join("")}</nav></header><main><section class="page nowhere"><div class="wrap"><h1>There is nothing at this address</h1><p class="lede">The page may have moved, or the address has a typing mistake in it. The forecast is all here:</p><p><a class="btn" href="/">Season forecast</a></p></div></section></main><footer class="foot">${FOOTER} <a href="/credits">All sources and credits</a></footer>`);
+const nowhere = () => html({ title: "No such page", about: "There is nothing at this address.", still: "ground", path: "/404", night: false }, `<header class="site"><a class="brand" href="/">Season forecast</a><nav aria-label="Sections">${[["/", "Home"], ["/tables", "Tables"], ["/fixtures", "Fixtures"], ["/club", "Clubs"], ["/awards", "Awards"]].map(([u, l]) => `<a href="${u}">${l}</a>`).join("")}</nav></header><main><section class="page nowhere"><div class="wrap"><h1>There is nothing at this address</h1><p class="lede">The page may have moved, or there is a typing mistake in the address.</p><p><a class="btn" href="/">Go to the forecast</a></p></div></section></main><footer class="foot">${FOOTER} <a href="/credits">All sources and credits</a></footer>`);
 app.get("/season", (c) => c.redirect("/season/walk", 301));
 app.get("*", async (c) => {
   let path: string; try { path = decodeURIComponent(new URL(c.req.url).pathname); } catch { path = "/404"; }

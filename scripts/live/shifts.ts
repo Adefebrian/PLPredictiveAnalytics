@@ -38,10 +38,12 @@ export function shifts(base: Folder, live: Folder): LiveShifts {
     out.awards[w.id] = Object.fromEntries(w.candidates.map((c) => [`${c.club}|${c.name}`, shift(b.get(`${c.club}|${c.name}`) ?? 0, c.p)]));
   }
   for (const t of live.bracket.ties) {
-    const b = new Map(base.bracket.ties.find((x) => x.id === t.id)?.sides.flat().map((q) => [q.club, q]));
+    // A club can reach a tie on either side, never on both in one season: its chance to be in the tie is the sum.
+    const whole = (sides: typeof t.sides | undefined) => { const m = new Map<string, { reach: number; win: number }>(); for (const q of sides?.flat() ?? []) { const x = m.get(q.club); m.set(q.club, { reach: (x?.reach ?? 0) + q.reach, win: (x?.win ?? 0) + q.win }); } return m; };
+    const b = whole(base.bracket.ties.find((x) => x.id === t.id)?.sides);
     // Small play-off chances come from few weighted seasons and carry more noise than their size says.
     const tie = (x: number, y: number) => clear(x, y, n) && Math.abs(x - y) > 0.003;
-    out.bracket[t.id] = Object.fromEntries(t.sides.flat().map((q) => [q.club, { reach: shift(b.get(q.club)?.reach ?? 0, q.reach, tie), win: shift(b.get(q.club)?.win ?? 0, q.win, tie) }]));
+    out.bracket[t.id] = Object.fromEntries([...whole(t.sides)].map(([slug, q]) => [slug, { reach: shift(b.get(slug)?.reach ?? 0, q.reach, tie), win: shift(b.get(slug)?.win ?? 0, q.win, tie) }]));
   }
   return out;
 }

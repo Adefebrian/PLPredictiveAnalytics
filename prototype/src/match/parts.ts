@@ -12,7 +12,7 @@ export type Side = (typeof SIDES)[number];
 /** What is counted on both sides, and how a count is written. `run`: only the match played out on the pitch can tell. */
 export const STATS: { label: string; write: (v: number) => string; run?: true }[] = [
   { label: "Possession", write: (v) => `${v.toFixed(0)}%`, run: true }, { label: "Touches", write: String, run: true }, { label: "Shots", write: String }, { label: "On target", write: String }, { label: "Expected goals", write: (v) => v.toFixed(2) },
-  { label: "Corners", write: String }, { label: "Take-ons won", write: String, run: true }, { label: "Offsides", write: String }, { label: "Fouls", write: String }, { label: "Yellow cards", write: String }, { label: "Red cards", write: String }];
+  { label: "Corners", write: String }, { label: "Dribbles won", write: String, run: true }, { label: "Offsides", write: String }, { label: "Fouls", write: String }, { label: "Yellow cards", write: String }, { label: "Red cards", write: String }];
 
 /** Three thin lines, one per result, over the minutes; goals and cards sit where they happen. */
 export const course = (D: Pick<Screen, "tl">) => {
@@ -27,6 +27,6 @@ export const shapeAt = (D: Pick<Screen, "forms">, k: 0 | 1, minute: number) => D
 export const PLAYING = "M6 4h4v16H6zM14 4h4v16h-4z", PAUSED = "M6 3l15 9-15 9z";
 export const playButton = `<button type="button" class="play" id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="icon" d="${PLAYING}"/></svg></button>`;
 /** What this page is and is not, on every way to see a match. */
-export const note = (say: string) => `<p class="fine note"><strong>One possible match, not a result.</strong> ${esc(say)} Lines: chance of each result. ${FOOTER} <a href="/credits">Sources and credits</a>${sourceLogo()}</p>`;
+export const note = (say: string) => `<p class="fine note"><strong>One simulated match, not a result.</strong> ${esc(say)} The lines show the chance of each result. ${FOOTER} <a href="/credits">Sources and credits</a>${sourceLogo()}</p>`;
 /** After the whistle there is no chance left to give, only what happened: home, draw and away for a defeat, a draw and a win of the home side. */
 export const ENDS = [["lost", "no", "won"], ["no", "yes", "no"], ["won", "no", "lost"]] as const;

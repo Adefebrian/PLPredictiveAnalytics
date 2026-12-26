@@ -11,7 +11,9 @@ import { mkdirSync } from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
 import { plain } from "../src/lib/where.ts";
 
-const at = process.env.URL ?? "http://localhost:3417", shots = process.env.SHOTS, widths = (process.argv[2] ?? "1440,390").split(",").map(Number), files = /<meta name="files" content="([^"]+)">/.exec(await (await fetch(at)).text())?.[1], get = async (p: string) => (await fetch(at + (files ? `${files}/${plain(p)}` : p))).json(); // the published site answers from files
+const at = process.env.URL ?? "http://localhost:3417", shots = process.env.SHOTS, widths = (process.argv[2] ?? "1440,390").split(",").map(Number), home = await (await fetch(at)).text(), files = /<meta name="files" content="([^"]+)">/.exec(home)?.[1], live = /<meta name="live-forecast"/.test(home), base = process.env.FORECAST === "base",
+  now = files && live && !base ? ((await (await fetch(at + "/live/now.json")).json().catch(() => null)) as { stamp: string } | null) : null, // a page opens with the latest forecast, so its matches are the ones to open; FORECAST=base checks the original
+  get = async (p: string) => (await fetch(at + (now ? `/live/${now.stamp}/${plain(p, true).replace(/^live\//, "")}` : files ? `${files}/${plain(p)}` : live && !base ? `${p}?forecast=live` : p))).json(); // the published site answers from files
 type Listed = { id: string; competition: string; home: string; kickoff_utc: string; p: unknown };
 const fixtures = ((await get("/api/fixtures")) as Listed[]).filter((f) => f.p).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc)), first = (league: string) => fixtures.find((f) => f.competition === league)!;
 const ids = process.argv[3]?.split(","), games = ids ? ids.map((id) => fixtures.find((f) => f.id === id)!) : [first("Premier League"), first("Championship")], walk = (await get("/api/walk/2")) as { matches: { id: string; c: number; h: string }[] };
@@ -23,7 +25,7 @@ const heads = new Map<string, string>();
 /** Every heading from the first picture to the last list, then every button on the page once. */
 const analysis = (id: string): Use => async (p) => {
   await p.evaluate(async () => { for (const b of [...document.querySelectorAll<HTMLButtonElement>(".page button")].slice(0, 150)) { b.click(); await new Promise((r) => setTimeout(r, 8)); } });
-  const h = await p.evaluate(() => [...document.querySelectorAll("h2")].map((e) => e.textContent!.trim())), from = h.indexOf("If they played it 100 times"), to = h.indexOf("What this cannot know");
+  const h = await p.evaluate(() => [...document.querySelectorAll("h2")].map((e) => e.textContent!.trim())), from = h.indexOf("If they played it 100 times"), to = h.indexOf("What this forecast cannot know");
   heads.set(id, h.slice(Math.max(0, from)).join(" / ")); return from < 0 || to < from ? [`headings: ${h.join(" / ") || "none"}`] : [];
 };
 /** Three moments of the match, then every tab of the side panel and every man in its list. */
@@ -59,7 +61,7 @@ const moves = async (p: Page, name: string, clip: { x: number; y: number; width:
 /** The upper rows of the table, clear of the dock. */
 const upper = (p: Page) => p.evaluate(() => { const r = document.querySelector(".grassbox")!.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, 300) }; });
 const steps: Use = async (p) => {
-  const bad: string[] = []; await wait(2.5); for (const name of ["Relegation", "Top four", "Champions", "Championship", "Relegation", "Promoted", "Next match day", "To the end"]) bad.push(...(await moves(p, name, await upper(p))));
+  const bad: string[] = []; await wait(2.5); for (const name of ["Relegation", "Top four", "Champions", "Championship", "Relegation", "Promoted", "Next day", "Skip to the end"]) bad.push(...(await moves(p, name, await upper(p))));
   await press(p, "Premier League"); await press(p, "Next match"); return bad;
 };
 const onOneClub = (up: string): Use => async (p) => { await wait(2.5); return [...(await moves(p, "Relegation", await upper(p))), ...(await moves(p, up, await upper(p)))]; };
@@ -76,18 +78,25 @@ const tables: Use = async (p) => p.evaluate(async () => {
   for (const b of [...document.querySelectorAll<HTMLElement>(".pickbar .seg button")]) { if (!b.offsetParent) continue; b.click(); await new Promise((r) => setTimeout(r, 80)); if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push(`${b.textContent}: wider than the screen`); }
   const odd = [...document.querySelectorAll(".ftab td")].map((e) => e.textContent!.trim()).filter((t) => /^0(\.0)?%$|1 in /.test(t)); if (odd.length) bad.push(`a chance reads ${odd[0]}`); return bad;
 });
-/** To play, played and all, then one club: the counts must add up. */
+/** Forecasts, real results and all, then one club: the counts must add up. */
 const list: Use = async (p) => p.evaluate(async () => {
   const bad: string[] = [], count = () => document.querySelectorAll(".match").length, press = async (t: string) => { [...document.querySelectorAll<HTMLElement>(".pickbar .seg button")].find((b) => b.textContent === t)!.click(); await new Promise((r) => setTimeout(r, 200)); return count(); };
-  const v = [await press("To play"), await press("Played"), await press("All")]; if (v[0]! + v[1]! !== v[2]! || v[2] !== 932) bad.push(`matches: ${v.join(", ")}`);
-  const s = document.querySelector<HTMLSelectElement>(".pickbar select")!; s.value = "hull-city"; s.dispatchEvent(new Event("change")); await new Promise((r) => setTimeout(r, 200)); if (count() !== 38) bad.push(`Hull City: ${count()} matches`); return bad;
+  const v = [await press("Forecasts"), await press("Real results"), await press("All")]; if (v[0]! + v[1]! !== v[2]! || v[2] !== 932) bad.push(`matches: ${v.join(", ")}`);
+  const s = document.querySelector<HTMLSelectElement>(".follow select")!; s.value = "hull-city"; s.dispatchEvent(new Event("change")); await new Promise((r) => setTimeout(r, 1200)); if (count() !== 38) bad.push(`Hull City: ${count()} matches`); return bad;
 });
+/** A club chosen at the top stays chosen on every page after it, and the page is about it where it can be. */
+const followed: Use = async (p) => {
+  const bad: string[] = [], at = () => p.evaluate(() => ({ club: document.querySelector<HTMLSelectElement>(".follow select")!.value, path: location.pathname + location.search }));
+  await p.evaluate(() => { const s = document.querySelector<HTMLSelectElement>(".follow select")!; s.value = "leeds-united"; s.dispatchEvent(new Event("change")); }); await wait(1); if (!(await p.evaluate(() => document.querySelector("tr.me")?.getAttribute("data-club") === "leeds-united"))) bad.push("the club does not stand out in the table");
+  for (const to of ["/fixtures", "/awards", "/", "/club", "/tables", "/season/walk"]) { await p.evaluate((to) => { const a = [...document.querySelectorAll<HTMLAnchorElement>("header.site nav a")].find((x) => x.getAttribute("href")!.split("?")[0] === to); a?.click(); }, to); await wait(2.5); const v = await at(); if (v.club !== "leeds-united") bad.push(`${to}: shows ${v.club || "all clubs"}`); if (!v.path.startsWith(to)) bad.push(`${to}: came to ${v.path}`); if (to === "/season/walk" && !v.path.includes("club=leeds-united")) bad.push(`the simulation is not about the club: ${v.path}`); }
+  await p.evaluate(() => { const s = document.querySelector<HTMLSelectElement>(".follow select")!; s.value = ""; s.dispatchEvent(new Event("change")); }); await wait(2); const v = await at(); if (v.club || v.path.includes("club=")) bad.push(`all clubs: ${v.path}`); return bad;
+};
 
 const pages: [string, string, Use?][] = [];
 for (const g of games) { const league = g.competition === "Championship" ? "Ch" : "PL"; pages.push([`${league} 3D`, `/match/${g.id}`, panel], [`${league} 2D`, `/match/${g.id}?view=2d`, panel], [`${league} analysis`, `/match/${g.id}?view=report`, analysis(g.id)], [`${league} bodycam`, `/match/${g.id}`, bodycam]); }
 if (!ids) {
   for (const [league, c] of [["PL", 0], ["Ch", 1]] as const) { const m = walk.matches.find((x) => x.c === c)!, q = `?season=2&club=${m.h}`; pages.push([`${league} in a season`, `/match/${m.id}${q}`, panel], [`${league} its analysis`, `/match/${m.id}${q}&view=report`, analysis(`${m.id} in a season`)], [`${league} club`, `/club/${m.h}`, players], [`${league} walk of a club`, `/season/walk${q}`, onOneClub(c ? "Promoted" : "Top four")]); }
-  pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
+  pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["one club", "/tables", followed], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
 }
 
 const only = process.env.ONLY; if (only) pages.splice(0, pages.length, ...pages.filter(([n]) => (only.startsWith("!") ? !only.slice(1).split("|").some((x) => n.includes(x)) : n.includes(only))));
