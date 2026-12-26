@@ -206,3 +206,5 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 - Public check: 491 of 491 carry their movement, four picked at random opened in 3 to 7 s. Pack `20261226T185046Z-fbe3a32a76`.
 - Trial on GitHub (branch deleted again): the Linux build has the same code mark `17n3hadxgqutm`, the engine builds there in 2 min 53 s. Its maths differ in the last digit, which is why the pool goes by match and not by content.
 - Still worked out on the visitor's device: "Simulate again" (drawing 1 has 3 of 491, drawing 2 none) and most matches inside a simulated season. To prepare drawing 1: `bun .built/stage.js --sample 1 --workers 6` (about an hour), then `--pool`, live-pack, `cloud.ts push`.
+- The end of a simulated season now says who wins it beside the title chances of the forecast ("Man City win this one. Title chances in the forecast: Arsenal 65.1%, Man City 20.8%."), because one simulated season and the tables looked like a contradiction.
+- ui_audit of /season/end ran out of time (INCOMPLETE). Left to fix there: on phones the link in the last note can hide under the control bar when reached by keyboard.

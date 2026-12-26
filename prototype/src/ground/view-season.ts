@@ -34,7 +34,7 @@ export async function seasonView(s: Shared): Promise<View> {
   const tinyNote = h("p", null);
   const left = Math.round(season.season.clubs.reduce((a, c) => a + (c.competition === "Premier League" ? 38 : 46) - c.now.played, 0) / 2).toLocaleString("en-GB");
   const way = (to: string, name: string, more: string, solid = false) => h("a", { class: solid ? "btn solid" : "btn", href: to }, h("b", null, name), h("small", null, more)) as HTMLAnchorElement;
-  const toClub = way("/club", "One club", "Pick from all 44"), wayA = way("/season/walk", "Match by match", `${left} matches`), wayB = way("/season/end", "Skip to the end", "How it finishes");
+  const toClub = way("/club", "One club", "Pick from all 44"), wayA = way("/season/walk", "Match by match", `${left} matches`), wayB = way("/season/end", "Skip to the end", "One possible ending");
   /** The club chosen at the top goes along. */
   const steer = () => { const c = s.club; wayA.href = href({ mode: "walk", club: c }); wayB.href = href({ mode: "end", club: c }); toClub.href = c ? `/club/${c}` : "/club"; text(toClub.querySelector("b")!, c ? club(c).short_name : "One club"); text(toClub.querySelector("small")!, c ? "Its whole season" : "Pick from all 44"); };
   const hero = h("section", { class: "beat hero", "data-motion-moment": "" }, h("div", { class: "first" },
