@@ -70,6 +70,12 @@ const start: Use = async (p) => {
   const bad: string[] = [], v = p.viewport()!; for (const y of [1, 2, 2.6]) { await p.evaluate((y) => scrollTo(0, innerHeight * y), y); await wait(0.8); } await wait(2.5);
   for (const name of ["Relegation", "Top four or up", "Champions"]) bad.push(...(await moves(p, name, { x: 0, y: 140, width: v.width, height: 300 }))); return bad;
 };
+/** The end of the season is the forecast's own table: the same clubs in the same order with the same points as under Tables. */
+const same: Use = async (p) => {
+  const got = await p.evaluate(() => (document.querySelector(".grassbox")?.getAttribute("aria-label") ?? "").split(": ")[1]?.split(", ") ?? []); await p.goto(new URL("/tables", p.url()).href, { waitUntil: "domcontentloaded" }); await p.waitForFunction(() => document.querySelector("section.league tbody tr[data-club]"), { timeout: 20000 });
+  const want = await p.evaluate(() => [...document.querySelectorAll("section.league")[0]!.querySelectorAll("tbody tr[data-club]")].map((r) => `${r.children[0]!.textContent!.trim()} ${r.querySelector(".nbrief")!.textContent} ${r.children[4]!.textContent!.trim()}`));
+  return got.length === want.length && got.every((x, i) => x === want[i]) ? [] : [`the end of the season is not the table under Tables: ${got.find((x, i) => x !== want[i]) ?? "nothing shown"}`];
+};
 const down: Use = async (p) => { for (const y of [1, 2, 3]) { await p.evaluate((y) => scrollTo(0, innerHeight * y), y); await wait(0.5); } return []; };
 
 /** Twenty and twenty-four rows, every choice of columns, and no chance printed as 0% or as "1 in N". */
@@ -96,7 +102,7 @@ const pages: [string, string, Use?][] = [];
 for (const g of games) { const league = g.competition === "Championship" ? "Ch" : "PL"; pages.push([`${league} 3D`, `/match/${g.id}`, panel], [`${league} 2D`, `/match/${g.id}?view=2d`, panel], [`${league} analysis`, `/match/${g.id}?view=report`, analysis(g.id)], [`${league} bodycam`, `/match/${g.id}`, bodycam]); }
 if (!ids) {
   for (const [league, c] of [["PL", 0], ["Ch", 1]] as const) { const m = walk.matches.find((x) => x.c === c)!, q = `?season=2&club=${m.h}`; pages.push([`${league} in a season`, `/match/${m.id}${q}`, panel], [`${league} its analysis`, `/match/${m.id}${q}&view=report`, analysis(`${m.id} in a season`)], [`${league} club`, `/club/${m.h}`, players], [`${league} walk of a club`, `/season/walk${q}`, onOneClub(c ? "Promoted" : "Top four")]); }
-  pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["one club", "/tables", followed], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
+  pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end", same], ["end of an example", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["one club", "/tables", followed], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
 }
 
 const only = process.env.ONLY; if (only) pages.splice(0, pages.length, ...pages.filter(([n]) => (only.startsWith("!") ? !only.slice(1).split("|").some((x) => n.includes(x)) : n.includes(only))));

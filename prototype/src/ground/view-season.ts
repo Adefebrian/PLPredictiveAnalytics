@@ -34,7 +34,7 @@ export async function seasonView(s: Shared): Promise<View> {
   const tinyNote = h("p", null);
   const left = Math.round(season.season.clubs.reduce((a, c) => a + (c.competition === "Premier League" ? 38 : 46) - c.now.played, 0) / 2).toLocaleString("en-GB");
   const way = (to: string, name: string, more: string, solid = false) => h("a", { class: solid ? "btn solid" : "btn", href: to }, h("b", null, name), h("small", null, more)) as HTMLAnchorElement;
-  const toClub = way("/club", "One club", "Pick from all 44"), wayA = way("/season/walk", "Match by match", `${left} matches`), wayB = way("/season/end", "Skip to the end", "One possible ending");
+  const toClub = way("/club", "One club", "Pick from all 44"), wayA = way("/season/walk", "Match by match", "One example season"), wayB = way("/season/end", "Skip to the end", "The likely final table");
   /** The club chosen at the top goes along. */
   const steer = () => { const c = s.club; wayA.href = href({ mode: "walk", club: c }); wayB.href = href({ mode: "end", club: c }); toClub.href = c ? `/club/${c}` : "/club"; text(toClub.querySelector("b")!, c ? club(c).short_name : "One club"); text(toClub.querySelector("small")!, c ? "Its whole season" : "Pick from all 44"); };
   const hero = h("section", { class: "beat hero", "data-motion-moment": "" }, h("div", { class: "first" },
@@ -43,7 +43,7 @@ export async function seasonView(s: Shared): Promise<View> {
       h("p", null, `Premier League and Championship 2026/27, forecast from ${sims} simulated seasons. The bigger the ${mark}, the bigger the chance of the title.`)),
     h("section", { class: "choose panel cut", "aria-label": "Where to start", onpointerover: steer, onclick: steer },
       h("h2", null, "See the forecast"), h("div", { class: "three" }, way("/tables", "Final tables", "Likely final places", true), way("/fixtures", "Fixtures", `${left} matches to play`), toClub),
-      h("h2", { class: "or" }, "Or watch one simulated season", h("small", null, "An example, not the forecast")), h("div", { class: "two" }, wayA, wayB))));
+      h("h2", { class: "or" }, "Or see it on the pitch"), h("div", { class: "two" }, wayA, wayB))));
   const small = h("section", { class: "beat small" },
     h("div", { class: "say cut" },
       h("h2", null, h("mark", null, club(last.slug).name)), h("p", { class: "huge" }, prob(last.events.title)),

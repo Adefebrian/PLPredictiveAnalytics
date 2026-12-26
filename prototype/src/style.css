@@ -353,3 +353,7 @@ dialog[open] { animation: slide .32s var(--e) both; } @keyframes slide { from { 
 .match .nbrief { display: block; } @media (max-width: 374px) { .match .nbrief { display: none; } .match .ncode { display: block; } }
 /* one judged match on its own page */
 .log.alone > li { grid-template-columns: minmax(0, 440px) minmax(160px, 1fr); max-width: 840px; } .page .grp:has(> .btn) { margin-top: 24px; } @media (max-width: 900px) { .log.alone > li { grid-template-columns: minmax(0, 1fr); } }
+/* the end of the season: the forecast, and beside it one example */
+.walk .title .seg { flex: none; } .walk.foretold .dock :is(.seg, .cal, .when) { display: none; } .endodds li { display: flex; justify-content: space-between; gap: 8px; min-height: 26px; align-items: center; font-size: var(--t1); } .walk .right .panel > .btn { text-align: center; }
+@media (max-width: 1179px) { .walk.ended .title { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 12px; align-items: center; } .walk.ended .title .dim { grid-column: 1 / -1; grid-row: 2; } .walk.ended .title .btn { justify-self: end; } }
+@media (max-width: 700px) { .walk.ended .title { grid-template-columns: minmax(0, 1fr) auto; } .walk.ended .title .seg { grid-column: 1 / -1; grid-row: 2; display: flex; } .walk.ended .title .seg button { flex: 1; } .walk.ended .title .dim { grid-row: 3; } .walk.ended .title .btn { grid-column: 2; grid-row: 1; } }

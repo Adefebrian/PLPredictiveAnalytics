@@ -17,12 +17,12 @@ import type { Pose, World } from "./world.ts";
 
 type N = any;
 /** What one row says. `now` and `then` are the chance in this season and in the forecast. */
-export type Says = { place: number; points: number; now: string; then: string; /** How likely `now` is; null when it is a word. */ p: number | null; tone: "" | "low" | "high" };
+export type Says = { place: number; points: number | string; now: string; then: string; /** How likely `now` is; null when it is a word. */ p: number | null; tone: "" | "low" | "high" };
 type Row = Strip & { slug: string; pl: boolean; x: number; h: number; to: number; key: string; says: Says | null; dirty: boolean };
 export type Race = {
   /** One table row per club; `row` counts from the top of its own league. */ set: (says: Map<string, Says>, instant?: boolean) => void;
   /** How many days of the season have been played, with a fraction while one is going on. */ time: (day: number) => void;
-  pick: (slug: string | null) => void; paths: (w: Walk) => void;
+  pick: (slug: string | null) => void; paths: (w: Walk) => void; /** Whether the way every club took is drawn beside the table. A forecast has no single way there. */ ways: (on: boolean) => void;
   /** Works the layout out again for the space there is. */ fit: () => void; pose: (league: 0 | 1) => () => Pose;
   /** Column edges in canvas pixels, for the headings above the table. */ heads: (league: 0 | 1) => { points: number; now: number; then: number; left: number; right: number };
   /** Leaves only one league on the grass, or both while the camera travels between them. */ only: (league: 0 | 1 | null) => void;
@@ -33,9 +33,9 @@ const TILT = (62 * Math.PI) / 180, FAR = 420, LOW = "#ff6b79";
 export async function createRace(world: World, slugs: string[]): Promise<Race> {
   const { stage, pitch } = world, group = new THREE.Group(); stage.scene.add(group); await readyCrests(slugs);
   const TW = stage.tier === "full" ? 1792 : 1152, pls = slugs.filter((s) => club(s).competition === "Premier League"), chs = slugs.filter((s) => club(s).competition !== "Premier League");
-  let wide = 54, /** Screen pixels per metre: what fits is a matter of pixels, not of metres. */ ppm = 16, picked: string | null = null;
+  let wide = 54, /** Screen pixels per metre: what fits is a matter of pixels, not of metres. */ ppm = 16, picked: string | null = null, drawn = true;
   /** Columns in metres from the left edge of the table: path, place, crest, name, points, chance now, chance in the forecast. */
-  const cols = () => { const px = wide * ppm, p = px >= 640 ? wide * 0.25 : 0, two = px >= 320, tight = px < 480; return { a: 0.7, b: p, num: p + 2.7, crest: p + 3.3, name: p + 6, pts: wide - (two ? (tight ? 18.6 : 21) : 8.6), now: wide - (two ? (tight ? 8.8 : 10.4) : 0.4), then: two ? wide - 0.4 : 0 }; };
+  const cols = () => { const px = wide * ppm, p = drawn && px >= 640 ? wide * 0.25 : 0, two = px >= 320, tight = px < 480; return { a: 0.7, b: p, num: p + 2.7, crest: p + 3.3, name: p + 6, pts: wide - (two ? (tight ? 18.6 : 21) : 8.6), now: wide - (two ? (tight ? 8.8 : 10.4) : 0.4), then: two ? wide - 0.4 : 0 }; };
   const rows: Row[] = [...pls, ...chs].map((slug, i) => { const s = createStrip(pitch, TW); s.fade.value = 1; group.add(s.mesh); return { ...s, slug, pl: i < PL_ROWS, x: rowX(i), h: rowH(i), to: i, key: "", says: null, dirty: false }; }), by = new Map(rows.map((r) => [r.slug, r]));
 
   // the lines that decide something: top four, last three; top two, play-off places, last three
@@ -46,7 +46,7 @@ export async function createRace(world: World, slugs: string[]): Promise<Race> {
     const cv = r.tex.image as HTMLCanvasElement, tall = Math.round((TW * H0) / wide); if (cv.height !== tall) { cv.height = tall; r.tex.dispose(); }
     const g = r.g, k = TW / wide, H = H0 * k, mid = H * 0.53, size = H * 0.6; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, TW, cv.height); g.textBaseline = "middle"; g.globalAlpha = picked && !me ? 0.62 : 1;
     paintFont(g, size); g.textAlign = "right"; g.fillStyle = v.tone === "low" ? LOW : INK; g.fillText(String(v.place), q.num * k, mid); const box = Math.min(H * 0.86, 2.3 * k); stamp(g, r.slug, q.crest * k, (H - box) / 2, box);
-    if (!longest) { paintFont(g, 100); longest = Math.max(...slugs.map((s) => g.measureText(club(s).short_name).width)) / 100; } const x0 = (q.crest + 2.9) * k, name = club(r.slug).short_name; paintFont(g, Math.min(size, ((q.pts - 2.6) * k - x0) / longest)); g.textAlign = "left"; g.fillStyle = INK;
+    if (!longest) { paintFont(g, 100); longest = Math.max(...slugs.map((s) => g.measureText(club(s).short_name).width)) / 100; } const x0 = (q.crest + 2.9) * k, name = club(r.slug).short_name; paintFont(g, Math.min(size, ((q.pts - (String(v.points).length > 3 ? 4.6 : 2.6)) * k - x0) / longest)); g.textAlign = "left"; g.fillStyle = INK;
     if (me) { const w = g.measureText(name).width; framed(g, x0, H * 0.13, w, H * 0.74, k); } g.fillText(name, x0, mid);
     paintFont(g, size); g.textAlign = "right"; g.fillStyle = INK; g.fillText(String(v.points), q.pts * k, mid); if (v.p != null) plate(g, (q.pts + 1) * k, H * 0.06, (q.now - q.pts - 0.7) * k, H * 0.88, v.p); g.fillStyle = v.p == null && v.tone === "low" ? LOW : INK; const put = (s: string, x: number, room: number, weight = 700) => { if (/^[<>]?[\d.]+%?$/.test(s)) figure(g, s, x, mid, room, size, weight); else { fitText(g, s, room, size, weight); g.fillText(s, x, mid); } }; put(v.now, q.now * k, (q.now - q.pts - 0.8) * k);
     if (q.then) { g.fillStyle = SOFT; put(v.then, q.then * k, (q.then - q.now - 0.9) * k, 600); } g.globalAlpha = 1; r.tex.needsUpdate = true;
@@ -80,10 +80,11 @@ export async function createRace(world: World, slugs: string[]): Promise<Race> {
     if (busy) stage.invalidate();
   });
   const camera = (lg: 0 | 1): Pose => { const cx = lg ? L / 4 : -L / 4, deep = (L / 4) * Math.sin(TILT), near = 1 + ((L / 4) * Math.cos(TILT)) / FAR, t = Math.max(((wide / 2) * near * world.hole.h) / world.hole.w / FAR, (deep * near) / FAR); return { pos: [cx + FAR * Math.cos(TILT), FAR * Math.sin(TILT), 0], at: [cx, 0, 0], fov: (2 * Math.atan(t * 1.004) * 180) / Math.PI }; };
-  const api: Race = {
+  let stale = false; const api: Race = {
+    ways: (on) => { if (on === drawn) return; drawn = on; stale = true; api.fit(); },
     set: (says, instant = false) => { for (const [slug, v] of says) { const r = by.get(slug)!; r.says = v; r.to = v.place - 1 + (r.pl ? 0 : PL_ROWS); r.dirty = true; if (instant) { r.fade.value = 1; r.x = rowX(r.to); r.h = rowH(r.to); pose(r); paint(r); } } stage.invalidate(); },
     time: (d) => { const k = Math.floor(d + 1e-6), f = d - k, at = (v: number[]) => v.filter((x) => x <= k).length + (v.includes(k + 1) ? f : 0); u.n0.value = at(cal[0]); u.n1.value = at(cal[1]); stage.invalidate(); }, paths, pick: (s) => { picked = s; light(); for (const r of rows) r.dirty = true; stage.invalidate(); },
-    fit: () => { ppm = world.hole.h / (2 * (L / 4) * Math.sin(TILT) * 1.12); const w = Math.max(26, Math.min(56, (world.hole.w / ppm) * 0.96)); if (Math.abs(w - wide) < 0.3 && u.left.value === wide / 2) return; wide = w; u.left.value = wide / 2; const q = cols(); u.a.value = q.a; u.b.value = q.b; if (web) web.mesh.visible = q.b > 0; const from = q.b ? wide / 2 - q.b - 0.6 : wide / 2; for (const c of cuts) { c.scale.z = wide / 2 + from; c.position.z = (from - wide / 2) / 2; } for (const r of rows) { r.key = ""; pose(r); r.dirty = true; } stage.invalidate(); },
+    fit: () => { ppm = world.hole.h / (2 * (L / 4) * Math.sin(TILT) * 1.12); const w = Math.max(26, Math.min(56, (world.hole.w / ppm) * 0.96)); if (Math.abs(w - wide) < 0.3 && u.left.value === wide / 2 && !stale) return; stale = false; wide = w; u.left.value = wide / 2; const q = cols(); u.a.value = q.a; u.b.value = q.b; if (web) web.mesh.visible = q.b > 0; const from = q.b ? wide / 2 - q.b - 0.6 : wide / 2; for (const c of cuts) { c.scale.z = wide / 2 + from; c.position.z = (from - wide / 2) / 2; } for (const r of rows) { r.key = ""; pose(r); r.dirty = true; } stage.invalidate(); },
     pose: (lg) => () => camera(lg), only: (lg) => { for (const r of rows) r.mesh.visible = lg == null || r.pl === !lg; cuts.forEach((c, i) => { c.visible = lg == null || i < 2 === !lg; }); u.only.value = lg == null ? -1 : lg; stage.invalidate(); },
     heads: (lg) => { const q = cols(), x = (lg ? rowX(PL_ROWS) : rowX(0)) - rowH(lg ? PL_ROWS : 0) / 2, at = (m: number) => world.project(x, 0, wide / 2 - m).x; return { left: at(q.crest + 2.9), points: at(q.pts), now: at(q.now), then: q.then ? at(q.then) : 0, right: at(wide) }; },
     end: () => { off(); stage.scene.remove(group); web?.free(); for (const r of rows) { r.tex.dispose(); (r.mesh.material as THREE.Material).dispose(); } for (const c of cuts) { c.geometry.dispose(); (c.material as THREE.Material).dispose(); } stage.invalidate(); },
