@@ -88,6 +88,8 @@ async function pull() {
   // unpacked beside the old one first: a broken file, or a machine that is ahead of the store, changes nothing
   const next = join(TMP, "state"), link = "data/forecast/live/latest"; await mkdir(next, { recursive: true }); await unpack(file, next);
   const is = readlinkSync(join(next, link)), here = existsSync(join(ROOT, link)) ? readlinkSync(join(ROOT, link)) : ""; if (here > is && !process.argv.includes("--force")) stop(`this machine has ${here}, the store only ${is}. Nothing was changed; --force takes the store's`);
+  // matches this machine has played out and the store does not know are taken along
+  const played = "data/forecast/live/pool"; if (existsSync(join(ROOT, played))) { const { pool } = await import("../../prototype/carry.ts"), mine = pool(join(ROOT, played)), theirs = pool(join(next, played)); let more = 0; for (const f of readdirSync(join(ROOT, played))) if (f.endsWith(".json")) { const id = f.slice(0, -5), known = await theirs.all(id), same = (a: { code: string; from: string; sample: number }, b: typeof a) => a.code === b.code && a.from === b.from && a.sample === b.sample; for (const k of await mine.all(id)) if (!known.some((x) => same(x, k)) && known.filter((x) => x.sample === k.sample && x.code === k.code).length < 1 && (await theirs.add(id, k))) more++; } if (more) say(`${more} matches played out here are kept`); }
   for (const p of STATE_PATHS) { await mkdir(dirname(join(ROOT, p)), { recursive: true }); await rm(join(ROOT, p), { recursive: true, force: true }); await rename(join(next, p), join(ROOT, p)); }
   await rm(TMP, { recursive: true, force: true }); say(`state of ${is}`);
 }

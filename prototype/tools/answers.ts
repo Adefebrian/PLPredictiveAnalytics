@@ -15,7 +15,7 @@ const text = (b: Uint8Array) => new TextDecoder().decode(b), read = async <T>(pa
 
 /** The analysis of a match takes a third of a second to work out, a thousand times over: several at once. */
 function crew(size: number) {
-  const hands = Array.from({ length: size }, () => new Worker(new URL("export-hand.ts", import.meta.url).href));
+  const hands = Array.from({ length: size }, () => new Worker(new URL("export-hand.ts", import.meta.url).href, { env: { ...process.env } as Record<string, string> }));
   return async (paths: string[], use: (body: Uint8Array, i: number) => Promise<unknown>) => { let at = 0; await Promise.all(hands.map(async (w) => { while (at < paths.length) { const i = at++, got = await new Promise<{ status: number; body: ArrayBuffer }>((ok, no) => { w.onmessage = (e) => ok(e.data); w.onerror = (e) => no(new Error(`${paths[i]}: ${e.message}`)); w.postMessage(paths[i]); }); if (got.status !== 200) throw new Error(`${paths[i]} answered ${got.status}`); await use(new Uint8Array(got.body), i); } })); hands.forEach((w) => w.terminate()); };
 }
 
@@ -31,7 +31,11 @@ export async function answers(of: NonNullable<Awaited<ReturnType<typeof live>>> 
     const W = JSON.parse(text(await answer(`/api/walk/${n}`))) as { matches: unknown[] }, best: unknown[] = []; for (let a = 0; a < W.matches.length; a += 60) best.push(...(await read<unknown[]>(asked(`/api/best/${n}/${a}/${a + 60}`))));
     await answer(`/api/best/${n}`, new TextEncoder().encode(JSON.stringify(best)));
   }
-  await crew(hands)(list.map((f) => asked(`/api/night/${f.id}`)), (b, i) => answer(`/api/night/${list[i]!.id}`, b)); console.log(`${isLive ? "live" : "base"}: ${list.length} analyses, ${Math.round((Date.now() - start) / 1000)} s`);
+  await crew(hands)(list.map((f) => asked(`/api/night/${f.id}`)), (b, i) => {
+    // the hands must know the same matches as this process, or the page would not offer them
+    const id = list[i]!.id, want = `{"ready":${JSON.stringify((ready.get(id) ?? []).map((r) => r.sample))}`; if (!text(b.subarray(0, 60)).startsWith(want)) throw new Error(`match ${id} does not say what can be watched: ${text(b.subarray(0, 60))}`);
+    return answer(`/api/night/${id}`, b);
+  }); console.log(`${isLive ? "live" : "base"}: ${list.length} analyses, ${Math.round((Date.now() - start) / 1000)} s`);
   for (const f of list) {
     const can = ready.get(f.id) ?? []; if (can.length) watched++; for (const k of can.length ? can.map((r) => r.sample) : [0]) await had(`/api/night/${f.id}/${k}`, `drawing ${k}`);
     // a match of an example season is one of these drawings; only one that is not gets a file of its own
