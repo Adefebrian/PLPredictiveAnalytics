@@ -31,7 +31,7 @@ const named = (slug: string) => h("a", { href: `/club/${slug}` }, crest(slug, 24
 const zoned = <T>(zones: [number, string][], rows: T[], wide: number, line: (r: T, i: number) => HTMLElement) => zones.map(([to, name], i) => { const from = (zones[i - 1]?.[0] ?? 0) + 1; return h("tbody", null, h("tr", { class: "zone" }, h("th", { scope: "rowgroup", colspan: wide }, `${from === to ? ordinal(from) : `${ordinal(from)} to ${ordinal(to)}`}: ${name}`)), rows.slice(from - 1, to).map((r, k) => line(r, from - 1 + k))); });
 
 /** It scrolls in a box of its own only when a reader's own text settings make it wider than the page: such a box would keep the titles from staying at the top. */
-const boxed = (table: HTMLElement) => { const box = h("div", null, table); new ResizeObserver(() => box.classList.toggle("scroll", table.offsetWidth > box.clientWidth + 1)).observe(table); return box; };
+const boxed = (table: HTMLElement) => { const box = h("div", null, table); new ResizeObserver(() => { box.classList.remove("scroll"); box.classList.toggle("scroll", box.scrollWidth > box.clientWidth + 4); }).observe(table); return box; };
 
 /** What a club's place in each season comes down to. */
 export function placeOf(c: ClubForecast) {
