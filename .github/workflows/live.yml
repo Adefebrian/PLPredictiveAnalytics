@@ -29,8 +29,12 @@ jobs:
         with: { sparse-checkout: "scripts/live\nscripts/data\nprototype/edge\ncontracts\ndeploy/calendar.json", sparse-checkout-cone-mode: false, persist-credentials: false }
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version: 1.3.14 }
+      # Without the owner's key nothing can be read from the closed store: say so and stop, instead of a failed run three times a day.
       - id: due
-        run: bun scripts/live/cloud.ts due ${{ inputs.always && '--always' || '' }}
+        env: { KEY_IS_SET: "${{ secrets.CLOUDFLARE_API_TOKEN != '' }}" }
+        run: |
+          bun scripts/live/cloud.ts due ${{ inputs.always && '--always' || '' }}
+          if [ "$KEY_IS_SET" != "true" ]; then echo "::notice::CLOUDFLARE_API_TOKEN is not set in this repository, so no forecast is made. See deploy/README.md, step 4."; echo "due=false" >> "$GITHUB_OUTPUT"; fi
 
   learn:
     needs: look
