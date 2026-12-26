@@ -12,7 +12,7 @@ Free limits: 20,000 files of 25 MiB, 100,000 worker requests a day ([Workers](ht
 
 ## Once
 
-1. Two stores. The second one is closed: third-party data and the state of live mode, never handed out.
+1. Turn R2 on once in the Cloudflare dashboard (R2 Object Storage), then make two stores. The second one is closed: third-party data and the state of live mode, never handed out.
 
 ```bash
 npx wrangler@4.177.0 r2 bucket create pl-adefebrian-live
@@ -38,7 +38,26 @@ bun scripts/live/cloud.ts data-up
 bash deploy/ship.sh
 ```
 
-4. A key for GitHub: Cloudflare dashboard, My Profile, API Tokens, Create Token, Custom token, permission `Account / Workers R2 Storage / Edit`, only this account. Then in the repository, Settings, Secrets and variables, Actions: `CLOUDFLARE_API_TOKEN` with that key and `CLOUDFLARE_ACCOUNT_ID` with the account's number.
+4. A key for GitHub: Cloudflare dashboard, My Profile, API Tokens, Create Token, Custom token, permission `Account / Workers R2 Storage / Edit`, only this account. Then give it to the repository; each command asks for the value and shows nothing. The account's number stands in the dashboard under Workers & Pages.
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN --repo Adefebrian/PLPredictiveAnalytics
+```
+
+```bash
+gh secret set CLOUDFLARE_ACCOUNT_ID --repo Adefebrian/PLPredictiveAnalytics
+```
+
+The schedule is switched off until then. Switch it on and let it run once:
+
+```bash
+gh workflow enable live.yml --repo Adefebrian/PLPredictiveAnalytics
+```
+
+```bash
+gh workflow run live.yml --repo Adefebrian/PLPredictiveAnalytics -f always=true
+```
+
 5. Refusal of AI readers: adefebrian.com in the dashboard, Security, Settings, AI Crawler and Agent access policies, block Training and Agents. Files alone can only ask them to stay away.
 
 ## Every time you publish
