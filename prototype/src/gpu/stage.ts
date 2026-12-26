@@ -2,6 +2,7 @@
  * One canvas, one renderer, one clock. WebGPU first, WebGL 2 when it is missing,
  * and nothing at all (the poster stays) when neither can start or the device dies.
  */
+import { sharpness } from "./sharp.ts";
 import gsap from "gsap";
 import * as THREE from "three/webgpu";
 
@@ -60,7 +61,7 @@ export async function createStage(host: HTMLElement, onLost: (why: string) => vo
     camera.aspect = w / hgt; camera.updateProjectionMatrix();
     resizers.forEach((f) => f()); invalidate();
   };
-  let slow = 0;
+  const sharp = sharpness(size.dpr, (v) => { size.dpr = v; size.w = 0; resize(); });
   // GSAP's ticker is the page's one frame loop: cameras move first, then the scene that shows them is drawn
   const start = () => { if (!beating && alive) { beating = true; waiting++; gsap.ticker.add(tick); } }, rest = () => { if (beating) waiting--; beating = false; last = 0; gsap.ticker.remove(tick); doze(); };
   const tick = () => {
@@ -72,9 +73,7 @@ export async function createStage(host: HTMLElement, onLost: (why: string) => vo
     if (st.drawing) { renderer.updateFrame(dt); renderer.render(scene, camera); quiet(renderer); }
     if (held) {
       log.push(gap); if (log.length > 2400) log.splice(0, 600);
-      // quality follows the machine: three long seconds under 45 fps drop the pixel ratio a step
-      slow = gap > 22 ? slow + 1 : Math.max(0, slow - 2);
-      if (slow > 90 && size.dpr > 1) { size.dpr = Math.max(1, size.dpr - 0.25); size.w = 0; slow = 0; resize(); }
+      sharp.frame(gap);
     }
     if (dirty > 0) dirty--;
     if (dirty <= 0 && held <= 0) rest();

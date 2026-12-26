@@ -27,6 +27,7 @@ import { bar, press } from "./bar.ts";
 import { course, ENDS, note, PAUSED, playButton, PLAYING, shapeAt, SIDES, STATS, told as line } from "./parts.ts";
 import { play } from "./play.ts";
 import { playedOf } from "./played.ts";
+import { sharpness } from "../gpu/sharp.ts";
 
 export type Mode = "3d" | "2d" | "analysis";
 type View = "broadcast" | "tactical" | "player" | "bodycam";
@@ -70,11 +71,11 @@ ${focusHtml(D)}
   /* ---------- state ---------- */
   let W: { G: Ground; P: Awaited<ReturnType<typeof createPlayers>>; /** Takes the players, the officials and their things off the grass. */ clear: () => void } | null = null, alive = true;
   let mode: Mode = was.mode, view: View = was.view, layers = { shots: false, trail: true, shape: was.shape ?? false }, mapped = false, playing = false, now = was.whole ? M.total : M.timeAt(0), speed = was.pace, dirtySeek = true, w = 0, h = 0, /** Who the panel shows while nobody is chosen, and since when. */ onBall = "", ballSince = -9, cheered = -1, boardFor = -1, /** Which review is on the screens, and whether its decision is out. */ looking = -1, decided = false, /** Which kick-off is being announced. */ kicked = -1, /** The change of players that was called last. */ changed = -1, /** The camera stands at the touchline, too close for a map on the grass. */ beside = false;
-  const SHARP = Math.min(devicePixelRatio || 1, 2); let dpr = SHARP, ready = false, /** Smooth frames in a row, and how many it takes before the picture is made sharper again. */ calm = 0, wary = 480;
+  const sharp = sharpness(Math.min(devicePixelRatio || 1, 2), () => resize()); let ready = false;
   const box = (e: string) => $(e).getBoundingClientRect();
   const resize = () => {
     w = room.host.clientWidth; h = room.host.clientHeight; if (!w || !h) return; const wide = innerWidth > 900, over = box(".bar").bottom; byId("hud").style.setProperty("--over", `${$(".bar").offsetHeight}px`);
-    if (W) { const { G } = W, floor = wide ? box(".time").top : h; G.renderer.setPixelRatio(dpr); G.renderer.setSize(w, h, false); G.camera.aspect = w / h; G.camera.setViewOffset(w, h, 0, mode === "analysis" ? 0 : (h - over - floor) / 2, w, h); } // the middle of the picture is the middle of what the panels leave open
+    if (W) { const { G } = W, floor = wide ? box(".time").top : h; G.renderer.setPixelRatio(sharp.dpr); G.renderer.setSize(w, h, false); G.camera.aspect = w / h; G.camera.setViewOffset(w, h, 0, mode === "analysis" ? 0 : (h - over - floor) / 2, w, h); } // the middle of the picture is the middle of what the panels leave open
     let b = { x: 0, y: 0, w, h }; const pad = 18; // The board takes the room the panels leave free.
     if (wide && mode !== "analysis") { const open = document.body.classList.contains("bare"), l = open ? 0 : box(".left").right, r = open ? w : box(".right").left, d = box(".time").top; b = { x: l + pad, y: over + pad, w: r - l - pad * 2, h: d - over - pad * 2 }; } else if (!wide) { const top = $(".bar").offsetTop + $(".bar").offsetHeight + 56; b = { x: 8, y: top, w: w - 16, h: h - top }; }
     if (b.w > 40 && b.h > 40) board.layout(w, h, b, Math.min(devicePixelRatio || 1, 2)); // no room yet: the styles are still on their way, and this runs again when they are there
@@ -184,7 +185,7 @@ ${focusHtml(D)}
 
   /* ---------- the one clock ---------- */
   const log = { gap: new Float32Array(3600), cpu: new Float32Array(3600), n: 0 };
-  const cheer: [number, number] = [0, 0], groan: [number, number] = [0, 0]; let raf = 0, last = 0, slow = 0, trackW = 0, counted = -1, tallied = 0, toldAt = -1, /** Frames still drawn after the last change: what glides needs them, a still page does not. */ settle = 3, hop = 0, cutAt = -1e9, inView = false;
+  const cheer: [number, number] = [0, 0], groan: [number, number] = [0, 0]; let raf = 0, last = 0, trackW = 0, counted = -1, tallied = 0, toldAt = -1, /** Frames still drawn after the last change: what glides needs them, a still page does not. */ settle = 3, hop = 0, cutAt = -1e9, inView = false;
   const oddNow = [...main.querySelectorAll<HTMLElement>(".left .split b")], oddBar = [...main.querySelectorAll<HTMLElement>(".left .split > p i")], needle = byId("needle"), seek = $<HTMLInputElement>("#seek"), veil = byId("veil"), tag = byId("tag"), tagText = $("#tag span"), track = $(".track"), eased = () => !still.matches;
   const frame = (stamp: number) => {
     raf = 0; if (!alive) return; const t0 = performance.now(), gap = last ? stamp - last : 16.7, dt = Math.min(gap, 50) / 1000; last = stamp;
@@ -262,7 +263,7 @@ ${focusHtml(D)}
 
     if (three) { const { renderer, scene, camera } = W!.G as Ground & { renderer: { updateFrame: (dt: number) => void } }; renderer.updateFrame(dt); if (worn) body!.draw(); else renderer.render(scene, camera); }
     if (W) quietThree(W.G); // three starts a loop of its own at times; there is one clock here, in every view
-    if (moving) { const k = log.n++ % 3600; log.gap[k] = gap; log.cpu[k] = performance.now() - t0; slow = gap > 21 ? slow + 1 : Math.max(0, slow - 0.5); calm = gap < 19 ? calm + 1 : 0; if (slow > 45 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); slow = calm = 0; wary = Math.min(7200, wary * 1.6); resize(); } else if (calm > wary && dpr < SHARP) { dpr = Math.min(SHARP, dpr + 0.25); calm = 0; resize(); } }
+    if (moving) { const k = log.n++ % 3600; log.gap[k] = gap; log.cpu[k] = performance.now() - t0; sharp.frame(gap); }
     settle = moving ? EASE() : settle - 1; if (mode !== "analysis" && (moving || settle > 0)) raf ||= requestAnimationFrame(frame); else if (!raf) last = 0; // something in this frame may already have asked for the next one
   };
   const EASE = () => (eased() ? 90 : 3), kick = () => { settle = EASE(); if (alive && mode !== "analysis") raf ||= requestAnimationFrame(frame); };
@@ -341,7 +342,7 @@ ${focusHtml(D)}
   })();
   (globalThis as { __match?: unknown }).__match = {
     M, D, go: (minute: number) => jump(M.timeAt(minute)), at: (t: number) => jump(t), now: () => now, toggle, setMode, get playing() { return playing; }, get world() { return W; }, focus, setView, wear: (to: string) => { wear(to); kick(); }, get worn() { return { wearer, on: worn0, made: !!body }; }, loops: () => raf, reset: () => { log.n = 0; },
-    stats: () => { const n = Math.min(log.n, 3600), g = Array.from(log.gap.slice(0, n)).sort((x, y) => x - y), c = Array.from(log.cpu.slice(0, n)).sort((x, y) => x - y), at = (v: number[], p: number) => +(v[Math.min(v.length - 1, Math.floor(v.length * p))] ?? 0).toFixed(2), r = W?.G.renderer.info.render as { triangles?: number; drawCalls?: number } | undefined; return { frames: n, median: at(g, 0.5), p99: at(g, 0.99), worst: at(g, 1), over20: g.filter((x) => x > 20).length, cpu50: at(c, 0.5), cpu99: at(c, 0.99), dpr, size: [w, h], webgpu: !!(W?.G.renderer.backend as { isWebGPUBackend?: boolean } | undefined)?.isWebGPUBackend, triangles: r?.triangles, draws: r?.drawCalls }; },
+    stats: () => { const n = Math.min(log.n, 3600), g = Array.from(log.gap.slice(0, n)).sort((x, y) => x - y), c = Array.from(log.cpu.slice(0, n)).sort((x, y) => x - y), at = (v: number[], p: number) => +(v[Math.min(v.length - 1, Math.floor(v.length * p))] ?? 0).toFixed(2), r = W?.G.renderer.info.render as { triangles?: number; drawCalls?: number } | undefined; return { frames: n, median: at(g, 0.5), p99: at(g, 0.99), worst: at(g, 1), over20: g.filter((x) => x > 20).length, cpu50: at(c, 0.5), cpu99: at(c, 0.99), dpr: sharp.dpr, beat: sharp.beat, size: [w, h], webgpu: !!(W?.G.renderer.backend as { isWebGPUBackend?: boolean } | undefined)?.isWebGPUBackend, triangles: r?.triangles, draws: r?.drawCalls }; },
   };
   return {
     close: () => {
