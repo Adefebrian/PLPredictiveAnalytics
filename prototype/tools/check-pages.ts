@@ -5,7 +5,7 @@
  * is right for one can be broken for the other. Any page error, failed answer, or a sentence that something "is not available" fails.
  *   bun tools/check-pages.ts [widths] [id,id...]      1440,390 and the first match of each league by default; the server must be running
  *   URL=http://127.0.0.1:8788 bun tools/check-pages.ts      the exported site
- * It prints one line per page and ends with 1 when anything was wrong. SHOTS=<folder> keeps a picture of each, ONLY=<word> opens only the pages with it in their name.
+ * It prints one line per page and ends with 1 when anything was wrong. SHOTS=<folder> keeps a picture of each, ONLY=<word> opens only the pages with it in their name, ONLY="!a|b" those with neither.
  */
 import { mkdirSync } from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
@@ -90,7 +90,7 @@ if (!ids) {
   pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
 }
 
-const only = process.env.ONLY; if (only) pages.splice(0, pages.length, ...pages.filter(([n]) => n.includes(only)));
+const only = process.env.ONLY; if (only) pages.splice(0, pages.length, ...pages.filter(([n]) => (only.startsWith("!") ? !only.slice(1).split("|").some((x) => n.includes(x)) : n.includes(only))));
 const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--headless=new", "--use-angle=metal", "--enable-unsafe-webgpu", "--hide-scrollbars"] });
 let wrong = 0, n = 0; if (shots) mkdirSync(shots, { recursive: true });
 for (const w of widths) for (const [name, path, use] of pages) {

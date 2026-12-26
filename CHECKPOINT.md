@@ -183,6 +183,6 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 - **All 509 matches are stored** (drawing 0, code `17n3hadxgqutm`): 508 break no law. One does by the letter: 2645533 Man City v Brentford, 73', Rúben Dias heads a free kick about 10 m further from goal than planned. He is at the ball (20 cm), so nothing looks wrong; mending it would void every stored plan.
 - **The whole automatic run was rehearsed** in a fresh clone with folders instead of Cloudflare: 18 results of 26 December read and learned, none held back, 200,000 seasons in 8.4 minutes with five threads, movements of 22 matches (0 laws broken), pack of 57 MB read back, sent, switched. 15 minutes in all. Two threads: 1,475 s of processor time, 3.8 GB.
 - **Live** is `20261226T185046Z`, learned from 18, weight 0.043, not proven better than the base.
-- **Release folder:** 9,375 files, 397 MiB, `deploy/check.ts` all hold on Cloudflare's local server, 32 pages of matches, clubs and seasons at 1440 and 390 px without a fault, 60 fps at 1x and 3x (718 frames, none late, 1440x900).
+- **Release folder:** 9,375 files, 397 MiB, `deploy/check.ts` all hold on Cloudflare's local server, all 25 kinds of page at 1440 and 390 px without a fault, 60 fps at 1x and 3x (718 frames, none late, 1440x900).
 - **Not tried yet:** the run on a real GitHub machine (whether every source answers there, how long it takes), and the real Cloudflare.
 - **Left for Brian:** the steps under "Once" in `deploy/README.md`. The schedule is switched off in the repository until the key is in.
