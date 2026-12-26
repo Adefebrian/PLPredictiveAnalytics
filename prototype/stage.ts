@@ -8,6 +8,8 @@
  *   bun run stage --pool                nothing is staged: what the published forecast has ready is put among the matches live
  *                                       mode keeps (carry.ts). Once per base, and whenever more of the base has been staged
  *   bun run stage --battery 20          without a charger: takes no new match once the battery is down to 20%
+ *   bun run stage --live --minutes 10   after that many minutes only matches that cannot be watched at all are still begun. Those
+ *                                       always come first, so a short run after a round leaves no match without its movement
  * Ctrl-C or `kill <process>` ends it cleanly: the matches in hand are finished, no further one is begun. A second time ends it at once.
  * It stages the forecast ../data/forecast/published points at. Whatever is already there is passed over, so a run that was
  * stopped goes on where it left off. Run it after `bun run build` with changed staging code and after every new forecast: an
@@ -34,10 +36,11 @@ if (given("pool")) {
 const next = (await F.fixtures()).filter((f) => f.status === "scheduled" && f.forecast).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || a.id.localeCompare(b.id)).slice(0, limit);
 // the example seasons are made of these drawings (standin.ts), so there is nothing to stage for them
 const turns = (one >= 0 ? [one] : Array.from({ length: DRAWINGS }, (_, k) => k)).map((sample) => ({ sample, season: null as number | null }));
-const list = turns.flatMap((t) => next.map((f) => ({ f, ...t }))), called = (t: { sample: number; season: number | null }) => (t.season == null ? `drawing ${t.sample}` : `season ${t.season + 1}`);
-console.log(`${list.length} matches (${next.length} fixtures, ${turns.map(called).join(", ")}), forecast ${dir}, version ${code}, ${workers} workers`);
+const can = await M.ready(), bare = new Set(next.filter((f) => !can.has(f.id)).map((f) => f.id)), first = [...next.filter((f) => bare.has(f.id)), ...next.filter((f) => !bare.has(f.id))], minutes = flag("minutes", 0), late = () => minutes > 0 && Date.now() - start > minutes * 60e3;
+const list = turns.flatMap((t) => first.map((f) => ({ f, ...t }))), called = (t: { sample: number; season: number | null }) => (t.season == null ? `drawing ${t.sample}` : `season ${t.season + 1}`);
+console.log(`${list.length} matches (${next.length} fixtures, ${turns.map(called).join(", ")}), forecast ${dir}, version ${code}, ${workers} workers. ${bare.size} cannot be watched yet`);
 mkdirSync(join(cache, "staged"), { recursive: true }); writeFileSync(RUN(cache), String(process.pid)); process.on("exit", () => rmSync(RUN(cache), { force: true }));
-let at = 0, made = 0, there = 0, failed = 0, spent = 0; const bad: string[] = [], sum = new Map(turns.map((t) => [called(t), { done: 0, bad: [] as string[] }]));
+let over = 0, at = 0, made = 0, there = 0, failed = 0, spent = 0; const bad: string[] = [], sum = new Map(turns.map((t) => [called(t), { done: 0, bad: [] as string[] }]));
 /** One match is dealt with. When it was the last of its part, the part is summed up. */
 const close = (t: (typeof turns)[number], name: string, broken: string[], says: string) => {
   const part = called(t), p = sum.get(part)!; p.done++; if (broken.length) { const x = `${name}: ${broken.join("; ")}`; bad.push(x); p.bad.push(x); }
@@ -52,6 +55,7 @@ await Promise.all(Array.from({ length: workers }, async () => {
     const t = list[at++]!, { f, sample, season } = t, name = `${f.id} ${f.home} v ${f.away}`, P = await played(f.id, sample, season), old = season == null ? await M.kept(f.id, sample) : null; if (old) { there++; close(t, name, old.broken, `kept from before, ${laws(old.broken.length)}`); continue; } if (!P) { failed++; close(t, name, [], "not possible"); continue; } const job = jobOf(P), had = await staging.stored(job);
     if (had) { if (given("live") && season == null) await keep(P, had, sample, dir); there++; close(t, name, had.broken, `stored before, ${laws(had.broken.length)}`); continue; }
     if (least && !empty) { const now = await battery(); if (now != null && now <= least && !empty) { empty = true; console.log(`Battery at ${now}%, no further match is begun.`); } } if (empty) continue;
+    if (late() && !(bare.has(f.id) && sample === turns[0]!.sample)) { over++; continue; }
     if (version() !== code) { at = list.length; console.error("The code changed during this run. Start it again."); process.exitCode = 1; return; }
     if ((await (given("live") ? live(await base()) : base()))?.dir !== dir) { at = list.length; console.error("Another forecast was published during this run. Start it again."); process.exitCode = 1; return; }
     const t0 = Date.now(), ok = await staging.stage(job, true), s = (Date.now() - t0) / 1000; if (!ok) { failed++; close(t, name, [], "could not be staged"); continue; }
@@ -59,6 +63,6 @@ await Promise.all(Array.from({ length: workers }, async () => {
   }
 }));
 const old = (() => { try { return readdirSync(join(cache, "staged")).filter((d) => d !== code && d !== "running" && d !== "hold").length; } catch { return 0; } })();
-console.log(`${empty ? `Stopped with ${made + there} of ${list.length} ready. ` : ""}${made} staged, ${there} were there already, ${failed} not possible, ${clock((Date.now() - start) / 1000)}${old ? `. ${old} entries of older versions in .cache/staged are no longer used.` : ""}`);
+console.log(`${empty ? `Stopped with ${made + there} of ${list.length} ready. ` : ""}${made} staged, ${there} were there already, ${failed} not possible, ${over ? `${over} left for another run, ` : ""}${clock((Date.now() - start) / 1000)}${old ? `. ${old} entries of older versions in .cache/staged are no longer used.` : ""}`);
 console.log(bad.length ? `${bad.length} of ${made + there} checked matches still break a law:\n  ${bad.sort().join("\n  ")}` : `${made + there} matches checked, none breaks a law.`);
 process.exit();

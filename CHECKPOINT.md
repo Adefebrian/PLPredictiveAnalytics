@@ -202,7 +202,7 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 
 - Fault: the site opens with the latest forecast, and only 22 of its 491 matches had their movement stored. The others showed a grey 3D button and an empty 2D board until the visitor's device had worked it out (30 to 80 s).
 - Fix: `prototype/carry.ts`. Matches that were played out once stay in `data/forecast/live/pool/<match>.json` and are shown for as long as they still fit the newest forecast (score let through with new chance over old chance; same squad and positions; nobody more than 20 points less likely to play). Travels to GitHub inside the state of live mode, so it holds after every update.
-- `bun .built/stage.js --pool` puts what the base has staged into the pool (once per base). `--live --sample 0` stages only the matches that no longer fit.
+- `bun .built/stage.js --pool` puts what the base has staged into the pool (once per base). `--live --minutes 10` stages what no longer fits; matches with nothing left to show come first and are not bound by the minutes.
 - Public check: 491 of 491 carry their movement, four picked at random opened in 3 to 7 s. Pack `20261226T185046Z-fbe3a32a76`.
 - Trial on GitHub (branch deleted again): the Linux build has the same code mark `17n3hadxgqutm`, the engine builds there in 2 min 53 s. Its maths differ in the last digit, which is why the pool goes by match and not by content.
 - Still worked out on the visitor's device: "Simulate again" (drawing 1 has 3 of 491, drawing 2 none) and most matches inside a simulated season. To prepare drawing 1: `bun .built/stage.js --sample 1 --workers 6` (about an hour), then `--pool`, live-pack, `cloud.ts push`.
@@ -211,3 +211,11 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 - 27 Dec: the 3D picture went from 2880 to 1440 pixels wide within 11 s, local and public alike, whenever the browser itself draws 30 pictures a second (low battery). `prototype/src/gpu/sharp.ts` now tries fewer pixels for under a second and takes them back when they do not help. Public version c5b0144e. Not measured again with a charged battery.
 - 27 Dec 05:25: `/season/end` without a season in its address is the forecast's own final table (order, points, chances and range as under `/tables`); `?season=N` shows how example N ends. `tools/check-pages.ts` compares the two pages ("end"). ONLY takes one word; a list with | works only after "!". Public version 0e70a6db.
 - 27 Dec 05:19: live learned Hull 1-1 Liverpool (19 results). Newcastle v Man City was not in the source yet (its results were as of 21:14 UTC).
+
+### Every forecast match opens at once, 27 December
+- **What was wrong:** the example seasons of the latest forecast drew scores of their own (`prototype/standin.ts`), so almost none of their matches was one whose movement was stored. The page then worked it out on the visitor's device for 30 to 80 seconds.
+- **Now:** an example season is put together from the matches that are ready to watch (`ready()` in `prototype/forecast.ts`): score, minutes, scorers and movement are those of the match's own page. `walk.matches[].d` names the drawing. The page loads that drawing; there are no files of their own for matches of a season any more. The locked forecast works the same way, from its first drawing.
+- **How many seasons:** with one drawing of each match there is one season and no button "New simulation"; from two on there are six. The first ones share no match, later ones mix the drawings. "Simulate again" is offered only for a match with a second drawing that is ready.
+- **Schedule on GitHub, three faults found by running it:** several first calls of `npx wrangler` at once left it broken (one installs, the rest wait); the Mac's file notes hid the real message of tar (packed without them now); GNU tar closed the read-only folders of v3.2 before they were full (`--delay-directory-restore`).
+- **A pull keeps what the laptop has played out** (`cloud.ts pull` merges the pool). Always `bun scripts/live/cloud.ts pull --state-only` before a live run or a push from the laptop, because the schedule may have been there first.
+
