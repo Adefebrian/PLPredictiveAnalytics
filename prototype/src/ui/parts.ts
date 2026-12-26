@@ -35,7 +35,8 @@ export const twice = (label: string, now: [number, string], then: [number, strin
 export const span = (r: Range, lo: number, hi: number) => { const x = (v: number) => `${(Math.min(1, Math.max(0, (v - lo) / (hi - lo))) * 100).toFixed(1)}%`; return h("span", { class: "span", "aria-hidden": "true" }, h("i", { style: `left:${x(r.p25)};width:calc(${x(r.p75)} - ${x(r.p25)})` }), h("u", { style: `left:${x(r.mean)}` })); };
 /** A row of choices where exactly one is on. */
 /** The way between the league tables and the play-offs, on both pages: the play-offs have no place of their own in the menu. */
-export const twin = (on: "/tables" | "/play-offs") => h("nav", { class: "seg twin", "aria-label": "Tables" }, ([["/tables", "League tables"], ["/play-offs", "Play-offs"]] as const).map(([href, label]) => h("a", { href, ...(href === on ? { "aria-current": "page" } : {}) }, label)));
+export const NOW = "/tables?table=now";
+export const twin = (on: typeof NOW | "/tables" | "/play-offs") => h("nav", { class: "seg twin", "aria-label": "Tables" }, ([[NOW, "Table now"], ["/tables", "End of season"], ["/play-offs", "Play-offs"]] as const).map(([href, label]) => h("a", { href, ...(href === on ? { "aria-current": "page" } : {}) }, label)));
 export function seg<T extends string>(label: string, items: [T, string][], on: T, pick: (v: T) => void): HTMLElement {
   const el = h("div", { class: "seg", role: "radiogroup", "aria-label": label }, items.map(([v, t]) => h("button", { type: "button", role: "radio", "aria-checked": String(v === on), onclick: (e: Event) => { el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b === e.currentTarget))); pick(v); } }, t)));
   return el;

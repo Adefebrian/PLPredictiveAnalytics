@@ -5,7 +5,7 @@ export const SECTIONS: Record<string, Section> = {
   "": { title: "Season forecast", about: "Who wins the league, who goes up and who goes down: the chances of all 44 clubs, from {n} simulated seasons.", still: "season" },
   "season/walk": { title: "One simulated season", about: "One simulated season, day by day: every result, every scorer, and how the chances move. It is an example, not the forecast.", still: "ground" },
   "season/end": { title: "How one simulated season ends", about: "The final tables, the play-offs and the top scorers of one simulated season. It is an example, not the forecast.", still: "ground" },
-  tables: { title: "Forecast tables", about: "Expected points, likely places, and the chance of the title, the top four, promotion and relegation for every club in both leagues.", still: "" },
+  tables: { title: "Tables: now and at the end of the season", about: "The league tables now, and where every club is likely to finish: expected points, likely places, and the chance of the title, the top four, promotion and relegation for every club in both leagues.", still: "" },
   "play-offs": { title: "Championship play-offs", about: "Who reaches the Championship play-offs, who meets whom, and how likely each score is.", still: "ground" },
   fixtures: { title: "Fixtures", about: "Every match left in both leagues, with the chance of a home win, a draw and an away win, and the likeliest score.", still: "" },
   match: { title: "Match", about: "One match, before it is played: the chances, the likeliest scores, the players to watch, and one simulated match in 3D.", still: "match" },

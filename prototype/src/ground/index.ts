@@ -41,7 +41,7 @@ export async function start(app: HTMLElement, stage: HTMLElement) {
   /** Another club, chosen at the top: a page that can be about one club turns to it, every other page opens the club's own. */
   const turnTo = (slug: string | null) => {
     /* /match without a match is the old address of the list */ const at = location.pathname.replace(/^\/match\/?$/, "/fixtures"), open = at.split("/")[1]; keep(slug);
-    if (at.startsWith("/season/")) go(href({ ...read(), at: shared.trail?.at ?? 0, club: slug })); else if (open === "tables" || open === "fixtures") go(open === "tables" ? "/tables" : at + location.search.replace(/([?&])club=[^&]*&?/, "$1").replace(/[?&]$/, ""), true); else if (slug) go(`/club/${slug}`); else if (open === "club") go("/club"); else steer(at);
+    if (at.startsWith("/season/")) go(href({ ...read(), at: shared.trail?.at ?? 0, club: slug })); else if (open === "tables" || open === "fixtures") go(open === "tables" ? at + location.search : at + location.search.replace(/([?&])club=[^&]*&?/, "$1").replace(/[?&]$/, ""), true); else if (slug) go(`/club/${slug}`); else if (open === "club") go("/club"); else steer(at);
   };
   const asking = loadSeason(), [season, choice] = await Promise.all([asking, which(asking).catch(() => null)]); if (choice) { top.append(choice); app.querySelector("footer.foot")?.append(h("a", { href: "/record" }, "Track record")); }
   const views: Record<string, View> = {}; let able = true;

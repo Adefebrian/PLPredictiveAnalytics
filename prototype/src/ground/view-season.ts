@@ -42,7 +42,7 @@ export async function seasonView(s: Shared): Promise<View> {
       h("h1", null, `${club(lead.slug).name} have a ${prob(lead.events.title)} chance of winning the Premier League`),
       h("p", null, `Premier League and Championship 2026/27, forecast from ${sims} simulated seasons. The bigger the ${mark}, the bigger the chance of the title.`)),
     h("section", { class: "choose panel cut", "aria-label": "Where to start", onpointerover: steer, onclick: steer },
-      h("h2", null, "See the forecast"), h("div", { class: "three" }, way("/tables", "Forecast tables", "Where every club ends", true), way("/fixtures", "Fixtures", `${left} matches to play`), toClub),
+      h("h2", null, "See the forecast"), h("div", { class: "three" }, way("/tables", "Final tables", "Where every club is likely to end", true), way("/fixtures", "Fixtures", `${left} matches to play`), toClub),
       h("h2", { class: "or" }, "Or watch one simulated season", h("small", null, "An example, not the forecast")), h("div", { class: "two" }, wayA, wayB))));
   const small = h("section", { class: "beat small" },
     h("div", { class: "say cut" },
