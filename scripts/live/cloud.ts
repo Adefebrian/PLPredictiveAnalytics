@@ -25,7 +25,11 @@ const AFTER = 2.6;
 const FOR = 48;
 
 /* ---------- the store ---------- */
-const wrangler = async (...a: string[]) => { for (let k = 1; ; k++) { const r = await run(["npx", "--yes", "wrangler@4.177.0", "r2", "object", ...a, "--remote"], ROOT, { WRANGLER_SEND_METRICS: "false" }); if (r.code === 0) return true; if (/does not exist|not found|404/i.test(r.text)) return false; if (k === 3) stop(`wrangler ${a[0]} ${a[1]}: ${r.text.slice(-600)}`); await Bun.sleep(5000 * k); } };
+const WRANGLER = ["npx", "--yes", "wrangler@4.177.0"];
+/** On a new machine the first call installs wrangler. Several first calls at once install it over each other and leave it broken, so all wait for one. */
+let installed: Promise<void> | null = null;
+export const install = () => (installed ??= (async () => { const r = await run([...WRANGLER, "--version"], ROOT, { WRANGLER_SEND_METRICS: "false" }); if (r.code !== 0) stop(`wrangler could not be installed: ${r.text.slice(-600)}`); })());
+const wrangler = async (...a: string[]) => { await install(); for (let k = 1; ; k++) { const r = await run([...WRANGLER, "r2", "object", ...a, "--remote"], ROOT, { WRANGLER_SEND_METRICS: "false" }); if (r.code === 0) return true; if (/does not exist|not found|404/i.test(r.text)) return false; if (k === 3) stop(`wrangler ${a[0]} ${a[1]}: ${r.text.slice(-600)}`); await Bun.sleep(5000 * k); } };
 const put = async (bucket: string, key: string, file: string, type = "application/octet-stream") => { if (LOCAL) { await mkdir(dirname(join(LOCAL, bucket, key)), { recursive: true }); await cp(file, join(LOCAL, bucket, key)); } else if (!(await wrangler("put", `${bucket}/${key}`, "--file", file, "--content-type", type))) stop(`the store ${bucket} is not there`); };
 const get = async (bucket: string, key: string, file: string) => { await mkdir(dirname(file), { recursive: true }); if (LOCAL) { if (!existsSync(join(LOCAL, bucket, key))) return false; await cp(join(LOCAL, bucket, key), file); return true; } return wrangler("get", `${bucket}/${key}`, "--file", file); };
 const drop = async (bucket: string, key: string) => { if (LOCAL) await rm(join(LOCAL, bucket, key), { force: true }); else await wrangler("delete", `${bucket}/${key}`); };
