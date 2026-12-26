@@ -1,7 +1,7 @@
 /**
  * Two forecasts: the original, fixed when it was published (the "base" in the code and in the contracts), and the latest one,
- * which learned from the matches played since ("live", contracts/live.ts). A page opens with the latest. The reader can change
- * it at the top, per tab; every question to the server then carries the choice, so one screen never holds numbers of both
+ * which learned from the matches played since ("live", contracts/live.ts). A page opens with the latest. The reader can open
+ * the locked one from the track record, per tab; every question to the server then carries the choice, so one screen never holds numbers of both
  * without saying so. Nothing here shows, or is asked for, while there is only the original.
  */
 import type { ClubEvent, LiveRecord, LiveState, Shift } from "../../../contracts/live.ts";
@@ -51,27 +51,27 @@ export const loadRecord = async () => { const r = await ask("/api/live/record");
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
 export const matches = (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "match" : "matches"}`;
 /** The one sentence about proof, the same wherever it stands. */
-export const proven = (s: LiveState) => (s.proof.better ? `Better than the original at calling matches, with 95% confidence over ${matches(s.proof.matches)}.` : "Not yet proven better at calling matches than the original.");
+export const proven = (s: LiveState) => (s.proof.better ? `Better than the locked one at calling matches, with 95% confidence over ${matches(s.proof.matches)}.` : "Not yet proven better at calling matches than the locked one.");
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/London" });
 /** "Chelsea 0-2 Aston Villa, 21 December": the matches it learned from, by name while they fit in a line. */
 export const named = (s: Told, dated = true) => s.since.map((m) => `${club(m.home).short_name} ${m.score.home}-${m.score.away} ${club(m.away).short_name}${dated ? `, ${date(m.kickoff_utc)}` : ""}`);
 /** True while live gives every match still to play the very chances of the base. Read from the numbers, not from the weight. */
 export const sameMatches = (s: LiveState | null) => !!s && Object.values(s.shifts.fixtures).every((f) => (["home", "draw", "away"] as const).every((k) => f[k].live === f[k].base));
 /** Under a list of match chances, while they are the original's. Empty there, and once they differ. */
-export const unmoved = () => { if (chosen !== "live" || !state?.learned_from) return ""; if (sameMatches(state)) return "The chances of single matches are still those of the original forecast. The new results move the season chances."; const most = Math.max(0, ...Object.values(state.shifts.fixtures).flatMap((f) => [f.home, f.draw, f.away].map((s) => Math.abs(s.live - s.base) * 100))); return most < 0.5 ? `The new results move single matches very little: no chance is more than ${(Math.ceil(most * 10) / 10).toFixed(1)} points away from the original forecast.` : ""; };
+export const unmoved = () => { if (chosen !== "live" || !state?.learned_from) return ""; if (sameMatches(state)) return "The new results have moved the season chances, not yet the chances of single matches."; const most = Math.max(0, ...Object.values(state.shifts.fixtures).flatMap((f) => [f.home, f.draw, f.away].map((s) => Math.abs(s.live - s.base) * 100))); return most < 0.5 ? `The newest results changed these chances by at most ${(Math.ceil(most * 10) / 10).toFixed(1)} percentage points.` : ""; };
 /** "20 December": the last day the original forecast knows. Empty in a pack that does not say. */
 export const fixedOn = (s: Told | null = news) => (s?.through ? date(s.through) : "");
 const short = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" });
 
 let saying = ""; /** The sentence under the switch, for the pages that say it again. */ export const about = () => saying;
-/** Which of the two forecasts is shown, and one sentence about it. Null while there is only the original. */
+/** One line at the top of every page: how new the forecast is. Which of the two it is only matters to a reader who opened the locked one, from the track record or from a finished match: then the line says so and leads back. Null while there is only the original. */
 export async function which(clubs: Promise<unknown>): Promise<HTMLElement | null> {
   if (!there()) return null; const r = await ask("/api/live"); if (!r.ok) return null; const s = (await r.json()) as Told; await clubs; news = s; if (chosen === "live") state = s;
   const newer = h("button", { type: "button", class: "newer", hidden: true, onclick: () => location.reload() }, "Show new results"); if (chosen === "live") watch(newer);
-  const button = (to: "base" | "live", label: string, day: string | undefined) => h("button", { type: "button", "data-forecast": to, "aria-pressed": String(chosen === to), onclick: () => { if (chosen !== to) choose(to); } }, label, day ? h("small", null, short(day)) : null), old = Date.now() - Date.parse(s.generated_at) > 36 * 3600e3, n = s.learned_from, since = fixedOn(s) ? ` since ${fixedOn(s)}` : "";
-  const says = chosen === "live" ? [n ? `Forecast to the end of the season. Counts ${n.toLocaleString("en-GB")} new ${n === 1 ? "result" : "results"}${since}. ` : `Forecast to the end of the season. No new result${since} yet, so it is the same as the original. `, n ? proven(s) : "", old ? ` Made on ${when(s.generated_at)}.` : ""] : [`Forecast to the end of the season. Made from the results${since.replace(" since", " to")} and never changed since. `, n ? `The latest forecast counts ${n.toLocaleString("en-GB")} more.` : ""];
-  saying = says.join("").trim().replace(/^Forecast to the end of the season\. /, "").replace(/^Counts/, "This forecast counts").replace(/^Made/, "This forecast was made"); return h("div", { class: "which" }, h("div", { class: "seg", role: "group", "aria-label": "Which forecast" }, button("live", "Latest", s.since[0]?.kickoff_utc ?? s.through), button("base", "Original", s.through)),
-    h("p", null, s.test ? h("strong", { class: "test" }, "Test data, not a forecast. ") : null, says[0], h("span", { class: "also" }, ...says.slice(1))), h("a", { class: "more", href: "/record" }, "Track record"), newer);
+  const old = Date.now() - Date.parse(s.generated_at) > 36 * 3600e3, last = s.since[0]?.kickoff_utc ?? s.through, live = chosen === "live", made = old ? ` Worked out on ${when(s.generated_at)}.` : "";
+  saying = live ? (last ? `Updated with results to ${date(last)}.${made}` : "") : `This is the locked forecast${fixedOn(s) ? ` of ${fixedOn(s)}` : ""}. It is never changed, so it can be checked against what really happens.`;
+  const words = h("div", { class: "newness" }, s.test ? h("strong", { class: "test" }, "Test data, not a forecast. ") : null, h("span", { class: "full" }, h("strong", null, live ? "Forecast for the rest of the season." : `Locked forecast${fixedOn(s) ? ` of ${fixedOn(s)}` : ""}.`), live ? ` ${saying}` : " Never changed, so it can be checked against what really happens."), h("span", { class: "tiny" }, live ? "Updated" : "Locked", last ? h("small", null, short(live ? last : s.through ?? last)) : null));
+  return h("div", { class: live ? "which" : "which fixed" }, words, live ? null : h("button", { type: "button", "data-forecast": "live", onclick: () => choose("live") }, "Back to the latest"), h("a", { class: "more", href: "/record" }, "Track record"), newer);
 }
 /** Looks every five minutes whether a match has been added. A page nobody looks at starts again by itself; one that is being read says so and waits. */
 function watch(button: HTMLElement) {
@@ -84,11 +84,11 @@ function watch(button: HTMLElement) {
 export const far = (s: Shift): string => { const d = (s.live - s.base) * 100; return s.clear && Math.abs(d) >= 0.5 ? `${d < 0 ? "−" : "+"}${Math.abs(d).toFixed(1)}` : ""; };
 /** The same in words, to stand after the sentence of a chance in its tooltip. Empty in the original. */
 export function change(s: Shift | undefined | null): string {
-  if (!s || chosen !== "live") return ""; if (s.live === s.base) return " The same in the original forecast."; const was = `In the original forecast: ${exact(s.base)}`; if (!s.clear) return ` ${was}, no clear change.`;
+  if (!s || chosen !== "live") return ""; if (s.live === s.base) return " The newest results did not change it."; const was = `Before the newest results: ${exact(s.base)}`; if (!s.clear) return ` ${was}, no clear change.`;
   const d = (s.live - s.base) * 100, k = s.base > 0 ? s.live / s.base : 0; return Math.abs(d) >= 0.05 ? ` ${was}. It ${d < 0 ? "fell" : "rose"} by ${Math.abs(d).toFixed(1)} percentage points.` : !k ? ` ${was}.` : ` ${was}. It is now about ${(k > 1 ? k : 1 / k).toFixed(1)} times ${k > 1 ? "as likely" : "less likely"}.`;
 }
 /** What the small figures beside a chance are, short and long. */
-export const changed = () => `change since ${fixedOn() || "the original forecast"}, in percentage points`;
+export const changed = () => `change from the last ${matches(news?.learned_from ?? 0)}, in percentage points`;
 const MEANS = () => `Small figures: ${changed()}.`;
 /** For the title over a column of chances: what the small figures in it are. Nothing in the original. */
 export const means = (): { "data-tip"?: string } => (chosen === "live" ? { "data-tip": MEANS() } : {});
