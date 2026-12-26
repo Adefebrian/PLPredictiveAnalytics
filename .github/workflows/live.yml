@@ -68,11 +68,12 @@ jobs:
       - name: Build the site's code
         if: steps.run.outputs.new == 'true'
         run: cd prototype && bun install --frozen-lockfile && bun run build
-      # Ten minutes for the next matches, so they start at once in 3D. The others are worked out in the visitor's browser.
+      # Matches that were played out before are kept while they still fit the new forecast (prototype/carry.ts). Ten minutes for
+      # those that do not, the next ones first, so every match starts at once in 3D and on the 2D board.
       - name: Movements of the next matches
         if: steps.run.outputs.new == 'true'
         continue-on-error: true
-        run: cd prototype && timeout --signal=TERM --kill-after=240 600 bun .built/stage.js --live --sample 0 --limit 22 --workers "$(nproc)"
+        run: cd prototype && timeout --signal=TERM --kill-after=240 600 bun .built/stage.js --live --sample 0 --workers "$(nproc)"
       - name: Pack every answer for the site
         if: steps.run.outputs.new == 'true'
         run: cd prototype && bun tools/live-pack.ts ../data/processed/live/out

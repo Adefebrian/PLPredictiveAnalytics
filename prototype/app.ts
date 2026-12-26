@@ -78,6 +78,7 @@ const { stage, progress, stored } = createStaging(CACHE);
 const spare = async () => !held(CACHE) && ((await battery()) ?? 100) > 25;
 /** The same, with how the players get where they have to be. */
 async function drawing(M: Model, id: string, sample: number, inSeason: number | null, ahead = false, /** Only what is stored: the reader's browser works out the rest. */ only = false): Promise<Drawing | null> {
+  const had = inSeason == null ? await M.kept(id, sample) : null; if (had) return had.drawing;
   if (ahead && !(await spare())) return null; const P = await M.played(id, sample, inSeason); if (!P) return null; const { f: _f, R: _R, ...rest } = P;
   return { ...rest, patience: (await (only ? stored(jobOf(P)) : stage(jobOf(P), ahead)))?.patience ?? null, sample };
 }

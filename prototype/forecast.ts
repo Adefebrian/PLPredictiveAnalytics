@@ -4,7 +4,7 @@
  */
 import { existsSync } from "node:fs";
 import { realpath } from "node:fs/promises";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import type { Award, Bracket, FixtureForecast, Heatmap, MatchReport, MatchTimeline, Photo, PlayerForecast, SeasonForecast, Squad } from "../contracts/forecast.ts";
 import type { LiveState } from "../contracts/live.ts";
 import { aimed, type Own, type Placement } from "../docs/design/night/aim.ts";
@@ -12,8 +12,10 @@ import { fillKinds, type Table } from "../docs/design/night/kinds.ts";
 import type { Ev } from "../docs/design/night/match.ts";
 import type { Traits } from "../docs/design/night/brain.ts";
 import type { Gift } from "../docs/design/night/takeon.ts";
+import { type Kept, lapsed, moved, pool, wasOf } from "./carry.ts";
+import { type Kept as Staged, version } from "./staging.ts";
 import { carried } from "./takes.ts";
-import { lineupsOf, onThePitch, seated, type Sources } from "./match-data.ts";
+import { type Drawing, lineupsOf, onThePitch, seated, type Sources } from "./match-data.ts";
 import { drawMatch, type Settled } from "./src/match/sample.ts";
 import { playedOf, type Played } from "./src/match/played.ts";
 import { walker } from "./walk.ts";
@@ -85,7 +87,14 @@ async function played(id: string, sample: number, inSeason: number | null) {
 }
 /** Which forecast an answer came from, read from the folder and what is in it: a page that meets another one starts again. */
 const mark = () => Bun.hash(`${dir} ${Bun.file(join(dir, "season.json")).lastModified}`).toString(36);
-return { dir, F, season, played, mark };
+/** Matches that were played out before, for this forecast or an earlier one (carry.ts). Only Live has them; the base is never drawn anew. */
+const held = from ? pool(join(dirname(dir), "pool")) : null;
+async function kept(id: string, sample: number): Promise<{ drawing: Drawing; broken: string[] } | null> {
+  const all = held ? (await held.all(id)).filter((k) => k.sample === sample && k.code === version()) : []; if (!all.length) return null;
+  const [fixtures, reports] = await Promise.all([F.fixtures(), F.reports()]), f = fixtures.find((x) => x.id === id), R = reports.find((x) => x.fixture_id === id); if (!f?.forecast || !R) return null;
+  const k = all.find((x) => !lapsed(x, f, R)); return k ? { broken: k.broken, drawing: { ...k.drawing, sample, tl: { ...k.drawing.tl, win_probability: moved(k.drawing.tl.win_probability, f.forecast) } } } : null;
+}
+return { dir, F, season, played, kept, mark };
 }
 export type Model = ReturnType<typeof open>;
 
@@ -111,6 +120,11 @@ export async function live(from: Model): Promise<(Model & { state: LiveState }) 
   if (why) { if (told !== why) console.warn(`The live forecast is not shown: ${why}.`); told = why; return null; }
   if (kept?.dir !== dir) kept = open(dir, from);
   return { ...kept!, state };
+}
+/** Puts a match that has been played out among those Live keeps. */
+export function keep(P: NonNullable<Awaited<ReturnType<Model["played"]>>>, done: Staged, sample: number, dir: string): Promise<boolean> {
+  const { f, R, ...drawn } = P, k: Kept = { code: version(), from: basename(dir), sample, was: wasOf(P.tl, f, R), broken: done.broken, drawing: { ...drawn, patience: done.patience, sample } };
+  return pool(join(dirname(LIVE), "pool")).add(f.id, k);
 }
 /** What the staging of such a match depends on, and nothing else. */
 export const jobOf = (P: NonNullable<Awaited<ReturnType<Model["played"]>>>): Played => playedOf(P, P.R.home.players, P.R.away.players);

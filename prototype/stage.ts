@@ -7,6 +7,8 @@
  *   bun run stage --workers 4 --sample 1     only the second drawing
  *   bun run stage --season 0 --limit 21      only the first season, its next 21 matches
  *   bun run stage --live                the live forecast instead of the published one
+ *   bun run stage --pool                nothing is staged: what the published forecast has ready is put among the matches live
+ *                                       mode keeps (carry.ts). Once per base, and whenever more of the base has been staged
  *   bun run stage --battery 20          without a charger: takes no new match once the battery is down to 20%
  * Ctrl-C or `kill <process>` ends it cleanly: the matches in hand are finished, no further one is begun. A second time ends it at once.
  * It stages the forecast ../data/forecast/published points at. Whatever is already there is passed over, so a run that was
@@ -18,7 +20,7 @@
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { base, here, jobOf, live } from "./forecast.ts";
+import { base, here, jobOf, keep, live } from "./forecast.ts";
 import { DRAWINGS } from "./src/lib/where.ts";
 import { FIRST } from "./src/season/run.ts";
 import { battery, createStaging, held, RUN, version } from "./staging.ts";
@@ -28,6 +30,10 @@ const limit = flag("limit", 0) || Infinity, workers = Math.min(8, flag("workers"
 if (held(cache)) { console.error("Storing is on hold. Remove .cache/staged/hold to go on."); process.exit(1); }
 const B = await base(), M = given("live") ? await live(B) : B; if (!M) { console.error("There is no live forecast now."); process.exit(1); }
 const { dir, F, played } = M;
+if (given("pool")) {
+  let put = 0, had = 0, none = 0; for (const f of await F.fixtures()) if (f.status === "scheduled" && f.forecast) for (let k = 0; k < DRAWINGS; k++) { const P = await played(f.id, k, null), done = P && (await staging.stored(jobOf(P))); if (!done) none++; else if (await keep(P, done, k, dir)) put++; else had++; }
+  console.log(`${put} matches put among those live mode keeps, ${had} were there, ${none} are not played out yet`); process.exit();
+}
 const next = (await F.fixtures()).filter((f) => f.status === "scheduled" && f.forecast).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || a.id.localeCompare(b.id)).slice(0, limit);
 const drawing = (sample: number) => ({ sample, season: null as number | null }), inSeason = (season: number) => ({ sample: 0, season: season as number | null }), upTo = (from: number, to: number) => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
 const turns = one >= 0 ? [drawing(one)] : only >= 0 ? [inSeason(only)] : [drawing(0), inSeason(FIRST), ...upTo(1, DRAWINGS).map(drawing), ...upTo(0, (await M.season(0))?.of ?? 0).filter((n) => n !== FIRST).map(inSeason)];
@@ -46,13 +52,13 @@ for (const s of ["SIGINT", "SIGTERM"] as const) process.on(s, () => { if (empty)
 const clock = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`);
 await Promise.all(Array.from({ length: workers }, async () => {
   while (at < list.length) {
-    const t = list[at++]!, { f, sample, season } = t, name = `${f.id} ${f.home} v ${f.away}`, P = await played(f.id, sample, season); if (!P) { failed++; close(t, name, [], "not possible"); continue; } const job = jobOf(P), had = await staging.stored(job);
-    if (had) { there++; close(t, name, had.broken, `stored before, ${laws(had.broken.length)}`); continue; }
+    const t = list[at++]!, { f, sample, season } = t, name = `${f.id} ${f.home} v ${f.away}`, P = await played(f.id, sample, season), old = season == null ? await M.kept(f.id, sample) : null; if (old) { there++; close(t, name, old.broken, `kept from before, ${laws(old.broken.length)}`); continue; } if (!P) { failed++; close(t, name, [], "not possible"); continue; } const job = jobOf(P), had = await staging.stored(job);
+    if (had) { if (given("live") && season == null) await keep(P, had, sample, dir); there++; close(t, name, had.broken, `stored before, ${laws(had.broken.length)}`); continue; }
     if (least && !empty) { const now = await battery(); if (now != null && now <= least && !empty) { empty = true; console.log(`Battery at ${now}%, no further match is begun.`); } } if (empty) continue;
     if (version() !== code) { at = list.length; console.error("The code changed during this run. Start it again."); process.exitCode = 1; return; }
     if ((await (given("live") ? live(await base()) : base()))?.dir !== dir) { at = list.length; console.error("Another forecast was published during this run. Start it again."); process.exitCode = 1; return; }
     const t0 = Date.now(), ok = await staging.stage(job, true), s = (Date.now() - t0) / 1000; if (!ok) { failed++; close(t, name, [], "could not be staged"); continue; }
-    made++; spent += s; close(t, name, ok.broken, `${s.toFixed(1)} s, ${laws(ok.broken.length)}`);
+    if (given("live") && season == null) await keep(P, ok, sample, dir); made++; spent += s; close(t, name, ok.broken, `${s.toFixed(1)} s, ${laws(ok.broken.length)}`);
   }
 }));
 const old = (() => { try { return readdirSync(join(cache, "staged")).filter((d) => d !== code && d !== "running" && d !== "hold").length; } catch { return 0; } })();
