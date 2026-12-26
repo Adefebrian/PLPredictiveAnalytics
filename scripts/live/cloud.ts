@@ -34,8 +34,10 @@ const put = async (bucket: string, key: string, file: string, type = "applicatio
 const get = async (bucket: string, key: string, file: string) => { await mkdir(dirname(file), { recursive: true }); if (LOCAL) { if (!existsSync(join(LOCAL, bucket, key))) return false; await cp(join(LOCAL, bucket, key), file); return true; } return wrangler("get", `${bucket}/${key}`, "--file", file); };
 const drop = async (bucket: string, key: string) => { if (LOCAL) await rm(join(LOCAL, bucket, key), { force: true }); else await wrangler("delete", `${bucket}/${key}`); };
 
-const tar = async (...a: string[]) => { const r = await run(["tar", ...a], ROOT); if (r.code !== 0) stop(`tar: ${r.text.slice(-600)}`); };
-const pack = (file: string, paths: string[]) => tar("--exclude=.DS_Store", "--use-compress-program", "zstd -9 -T0", "-cf", file, ...paths);
+/** A Mac adds its own notes to every file. The tar of another machine names each of them, thousands of lines, so they are left out here and never hide a real fault. */
+const NOTES = /Ignoring unknown extended header keyword/;
+const tar = async (...a: string[]) => { const r = await run(["tar", ...a], ROOT, { COPYFILE_DISABLE: "1" }); if (r.code !== 0) stop(`tar: ${r.text.split("\n").filter((l) => !NOTES.test(l)).join("\n").slice(0, 1500)}`); };
+const pack = (file: string, paths: string[]) => tar("--no-xattrs", "--exclude=.DS_Store", "--use-compress-program", "zstd -9 -T0", "-cf", file, ...paths);
 const unpack = (file: string, to = ROOT) => tar("--use-compress-program", "zstd -d", "-xf", file, "-C", to);
 
 /* ---------- what there is to do ---------- */
