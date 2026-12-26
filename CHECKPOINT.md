@@ -186,3 +186,12 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 - **Release folder:** 9,375 files, 397 MiB, `deploy/check.ts` all hold on Cloudflare's local server, all 25 kinds of page at 1440 and 390 px without a fault, 60 fps at 1x and 3x (718 frames, none late, 1440x900).
 - **Not tried yet:** the run on a real GitHub machine (whether every source answers there, how long it takes), and the real Cloudflare.
 - **Left for Brian:** the steps under "Once" in `deploy/README.md`. The schedule is switched off in the repository until the key is in.
+
+## 2026-12-27 03:55, published at https://pl.adefebrian.com
+
+- **Public:** Worker `pl-adefebrian` (version `80a6a8ee`), 9,354 files, custom domain connected. `deploy/check.ts` holds on the public address except the AI crawler switch, which only the dashboard has. For the first minute some addresses answered 500 "Script not found" while the new Worker spread; after that 150 of 150 requests were good.
+- **Stores:** `pl-adefebrian-live` holds the pack `20261226T185046Z-b642db51ed` (18 results); `pl-adefebrian-engine` holds the engine's data for v3.2 and the state. Neither is open to the internet.
+- **Labels:** every match says "Real result", "Forecast" or "Simulated" (`prototype/src/ui/parts.ts`).
+- **Cloudflare's own visitor counter** is added to the page by the zone and refused by our content policy: one line in the console, nothing else. Allowing it is a choice for the owner.
+- **Left for Brian:** key for GitHub (R2 edit only), then switch the schedule on; AI crawler switch. Until then new results come in only by a run on the laptop.
+- `.claudflare` in the project folder is the owner's key file: ignored by git, not needed by any script (wrangler is signed in).
