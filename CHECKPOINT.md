@@ -197,3 +197,12 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 - **Cloudflare's own visitor counter** is added to the page by the zone and refused by our content policy: one line in the console, nothing else. Allowing it is a choice for the owner.
 - **Left for Brian:** key for GitHub (R2 edit only), then switch the schedule on; AI crawler switch. Until then new results come in only by a run on the laptop.
 - `.claudflare` in the project folder is the owner's key file: ignored by git, not needed by any script (wrangler is signed in).
+
+## 2026-12-27 05:00, every match opens in 3D and 2D at once
+
+- Fault: the site opens with the latest forecast, and only 22 of its 491 matches had their movement stored. The others showed a grey 3D button and an empty 2D board until the visitor's device had worked it out (30 to 80 s).
+- Fix: `prototype/carry.ts`. Matches that were played out once stay in `data/forecast/live/pool/<match>.json` and are shown for as long as they still fit the newest forecast (score let through with new chance over old chance; same squad and positions; nobody more than 20 points less likely to play). Travels to GitHub inside the state of live mode, so it holds after every update.
+- `bun .built/stage.js --pool` puts what the base has staged into the pool (once per base). `--live --sample 0` stages only the matches that no longer fit.
+- Public check: 491 of 491 carry their movement, four picked at random opened in 3 to 7 s. Pack `20261226T185046Z-fbe3a32a76`.
+- Trial on GitHub (branch deleted again): the Linux build has the same code mark `17n3hadxgqutm`, the engine builds there in 2 min 53 s. Its maths differ in the last digit, which is why the pool goes by match and not by content.
+- Still worked out on the visitor's device: "Simulate again" (drawing 1 has 3 of 491, drawing 2 none) and most matches inside a simulated season. To prepare drawing 1: `bun .built/stage.js --sample 1 --workers 6` (about an hour), then `--pool`, live-pack, `cloud.ts push`.
