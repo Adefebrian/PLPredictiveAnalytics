@@ -1,0 +1,1226 @@
+{
+"about": "Corrections made by eye, looking only at each player's own licensed photo: 'light' where the photo is plainly too dim or too bright, 'hair' where a cap, band or background hid it, 'style' and 'beard' for the haircut. Players not listed use what looks.py measured.",
+"players": {
+"Lewis Miley": {
+"light": 72
+},
+"Vitor Reis": {
+"light": 66
+},
+"Fabian Schär": {
+"light": 72
+},
+"Sean Steur": {
+"light": 72
+},
+"Harvey Vale": {
+"light": 70
+},
+"Andri Gudjohnsen": {
+"light": 74
+},
+"Jay Stansfield": {
+"light": 73
+},
+"Sydie Peck": {
+"light": 72
+},
+"Callum Styles": {
+"light": 70
+},
+"Caleb Taylor": {
+"light": 70
+},
+"Vitaly Janelt": {
+"light": 72
+},
+"Lewis O'Brien": {
+"light": 72
+},
+"Jake Cooper": {
+"light": 72
+},
+"Jason Knight": {
+"light": 72
+},
+"Melker Widell": {
+"light": 74
+},
+"Victor Lindelöf": {
+"light": 72
+},
+"Chris Mepham": {
+"light": 72
+},
+"Sonny Bradley": {
+"light": 70
+},
+"Manor Solomon": {
+"light": 70
+},
+"Anthony Patterson": {
+"light": 73
+},
+"Mads Hermansen": {
+"light": 73
+},
+"Max O'Leary": {
+"light": 70
+},
+"Alfie Devine": {
+"light": 72
+},
+"Tino Livramento": {
+"light": 62
+},
+"Sander Berge": {
+"light": 72
+},
+"Alex Cochrane": {
+"light": 72
+},
+"Sven Botman": {
+"light": 72
+},
+"Nick Pope": {
+"light": 72
+},
+"Harvey Barnes": {
+"light": 71
+},
+"Lloyd Jones": {
+"light": 70
+},
+"James Bree": {
+"light": 70
+},
+"Scott Twine": {
+"light": 70
+},
+"Adam Armstrong": {
+"light": 71
+},
+"Jacob Ramsey": {
+"light": 58,
+"hair": "#241c18"
+},
+"Zak Sturge": {
+"light": 48
+},
+"Arthur Okonkwo": {
+"light": 44,
+"style": "braids"
+},
+"Boubacar Kamara": {
+"light": 56
+},
+"Kévin Keben": {
+"light": 44
+},
+"Glen Kamara": {
+"light": 44
+},
+"Samuel Iling-Junior": {
+"light": 46
+},
+"Issa Diop": {
+"light": 48
+},
+"Ethan Ampadu": {
+"light": 56
+},
+"Bosun Lawal": {
+"light": 44,
+"style": "braids"
+},
+"Callum Doyle": {
+"light": 72
+},
+"Daichi Kamada": {
+"light": 74
+},
+"Regan Slater": {
+"light": 76,
+"style": "long"
+},
+"Jarrad Branthwaite": {
+"light": 76
+},
+"Alex Robertson": {
+"light": 74
+},
+"Dara O'Shea": {
+"light": 76
+},
+"Rio Cardines": {
+"light": 56
+},
+"Aladji Bamba": {
+"light": 38
+},
+"Rabby Nzingoula": {
+"light": 36
+},
+"Michael Kayode": {
+"light": 36
+},
+"Anthony Musaba": {
+"light": 38
+},
+"Adilson Malanda": {
+"light": 38
+},
+"Virgil van Dijk": {
+"light": 58,
+"style": "swept"
+},
+"Yoane Wissa": {
+"style": "bald",
+"hair": "#17130f"
+},
+"Lyndon Dykes": {
+"style": "bald"
+},
+"Antoine Semenyo": {
+"style": "braids",
+"hair": "#17130f"
+},
+"Jérémy Doku": {
+"style": "braids",
+"hair": "#17130f",
+"light": 40
+},
+"Calvin Bassey": {
+"style": "braids"
+},
+"Dion Sanderson": {
+"style": "braids"
+},
+"Tyreece Campbell": {
+"style": "braids",
+"light": 40
+},
+"David Raya": {
+"style": "braids",
+"hair": "#1a1715",
+"light": 68
+},
+"Rico Lewis": {
+"style": "curls"
+},
+"Chris Richards": {
+"style": "curls"
+},
+"Hamza Choudhury": {
+"style": "curls",
+"light": 54
+},
+"Nico O'Reilly": {
+"style": "curls",
+"light": 56
+},
+"Neto Borges": {
+"style": "curls",
+"light": 54
+},
+"Pierce Charles": {
+"style": "curls",
+"light": 48
+},
+"Yéremy Pino": {
+"style": "curls"
+},
+"Ayyoub Bouaddi": {
+"style": "long",
+"hair": "#1a1715"
+},
+"Nick Woltemade": {
+"style": "long",
+"hair": "#b08a58"
+},
+"Lukás Hornícek": {
+"style": "long"
+},
+"Lukáš Horníček": {
+"style": "long"
+},
+"Jack Grealish": {
+"style": "swept",
+"hair": "#5a4433"
+},
+"James Trafford": {
+"style": "swept"
+},
+"Jacob Widell Zetterström": {
+"style": "swept",
+"light": 73
+},
+"Alisson Becker": {
+"style": "swept",
+"beard": true
+},
+"Amar Dedic": {
+"style": "swept"
+},
+"Rúben Dias": {
+"beard": true
+},
+"Josko Gvardiol": {
+"beard": true
+},
+"Gianluigi Donnarumma": {
+"beard": true
+},
+"Mateo Kovacic": {
+"beard": true
+},
+"Bruno Fernandes": {
+"beard": true
+},
+"Matheus Nunes": {
+"beard": true,
+"hair": "#241c18"
+},
+"Omar Marmoush": {
+"beard": true,
+"light": 62
+},
+"Rayan Aït-Nouri": {
+"beard": true
+},
+"José Sá": {
+"beard": true
+},
+"Ben Brereton": {
+"beard": true
+},
+"Viktor Johansson": {
+"beard": true
+},
+"Anthony Elanga": {
+"hair": "#1a1715"
+},
+"Iliman Ndiaye": {
+"hair": "#17130f"
+},
+"Bazoumana Touré": {
+"hair": "#17130f"
+},
+"Marc Guéhi": {
+"hair": "#17130f"
+},
+"Joelinton": {
+"hair": "#a8845a"
+},
+"Erling Haaland": {
+"hair": "#b08a58"
+},
+"Lewis Hall": {
+"hair": "#b08a58"
+},
+"Matias Fernandez-Pardo": {
+"hair": "#241c18"
+},
+"Phil Foden": {
+"hair": "#241c18"
+},
+"Malick Thiaw": {
+"hair": "#241c18",
+"light": 54
+},
+"Daniel Jebbison": {
+"light": 56
+},
+"Enzo Fernández": {
+"light": 74
+},
+"Olivier Boscagli": {
+"light": 70
+},
+"Michele Di Gregorio": {
+"light": 70
+},
+"Leon Goretzka": {
+"light": 70
+},
+"Ferdi Kadıoğlu": {
+"light": 68
+},
+"Taylor Harwood-Bellis": {
+"light": 70
+},
+"Jorrel Hato": {
+"light": 36
+},
+"Julio Soler": {
+"light": 62
+},
+"Marco Bizot": {
+"light": 72
+},
+"Mats Wieffer": {
+"light": 70
+},
+"Jason Steele": {
+"light": 72
+},
+"Tyrone Mings": {
+"light": 52
+},
+"Callum Wilson": {
+"light": 55
+},
+"Tammy Abraham": {
+"light": 46
+},
+"El Hadji Malick Diouf": {
+"light": 36
+},
+"Moisés Caicedo": {
+"light": 46
+},
+"Georginio Rutter": {
+"light": 56
+},
+"Bradley Burrowes": {
+"light": 52
+},
+"Reece James": {
+"light": 54
+},
+"Promise David": {
+"light": 42
+},
+"Mohamed Belloumi": {
+"light": 68
+},
+"Rodrigo Muniz": {
+"light": 62
+},
+"Jack Rudoni": {
+"light": 72
+},
+"Kiernan Dewsbury-Hall": {
+"light": 72
+},
+"Gonzalo García": {
+"light": 70
+},
+"Jake O'Brien": {
+"light": 74
+},
+"David Affengruber": {
+"light": 70
+},
+"Axel Disasi": {
+"light": 40
+},
+"Lucas Gourna-Douath": {
+"light": 44
+},
+"Ethan Pinnock": {
+"light": 46
+},
+"Quinten Timber": {
+"light": 56
+},
+"Caleb Yirenkyi": {
+"light": 40
+},
+"Antonee Robinson": {
+"light": 60
+},
+"Frank Onyeka": {
+"light": 32
+},
+"Sidiki Cherif": {
+"light": 32
+},
+"Ryan Sessegnon": {
+"light": 40
+},
+"Sorba Thomas": {
+"light": 45
+},
+"Hidemasa Morita": {
+"light": 68
+},
+"Kieran Dowell": {
+"light": 70
+},
+"Cheick Doucouré": {
+"light": 42
+},
+"Takehiro Tomiyasu": {
+"light": 70
+},
+"Borna Sosa": {
+"light": 72
+},
+"Chadi Riad": {
+"light": 62
+},
+"Jorge Cuenca": {
+"light": 70
+},
+"Jack Butland": {
+"light": 71
+},
+"Konstantinos Tzolakis": {
+"light": 72
+},
+"Beto": {
+"light": 48
+},
+"Joachim Andersen": {
+"light": 72
+},
+"Hayden Hackney": {
+"light": 70
+},
+"Lewie Coyle": {
+"light": 71
+},
+"Matt Grimes": {
+"light": 71
+},
+"Emile Smith Rowe": {
+"light": 73
+},
+"Tom Cairney": {
+"light": 70
+},
+"Matt Crooks": {
+"light": 70
+},
+"Joe Gelhardt": {
+"light": 74
+},
+"Joël Latibeaudiere": {
+"light": 50
+},
+"Michael Keane": {
+"light": 72
+},
+"Abdoul Ouattara": {
+"light": 32
+},
+"Joshua Zirkzee": {
+"light": 60
+},
+"Zian Flemming": {
+"light": 70
+},
+"Chris Wood": {
+"light": 68
+},
+"Harry Maguire": {
+"light": 72
+},
+"Benjamin Sesko": {
+"light": 70
+},
+"Daizen Maeda": {
+"light": 66
+},
+"Kasey McAteer": {
+"light": 60
+},
+"Harry Amass": {
+"light": 70
+},
+"Exequiel Palacios": {
+"light": 68
+},
+"Youri Tielemans": {
+"light": 66
+},
+"Arnaud Kalimuendo": {
+"light": 44
+},
+"Cédric Kipré": {
+"light": 42
+},
+"Alex Cairns": {
+"light": 71
+},
+"Jayden Lienou": {
+"light": 56
+},
+"Bryan Mbeumo": {
+"light": 50
+},
+"Amad Diallo": {
+"light": 48
+},
+"Chuba Akpom": {
+"light": 46
+},
+"Darnell Furlong": {
+"light": 58
+},
+"Jayden Bogle": {
+"light": 56
+},
+"Mason Mount": {
+"light": 72
+},
+"Ilia Gruev": {
+"light": 68
+},
+"Andrey Santos": {
+"light": 56
+},
+"Julio Enciso": {
+"light": 64
+},
+"Sasa Lukic": {
+"light": 68
+},
+"Brian Brobbey": {
+"light": 36
+},
+"Dominic Solanke": {
+"light": 62
+},
+"Mohammed Kudus": {
+"light": 42
+},
+"Mathys Tel": {
+"light": 42
+},
+"Trey Nyoni": {
+"light": 40
+},
+"Nordi Mukiele": {
+"light": 40
+},
+"Thomas Meunier": {
+"light": 74
+},
+"Luke O'Nien": {
+"light": 74
+},
+"Dayann Méthalie": {
+"light": 48
+},
+"Jules Ahoka": {
+"light": 40
+},
+"Richarlison": {
+"light": 64
+},
+"Tosin Adarabioyo": {
+"light": 34
+},
+"Granit Xhaka": {
+"light": 68
+},
+"Mikey Moore": {
+"light": 72
+},
+"Federico Chiesa": {
+"light": 70
+},
+"Luke Chambers": {
+"light": 70
+},
+"Reinildo Mandava": {
+"light": 44
+},
+"Destiny Udogie": {
+"light": 44
+},
+"Noah Sadiki": {
+"light": 38
+},
+"Joe Willock": {
+"light": 44
+},
+"Melker Ellborg": {
+"light": 72
+},
+"Milos Kerkez": {
+"light": 74
+},
+"Rio Ngumoha": {
+"light": 42
+},
+"Giorgi Mamardashvili": {
+"light": 72
+},
+"Pedro Porro": {
+"light": 68
+},
+"Sandro Tonali": {
+"light": 70
+},
+"James Maddison": {
+"light": 70
+},
+"Cody Gakpo": {
+"light": 52
+},
+"Kevin Danso": {
+"light": 44
+},
+"Myles Lewis-Skelly": {
+"light": 54
+},
+"Eberechi Eze": {
+"light": 46
+},
+"Bukayo Saka": {
+"light": 46
+},
+"Noni Madueke": {
+"light": 42
+},
+"Gabriel Magalhães": {
+"light": 50
+},
+"Ryan Gravenberch": {
+"light": 54
+},
+"Yousef Salech": {
+"light": 70
+},
+"Patrick Bamford": {
+"light": 74
+},
+"Fer López": {
+"light": 70
+},
+"Eom Ji-Sung": {
+"light": 73
+},
+"Iker Bravo": {
+"light": 68
+},
+"Richard Kone": {
+"light": 36
+},
+"Ilias Chair": {
+"light": 65
+},
+"Kyrell Lisbie": {
+"light": 38
+},
+"Josh Coburn": {
+"light": 73
+},
+"Jordan Ayew": {
+"light": 40
+},
+"Rumarn Burrell": {
+"light": 46
+},
+"Tomás Soucek": {
+"light": 71
+},
+"Carlton Morris": {
+"light": 62
+},
+"Lars-Jørgen Salvesen": {
+"light": 73
+},
+"Ryan Kavuma-McQueen": {
+"light": 44
+},
+"Phil Neumann": {
+"light": 72
+},
+"Rhian Brewster": {
+"light": 46
+},
+"Mohammed Fuseini": {
+"light": 32
+},
+"Edo Kayembe": {
+"light": 34
+},
+"Thierry Small": {
+"light": 34
+},
+"Ryoya Morishita": {
+"light": 69
+},
+"Sean Neave": {
+"light": 73
+},
+"Chris Willock": {
+"light": 44
+},
+"Charlie Kelman": {
+"light": 70
+},
+"Jayden Fevrier": {
+"light": 43
+},
+"Jamie Vardy": {
+"light": 72
+},
+"Liam Lindsay": {
+"light": 71
+},
+"Léo Leroy": {
+"light": 71
+},
+"Ashley Phillips": {
+"light": 52
+},
+"Koki Saito": {
+"light": 69
+},
+"Miles Leaburn": {
+"light": 50
+},
+"Jed Wallace": {
+"light": 70
+},
+"Paik Seung-Ho": {
+"light": 70
+},
+"Andrei Coubis": {
+"light": 68
+},
+"Stephy Mavididi": {
+"light": 38
+},
+"Jack Stacey": {
+"light": 71
+},
+"Yuki Ohashi": {
+"light": 71
+},
+"Romain Esse": {
+"light": 32
+},
+"Alfie Jones": {
+"light": 70
+},
+"Perry Ng": {
+"light": 71
+},
+"Jordan Storey": {
+"light": 70
+},
+"Nathan Broadhead": {
+"light": 71
+},
+"Joe Williams": {
+"light": 70
+},
+"Mark McGuinness": {
+"light": 74
+},
+"Eiran Cashin": {
+"light": 70
+},
+"Alex Mowatt": {
+"light": 71
+},
+"Augustus Kargbo": {
+"light": 38
+},
+"Derek Mazou-Sacko": {
+"light": 34
+},
+"Rayan Kolli": {
+"light": 63
+},
+"Matt Clarke": {
+"light": 72
+},
+"Marc Bola": {
+"light": 40
+},
+"Dominic Hyam": {
+"light": 73
+},
+"Elijah Adebayo": {
+"light": 34
+},
+"Marlon Pack": {
+"light": 70
+},
+"Edson Álvarez": {
+"light": 64
+},
+"Yerson Mosquera": {
+"light": 34
+},
+"Nathaniel Chalobah": {
+"light": 38
+},
+"Luke McNally": {
+"light": 71
+},
+"Liam Morrison": {
+"light": 73
+},
+"Casper De Norre": {
+"light": 73
+},
+"Alfie Doughty": {
+"light": 72
+},
+"Kealey Adamson": {
+"light": 56
+},
+"Jeremy Ngakia": {
+"light": 32
+},
+"Joël Veltman": {
+"light": 71
+},
+"Will Fish": {
+"light": 71
+},
+"Mason Melia": {
+"light": 71
+},
+"Ezra Mayers": {
+"light": 56
+},
+"Craig Forsyth": {
+"light": 73
+},
+"Kristoffer Lund": {
+"light": 70
+},
+"Pol Valentín": {
+"light": 67
+},
+"Jack Grieves": {
+"light": 71
+},
+"Albert Eames": {
+"light": 74
+},
+"Greg Docherty": {
+"light": 72
+},
+"Daniel Kanu": {
+"light": 42
+},
+"Collins Sichenje": {
+"light": 34
+},
+"Keenan Gough": {
+"light": 66
+},
+"Alfie Massey": {
+"light": 62
+},
+"Ben Brereton Díaz": {
+"light": 69
+},
+"Mads Roerslev": {
+"light": 74
+},
+"Daniel Bachmann": {
+"light": 72
+},
+"Brad Collins": {
+"light": 73
+},
+"Lukas Jensen": {
+"light": 72
+},
+"Aynsley Pears": {
+"light": 71
+},
+"James Beadle": {
+"light": 73
+},
+"Nathan Trott": {
+"light": 46
+},
+"Kieffer Moore": {
+"light": 71
+},
+"Konstantinos Mavropanos": {
+"light": 68
+},
+"Kuryu Matsuki": {
+"light": 67
+},
+"Callum Lang": {
+"light": 71
+},
+"Bobby Clark": {
+"light": 73
+},
+"Zeki Amdouni": {
+"light": 66
+},
+"Mohamed Touré": {
+"light": 34
+},
+"Luca Kjerrumgaard": {
+"light": 70
+},
+"Thomas Cannon": {
+"light": 70
+},
+"Moussa Yeo": {
+"light": 28
+},
+"Luke Cundle": {
+"light": 71
+},
+"Paul Smyth": {
+"light": 69
+},
+"Jimmy Dunne": {
+"light": 74
+},
+"Amin Nabizada": {
+"light": 62
+},
+"Atsuki Ito": {
+"light": 65
+},
+"Jacques Ekomié": {
+"light": 38
+},
+"Max Bird": {
+"light": 72
+},
+"Jusef Erabi": {
+"light": 66
+},
+"Aaron Ramsey": {
+"light": 54
+},
+"Róbert Bozeník": {
+"light": 70
+},
+"Edvin Austbø": {
+"light": 73
+},
+"Abu Kamara": {
+"light": 36
+},
+"Hector Kyprianou": {
+"light": 68
+},
+"Yu Hirakawa": {
+"light": 68
+},
+"Mamadou Doumbia": {
+"light": 34
+},
+"Tomoki Iwata": {
+"light": 69
+},
+"David Strelec": {
+"light": 70
+},
+"Kayne Ramsay": {
+"light": 48
+},
+"Jonathan Varane": {
+"light": 54
+},
+"Samuel Edozie": {
+"light": 48
+},
+"Kenny McLean": {
+"light": 71
+},
+"Ethan Laird": {
+"light": 42
+},
+"Welington": {
+"light": 42
+},
+"Rocco Vata": {
+"light": 71
+},
+"Jordan Zemura": {
+"light": 40
+},
+"Jack Robinson": {
+"light": 71
+},
+"Millenic Alli": {
+"light": 40
+},
+"Gady Beyuku": {
+"light": 36
+},
+"Max Arfsten": {
+"light": 71
+},
+"Stanley Mills": {
+"light": 71
+},
+"Tom Fellows": {
+"light": 71
+},
+"Sam McCallum": {
+"light": 52
+},
+"Harvey Knibbs": {
+"light": 60
+},
+"José Córdoba": {
+"light": 36
+},
+"Kyle Walker-Peters": {
+"light": 42
+},
+"Rocco Shein": {
+"light": 71
+},
+"Kyle Walker": {
+"light": 52
+},
+"Sam Morsy": {
+"light": 66
+},
+"Kellen Fisher": {
+"light": 74
+},
+"Ivan Varfolomeev": {
+"light": 72
+},
+"Joe Rothwell": {
+"light": 71
+},
+"Sondre Langås": {
+"light": 73
+},
+"Tariq Lamptey": {
+"light": 42
+},
+"Toti Gomes": {
+"light": 40
+},
+"Bailey Cadamarteri": {
+"light": 58
+},
+"Armando Broja": {
+"light": 67
+},
+"Brian De Keersmaecker": {
+"light": 73
+},
+"Jake Clarke-Salter": {
+"light": 50
+},
+"Oliver Skipp": {
+"light": 72
+},
+"Krépin Diatta": {
+"light": 32
+},
+"Lewis Travis": {
+"light": 70
+},
+"Tom Atcheson": {
+"light": 73
+},
+"Ollie Scarles": {
+"light": 71
+},
+"Kwadwo Baah": {
+"light": 34
+},
+"Morato": {
+"light": 65
+},
+"Tendayi Darikwa": {
+"light": 40
+},
+"Josh Cullen": {
+"light": 71
+},
+"Zak Vyner": {
+"light": 52
+},
+"Justin Obikwu": {
+"light": 44
+},
+"Conor Townsend": {
+"light": 72
+},
+"Adam Randell": {
+"light": 73
+},
+"Jamal Baptiste": {
+"light": 44
+},
+"Aaron Cresswell": {
+"light": 71
+},
+"Liam Gibbs": {
+"light": 71
+},
+"Leo Ramirez-Espain": {
+"light": 64
+},
+"Josh Knight": {
+"light": 73
+},
+"Cameron Burgess": {
+"light": 73
+},
+"Timothy Ouma": {
+"light": 34
+},
+"Zach Mitchell": {
+"light": 74
+},
+"Junior Nkeng": {
+"light": 44
+},
+"Rob Apter": {
+"light": 68
+},
+"Raees Bangura-Williams": {
+"light": 48
+},
+"Leon Scarlett": {
+"light": 52
+},
+"Cameron Archer": {
+"light": 52
+},
+"Lee Nicholls": {
+"light": 71
+},
+"Sam Tickle": {
+"light": 69
+},
+"Lawrence Vigouroux": {
+"light": 50
+},
+"Max Crocombe": {
+"light": 70
+},
+"Balázs Tóth": {
+"light": 73
+},
+"Radek Vítek": {
+"light": 73
+},
+"Femi Azeez": {
+"light": 48
+},
+"Pedro Lima": {
+"light": 54
+},
+"Will Mannion": {
+"light": 72
+},
+"Joël Piroe": {
+"light": 67
+},
+"Karlan Grant": {
+"light": 60
+}
+}
+}

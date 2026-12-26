@@ -1,0 +1,44 @@
+{
+ "basis": "5235 passes, 6 A-League matches of 2024/25, SkillCorner open data (MIT). Each match was tested with weights fitted on the other five.",
+ "weights": {
+  "distance": -1.011,
+  "distance squared": 0.0844,
+  "very near": -0.5794,
+  "forward": 0.0034,
+  "far forward": 0.6296,
+  "back": -0.8821,
+  "back under pressure": 0.0085,
+  "lane to 1 m": -0.0627,
+  "lane to 3 m": 0.19,
+  "lane to 6 m": 0.1056,
+  "long over the top": 0.1389,
+  "free to 2 m": 0.0926,
+  "free to 5 m": -0.2444,
+  "free to 10 m": 3.1889,
+  "keeper": 0.2966,
+  "across": -0.2183,
+  "running on": 0.4844,
+  "coming for it": -0.4172,
+  "gave it": -0.3576
+ },
+ "test": {
+  "passes": 5235,
+  "matches": 6,
+  "log likelihood a pass": -1.662,
+  "if every man were as likely": -2.303,
+  "right man first": 0.415,
+  "right man in the best three": 0.759,
+  "nearest man taken": 0.275
+ },
+ "real": {
+  "passes forward (over 2 m)": 0.508,
+  "passes back (over 2 m)": 0.36,
+  "metres p25/50/75/90": [
+   10.4,
+   14.7,
+   20.3,
+   27.7
+  ],
+  "way under 1 m clear": 0.132
+ }
+}

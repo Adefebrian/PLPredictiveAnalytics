@@ -1,0 +1,6554 @@
+{
+"manchester-city/Erling Haaland": {
+"skin": "#edb6ad",
+"light": 78.7,
+"warm": 33.0,
+"hair": "#b08a58",
+"spread": 20.2,
+"face": 106
+},
+"leeds-united/Dominic Calvert-Lewin": {
+"skin": "#8b7067",
+"light": 49.6,
+"warm": 46.0,
+"hair": "#54403c",
+"spread": 10.6,
+"face": 298
+},
+"southampton/Cyle Larin": {
+"skin": "#996749",
+"light": 48.0,
+"warm": 56.0,
+"hair": "#7a5b4c",
+"spread": 3.6,
+"face": 167
+},
+"aston-villa/Nicolas Jackson": {
+"skin": "#665354",
+"light": 37.3,
+"warm": 21.0,
+"hair": "#796f73",
+"spread": 4.0,
+"face": 153
+},
+"blackburn-rovers/Andri Gudjohnsen": {
+"skin": "#986d58",
+"light": 74,
+"warm": 52.0,
+"hair": "#836350",
+"spread": 1.0,
+"face": 99
+},
+"newcastle-united/Harvey Barnes": {
+"skin": "#be8c84",
+"light": 71,
+"warm": 34.0,
+"hair": "#663d2d",
+"spread": 6.6,
+"face": 257
+},
+"liverpool/Alexander Isak": {
+"skin": "#8e5f4b",
+"light": 44.9,
+"warm": 49.0,
+"hair": "#4b4348",
+"spread": 14.0,
+"face": 141
+},
+"hull-city/Oliver McBurnie": {
+"skin": "#d99a8e",
+"light": 69.5,
+"warm": 36.0,
+"hair": "#caa690",
+"spread": 15.6,
+"face": 135
+},
+"manchester-united/Bruno Fernandes": {
+"skin": "#d2a98f",
+"light": 72.1,
+"warm": 60.0,
+"hair": "#2f2923",
+"spread": 7.5,
+"face": 192,
+"beard": true
+},
+"cardiff-city/Yousef Salech": {
+"skin": "#ebb4a2",
+"light": 70,
+"warm": 44.0,
+"hair": "#e8b8a0",
+"spread": 10.3,
+"face": 151
+},
+"west-ham-united/Jarrod Bowen": {
+"skin": "#b4967a",
+"light": 64.2,
+"warm": 71.0,
+"hair": "#7d624a",
+"spread": 18.0,
+"face": 164
+},
+"sheffield-united/Patrick Bamford": {
+"skin": "#f6bfa5",
+"light": 74,
+"warm": 52.0,
+"hair": "#a98666",
+"spread": 63.9,
+"face": 73
+},
+"wrexham/Kieffer Moore": {
+"skin": "#bd958b",
+"light": 71,
+"warm": 38.0,
+"hair": "#2a211d",
+"spread": 39.8,
+"face": 63
+},
+"wolverhampton-wanderers/Adam Armstrong": {
+"skin": "#b79483",
+"light": 71,
+"warm": 52.0,
+"hair": "#564a4d",
+"spread": 3.7,
+"face": 56
+},
+"wolverhampton-wanderers/Fer López": {
+"skin": "#b8968e",
+"light": 70,
+"warm": 39.0,
+"hair": "#352b26",
+"spread": 23.2,
+"face": 44
+},
+"bournemouth/Evanilson": {
+"skin": "#e6baa9",
+"light": 78.8,
+"warm": 48.0,
+"hair": "#806051",
+"spread": 5.3,
+"face": 205
+},
+"blackburn-rovers/Todd Cantwell": {
+"skin": "#ccb3b3",
+"light": 75.0,
+"warm": 19.0,
+"hair": "#959597",
+"spread": 15.0,
+"face": 80
+},
+"chelsea/Morgan Rogers": {
+"skin": "#b98264",
+"light": 59.1,
+"warm": 54.0,
+"hair": "#362d29",
+"spread": 8.8,
+"face": 143
+},
+"crystal-palace/Jean-Philippe Mateta": {
+"skin": "#6d534c",
+"light": 37.7,
+"warm": 40.0,
+"hair": "#bcacab",
+"spread": 8.0,
+"face": 162
+},
+"coventry-city/Jack Rudoni": {
+"skin": "#ba8976",
+"light": 72,
+"warm": 48.0,
+"hair": "#75563f",
+"spread": 19.9,
+"face": 225
+},
+"west-ham-united/Konstantinos Mavropanos": {
+"skin": "#c58968",
+"light": 68,
+"warm": 55.0,
+"hair": "#392b20",
+"spread": 34.3,
+"face": 166
+},
+"west-bromwich-albion/Aune Heggebø": {
+"skin": "#c39785",
+"light": 65.9,
+"warm": 48.0,
+"hair": "#4f3a30",
+"spread": 6.3,
+"face": 179
+},
+"arsenal/Kai Havertz": {
+"skin": "#ad775d",
+"light": 54.8,
+"warm": 51.0,
+"hair": "#18120f",
+"spread": 6.0,
+"face": 147
+},
+"nottingham-forest/Liam Delap": {
+"skin": "#edb394",
+"light": 77.6,
+"warm": 55.0,
+"hair": "#553822",
+"spread": 7.3,
+"face": 116
+},
+"brighton-and-hove-albion/Pascal Groß": {
+"skin": "#e9baa9",
+"light": 79.2,
+"warm": 46.0,
+"hair": "#5b3d30",
+"spread": 3.7,
+"face": 148
+},
+"manchester-united/Bryan Mbeumo": {
+"skin": "#c19570",
+"light": 50,
+"warm": 66.0,
+"hair": "#75654e",
+"spread": 17.2,
+"face": 198
+},
+"bournemouth/Marcus Tavernier": {
+"skin": "#a67250",
+"light": 52.6,
+"warm": 58.0,
+"hair": "#533422",
+"spread": 16.2,
+"face": 231
+},
+"arsenal/Martin Ødegaard": {
+"skin": "#d8a180",
+"light": 70.6,
+"warm": 58.0,
+"hair": "#bf8b6b",
+"spread": 13.0,
+"face": 250
+},
+"bristol-city/Dom Ballard": {
+"skin": "#eaab94",
+"light": 75.2,
+"warm": 45.0,
+"hair": "#c2937d",
+"spread": 8.4,
+"face": 177
+},
+"brentford/Igor Thiago": {
+"skin": "#9b6c5c",
+"light": 49.9,
+"warm": 44.0,
+"hair": "#7f676a",
+"spread": 5.6,
+"face": 151
+},
+"chelsea/Cole Palmer": {
+"skin": "#dba7a5",
+"light": 73.1,
+"warm": 24.0,
+"hair": "#4c352b",
+"spread": 12.7,
+"face": 138
+},
+"bristol-city/Scott Twine": {
+"skin": "#bf866e",
+"light": 70,
+"warm": 48.0,
+"hair": "#694933",
+"spread": 11.9,
+"face": 167
+},
+"southampton/Finn Azaz": {
+"skin": "#dc9f8d",
+"light": 70.6,
+"warm": 41.0,
+"hair": "#2c282a",
+"spread": 7.5,
+"face": 203
+},
+"sheffield-united/Sydie Peck": {
+"skin": "#a5714e",
+"light": 72,
+"warm": 59.0,
+"hair": "#434240",
+"spread": 5.8,
+"face": 297
+},
+"swansea-city/Eom Ji-Sung": {
+"skin": "#ddc4c3",
+"light": 73,
+"warm": 23.0,
+"hair": "#57565d",
+"spread": 20.0,
+"face": 46
+},
+"derby-county/Sam Szmodics": {
+"skin": "#dbaa8c",
+"light": 73.2,
+"warm": 57.0,
+"hair": "#5e5045",
+"spread": 12.0,
+"face": 269
+},
+"southampton/Kuryu Matsuki": {
+"skin": "#af8946",
+"light": 67,
+"warm": 81.0,
+"hair": "#483a1d",
+"spread": 20.9,
+"face": 161
+},
+"watford/Iker Bravo": {
+"skin": "#f5c2a8",
+"light": 68,
+"warm": 53.0,
+"hair": null,
+"spread": 11.8,
+"face": 144
+},
+"nottingham-forest/Morgan Gibbs-White": {
+"skin": "#956754",
+"light": 47.9,
+"warm": 49.0,
+"hair": "#1c1c1b",
+"spread": 7.0,
+"face": 138
+},
+"brighton-and-hove-albion/Charalampos Kostoulas": {
+"skin": "#ac8977",
+"light": 59.8,
+"warm": 55.0,
+"hair": "#3d3935",
+"spread": 31.1,
+"face": 97
+},
+"nottingham-forest/Dan Ndoye": {
+"skin": "#a38255",
+"light": 56.4,
+"warm": 76.0,
+"hair": "#8d6c46",
+"spread": 4.4,
+"face": 81
+},
+"arsenal/Bukayo Saka": {
+"skin": "#967e7d",
+"light": 46,
+"warm": 22.0,
+"hair": "#8d8286",
+"spread": 21.5,
+"face": 164
+},
+"brentford/Kevin Schade": {
+"skin": "#c68263",
+"light": 60.7,
+"warm": 50.0,
+"hair": "#0f080c",
+"spread": 36.3,
+"face": 245
+},
+"hull-city/Mohamed Belloumi": {
+"skin": "#fee6d0",
+"light": 68,
+"warm": 71.0,
+"hair": "#836e64",
+"spread": 40.0,
+"face": 108
+},
+"preston-north-end/Callum Lang": {
+"skin": "#bc8477",
+"light": 71,
+"warm": 37.0,
+"hair": "#482f1d",
+"spread": 48.5,
+"face": 264
+},
+"everton/Kiernan Dewsbury-Hall": {
+"skin": "#ca8367",
+"light": 72,
+"warm": 47.0,
+"hair": "#634d3d",
+"spread": 28.4,
+"face": 120
+},
+"birmingham-city/Jay Stansfield": {
+"skin": "#98685e",
+"light": 73,
+"warm": 37.0,
+"hair": "#473533",
+"spread": 11.7,
+"face": 179
+},
+"norwich-city/Anthony Musaba": {
+"skin": "#714637",
+"light": 38,
+"warm": 45.0,
+"hair": "#29201e",
+"spread": 2.9,
+"face": 108
+},
+"west-ham-united/Joël Piroe": {
+"skin": "#ca9a8d",
+"light": 67,
+"warm": 41.0,
+"hair": "#191d28",
+"spread": 19.4,
+"face": 115
+},
+"derby-county/Bobby Clark": {
+"skin": "#ebccaa",
+"light": 73,
+"warm": 74.0,
+"hair": "#ab9e80",
+"spread": 8.5,
+"face": 144
+},
+"liverpool/Florian Wirtz": {
+"skin": "#eebb9f",
+"light": 79.6,
+"warm": 56.0,
+"hair": "#6a493a",
+"spread": 20.7,
+"face": 150
+},
+"norwich-city/Andre Brooks": {
+"skin": "#826040",
+"light": 43.5,
+"warm": 69.0,
+"hair": "#433b35",
+"spread": 3.0,
+"face": 315
+},
+"millwall/Lyndon Dykes": {
+"skin": "#c19490",
+"light": 65.3,
+"warm": 28.0,
+"hair": "#b6a9b3",
+"spread": 10.5,
+"face": 184,
+"style": "bald"
+},
+"fulham/Rodrigo Muniz": {
+"skin": "#905e4f",
+"light": 62,
+"warm": 42.0,
+"hair": "#633d2d",
+"spread": 1.4,
+"face": 180
+},
+"bournemouth/Justin Kluivert": {
+"skin": "#e19b8d",
+"light": 70.4,
+"warm": 36.0,
+"hair": "#844b35",
+"spread": 3.9,
+"face": 222
+},
+"brighton-and-hove-albion/Diego Gómez": {
+"skin": "#b78d79",
+"light": 61.9,
+"warm": 52.0,
+"hair": "#322723",
+"spread": 3.3,
+"face": 148
+},
+"queens-park-rangers/Richard Kone": {
+"skin": "#593932",
+"light": 36,
+"warm": 38.0,
+"hair": "#5d3d35",
+"spread": 6.0,
+"face": 200
+},
+"sunderland/Enzo Le Fée": {
+"skin": "#d3b495",
+"light": 75.3,
+"warm": 72.0,
+"hair": "#7a6f56",
+"spread": 6.1,
+"face": 55
+},
+"manchester-city/Rayan Cherki": {
+"skin": "#dcb7b0",
+"light": 77.2,
+"warm": 34.0,
+"hair": "#867779",
+"spread": 8.7,
+"face": 179
+},
+"burnley/Zeki Amdouni": {
+"skin": "#ddba9f",
+"light": 66,
+"warm": 64.0,
+"hair": "#505252",
+"spread": 3.1,
+"face": 92
+},
+"queens-park-rangers/Ilias Chair": {
+"skin": "#cb7c64",
+"light": 65,
+"warm": 43.0,
+"hair": null,
+"spread": 72.0,
+"face": 172
+},
+"sheffield-united/Ben Brereton": {
+"skin": "#deaf85",
+"light": 74.7,
+"warm": 67.0,
+"hair": "#5c5e63",
+"spread": 80.0,
+"face": 168,
+"beard": true
+},
+"coventry-city/Brandon Thomas-Asante": {
+"skin": "#7f6259",
+"light": 44.0,
+"warm": 42.0,
+"hair": "#867375",
+"spread": 8.5,
+"face": 152
+},
+"preston-north-end/Alfie Devine": {
+"skin": "#9f7f7d",
+"light": 72,
+"warm": 27.0,
+"hair": "#5c5957",
+"spread": 10.3,
+"face": 158
+},
+"charlton-athletic/Karlan Grant": {
+"skin": "#b07e5b",
+"light": 60,
+"warm": 60.0,
+"hair": "#614d41",
+"spread": 9.6,
+"face": 34
+},
+"charlton-athletic/Tyreece Campbell": {
+"skin": "#8b827f",
+"light": 40,
+"warm": 50.0,
+"hair": "#c6c9c9",
+"spread": 25.4,
+"face": 242,
+"style": "braids"
+},
+"tottenham-hotspur/James Maddison": {
+"skin": "#b88f73",
+"light": 70,
+"warm": 60.0,
+"hair": "#494f52",
+"spread": 22.7,
+"face": 109
+},
+"liverpool/Dominik Szoboszlai": {
+"skin": "#dbac98",
+"light": 74.1,
+"warm": 51.0,
+"hair": "#47444f",
+"spread": 14.1,
+"face": 102
+},
+"millwall/Kyrell Lisbie": {
+"skin": "#613e38",
+"light": 38,
+"warm": 34.0,
+"hair": "#1c1e25",
+"spread": 15.4,
+"face": 161
+},
+"birmingham-city/Liam Millar": {
+"skin": "#c9947a",
+"light": 65.8,
+"warm": 53.0,
+"hair": "#ce9b7d",
+"spread": 16.3,
+"face": 133
+},
+"norwich-city/Mohamed Touré": {
+"skin": "#9a7a6e",
+"light": 34,
+"warm": 46.0,
+"hair": "#4d403c",
+"spread": 10.2,
+"face": 173
+},
+"millwall/Josh Coburn": {
+"skin": "#ae7968",
+"light": 73,
+"warm": 43.0,
+"hair": "#9a785d",
+"spread": 13.7,
+"face": 182
+},
+"tottenham-hotspur/Dominic Solanke": {
+"skin": "#fbd6bb",
+"light": 62,
+"warm": 63.0,
+"hair": "#272d2d",
+"spread": 1.0,
+"face": 223
+},
+"bristol-city/Lorent Tolaj": {
+"skin": "#c48e79",
+"light": 63.7,
+"warm": 47.0,
+"hair": "#b18a7b",
+"spread": 19.2,
+"face": 75
+},
+"sunderland/Brian Brobbey": {
+"skin": "#d28b74",
+"light": 36,
+"warm": 44.0,
+"hair": "#3a393a",
+"spread": 15.6,
+"face": 168
+},
+"sheffield-united/Jordan Ayew": {
+"skin": "#b48266",
+"light": 40,
+"warm": 56.0,
+"hair": "#c6a9a3",
+"spread": 2.3,
+"face": 131
+},
+"watford/Luca Kjerrumgaard": {
+"skin": "#a57d6a",
+"light": 70,
+"warm": 52.0,
+"hair": "#2a292c",
+"spread": 5.3,
+"face": 148
+},
+"ipswich-town/Julio Enciso": {
+"skin": "#a27f78",
+"light": 64,
+"warm": 35.0,
+"hair": "#e4d4c2",
+"spread": 16.2,
+"face": 186
+},
+"brighton-and-hove-albion/Jack Hinshelwood": {
+"skin": "#ddb8a4",
+"light": 77.3,
+"warm": 54.0,
+"hair": "#6b5d52",
+"spread": 16.0,
+"face": 125
+},
+"chelsea/Pedro Neto": {
+"skin": "#c8a599",
+"light": 70.6,
+"warm": 46.0,
+"hair": "#4a382e",
+"spread": 12.7,
+"face": 140
+},
+"newcastle-united/Joe Willock": {
+"skin": "#9d7e66",
+"light": 44,
+"warm": 64.0,
+"hair": "#40352a",
+"spread": 24.0,
+"face": 54
+},
+"queens-park-rangers/Rumarn Burrell": {
+"skin": "#ba8060",
+"light": 46,
+"warm": 55.0,
+"hair": "#dea88c",
+"spread": 13.4,
+"face": 130
+},
+"brighton-and-hove-albion/Yasin Ayari": {
+"skin": "#ceb28f",
+"light": 74.1,
+"warm": 78.0,
+"hair": "#25241e",
+"spread": 9.1,
+"face": 194
+},
+"sheffield-united/Thomas Cannon": {
+"skin": "#7f5745",
+"light": 70,
+"warm": 51.0,
+"hair": "#221816",
+"spread": 19.9,
+"face": 158
+},
+"stoke-city/Jack McGlynn": {
+"skin": "#df9b7e",
+"light": 69.9,
+"warm": 49.0,
+"hair": "#6d5744",
+"spread": 7.6,
+"face": 198
+},
+"ipswich-town/Zian Flemming": {
+"skin": "#b07a66",
+"light": 70,
+"warm": 46.0,
+"hair": "#46342b",
+"spread": 13.8,
+"face": 259
+},
+"west-ham-united/Tomás Soucek": {
+"skin": "#ae7551",
+"light": 71,
+"warm": 58.0,
+"hair": "#c58a64",
+"spread": 26.4,
+"face": 53
+},
+"brentford/Dango Ouattara": {
+"skin": "#9c6c66",
+"light": 50.4,
+"warm": 31.0,
+"hair": "#885c5b",
+"spread": 15.8,
+"face": 132
+},
+"manchester-united/Matheus Cunha": {
+"skin": "#7a5d58",
+"light": 42.2,
+"warm": 34.0,
+"hair": "#906051",
+"spread": 6.8,
+"face": 117
+},
+"brentford/Jaidon Anthony": {
+"skin": "#724134",
+"light": 33.1,
+"warm": 41.0,
+"hair": "#000000",
+"spread": 11.3,
+"face": 227
+},
+"cardiff-city/Ollie Tanner": {
+"skin": "#c79696",
+"light": 66.5,
+"warm": 21.0,
+"hair": "#201c1f",
+"spread": 39.7,
+"face": 223
+},
+"ipswich-town/Leif Davis": {
+"skin": "#bb9589",
+"light": 64.8,
+"warm": 44.0,
+"hair": "#4e402b",
+"spread": 5.4,
+"face": 229
+},
+"derby-county/Carlton Morris": {
+"skin": "#efc69c",
+"light": 62,
+"warm": 72.0,
+"hair": "#c3a589",
+"spread": 10.0,
+"face": 70
+},
+"leeds-united/Noah Okafor": {
+"skin": "#bf6a51",
+"light": 53.8,
+"warm": 42.0,
+"hair": "#ce8567",
+"spread": 8.1,
+"face": 233
+},
+"aston-villa/John McGinn": {
+"skin": "#d7a7a6",
+"light": 72.6,
+"warm": 22.0,
+"hair": "#c7a09b",
+"spread": 9.4,
+"face": 167
+},
+"newcastle-united/Yoane Wissa": {
+"skin": "#695d52",
+"light": 40.3,
+"warm": 72.0,
+"hair": "#17130f",
+"spread": 16.6,
+"face": 63,
+"style": "bald"
+},
+"swansea-city/Adam Idah": {
+"skin": "#ddac8e",
+"light": 73.9,
+"warm": 58.0,
+"hair": "#201d1a",
+"spread": 6.7,
+"face": 132
+},
+"crystal-palace/Jørgen Strand Larsen": {
+"skin": "#dab7ad",
+"light": 77.1,
+"warm": 40.0,
+"hair": "#382f2e",
+"spread": 6.8,
+"face": 159
+},
+"crystal-palace/Yéremy Pino": {
+"skin": "#c08a73",
+"light": 62.2,
+"warm": 49.0,
+"hair": "#725645",
+"spread": 5.9,
+"face": 140,
+"style": "curls"
+},
+"swansea-city/Ross Stewart": {
+"skin": "#c8988b",
+"light": 66.9,
+"warm": 41.0,
+"hair": "#3d3b43",
+"spread": 19.3,
+"face": 149
+},
+"manchester-city/Enzo Fernández": {
+"skin": "#f1cbbd",
+"light": 74,
+"warm": 47.0,
+"hair": "#40302b",
+"spread": 35.7,
+"face": 222
+},
+"queens-park-rangers/Harvey Vale": {
+"skin": "#977271",
+"light": 70,
+"warm": 22.0,
+"hair": "#917272",
+"spread": 6.9,
+"face": 110
+},
+"coventry-city/Taiwo Awoniyi": {
+"skin": "#7c4c2d",
+"light": 37.3,
+"warm": 58.0,
+"hair": "#111412",
+"spread": 12.9,
+"face": 63
+},
+"liverpool/Víctor Muñoz": {
+"skin": "#b78166",
+"light": 58.6,
+"warm": 52.0,
+"hair": "#774c2e",
+"spread": 7.9,
+"face": 150
+},
+"burnley/Marcus Edwards": {
+"skin": "#c8a691",
+"light": 70.5,
+"warm": 58.0,
+"hair": "#d0ad9f",
+"spread": 8.6,
+"face": 102
+},
+"derby-county/Lars-Jørgen Salvesen": {
+"skin": "#f8b98e",
+"light": 73,
+"warm": 60.0,
+"hair": "#d48c67",
+"spread": 20.0,
+"face": 146
+},
+"arsenal/Bruno Guimarães": {
+"skin": "#c4907b",
+"light": 64.1,
+"warm": 48.0,
+"hair": "#413d42",
+"spread": 9.1,
+"face": 160
+},
+"liverpool/Cody Gakpo": {
+"skin": "#ba825d",
+"light": 52,
+"warm": 59.0,
+"hair": "#181817",
+"spread": 3.9,
+"face": 205
+},
+"swansea-city/Moussa Yeo": {
+"skin": "#412e2b",
+"light": 28,
+"warm": 37.0,
+"hair": "#322b27",
+"spread": 8.1,
+"face": 138
+},
+"watford/Myron Boadu": {
+"skin": "#b1916b",
+"light": 62.2,
+"warm": 75.0,
+"hair": "#685647",
+"spread": 7.9,
+"face": 42
+},
+"wrexham/Callum Doyle": {
+"skin": "#ce9a7f",
+"light": 72,
+"warm": 54.0,
+"hair": "#745a4b",
+"spread": 10.0,
+"face": 95
+},
+"bolton-wanderers/Samuel Iling-Junior": {
+"skin": "#b58e80",
+"light": 46,
+"warm": 45.0,
+"hair": "#6a5f5d",
+"spread": 27.1,
+"face": 211
+},
+"bournemouth/Rayan": {
+"skin": "#b87f6c",
+"light": 58.4,
+"warm": 44.0,
+"hair": "#4b4c58",
+"spread": 16.5,
+"face": 154
+},
+"fulham/Josh King": {
+"skin": "#e1a373",
+"light": 71.8,
+"warm": 63.0,
+"hair": "#2c2220",
+"spread": 38.5,
+"face": 94
+},
+"arsenal/Gabriel Magalhães": {
+"skin": "#a47d76",
+"light": 50,
+"warm": 34.0,
+"hair": "#41393c",
+"spread": 18.0,
+"face": 155
+},
+"millwall/Taïryk Arconte": {
+"skin": "#754e3c",
+"light": 37.0,
+"warm": 51.0,
+"hair": null,
+"spread": 21.3,
+"face": 93
+},
+"chelsea/Levi Colwill": {
+"skin": "#c38f89",
+"light": 64.2,
+"warm": 31.0,
+"hair": "#b7898d",
+"spread": 17.0,
+"face": 140
+},
+"fulham/Gonzalo García": {
+"skin": "#a07653",
+"light": 70,
+"warm": 65.0,
+"hair": "#2a2926",
+"spread": 18.5,
+"face": 77
+},
+"arsenal/Noni Madueke": {
+"skin": "#806256",
+"light": 42,
+"warm": 47.0,
+"hair": "#262e36",
+"spread": 14.6,
+"face": 171
+},
+"nottingham-forest/Igor Jesus": {
+"skin": "#a87e6a",
+"light": 56.3,
+"warm": 53.0,
+"hair": "#645650",
+"spread": 13.2,
+"face": 85
+},
+"sheffield-united/Japhet Tanganga": {
+"skin": "#ae8e79",
+"light": 61.2,
+"warm": 60.0,
+"hair": "#403836",
+"spread": 8.2,
+"face": 233
+},
+"wolverhampton-wanderers/Raúl Jiménez": {
+"skin": "#87604a",
+"light": 44.3,
+"warm": 56.0,
+"hair": "#262020",
+"spread": 13.0,
+"face": 172
+},
+"brighton-and-hove-albion/Maxim De Cuyper": {
+"skin": "#d4b2a8",
+"light": 75.2,
+"warm": 41.0,
+"hair": "#52443d",
+"spread": 13.2,
+"face": 180
+},
+"wrexham/Lewis O'Brien": {
+"skin": "#7e605d",
+"light": 72,
+"warm": 27.0,
+"hair": "#624f48",
+"spread": 11.8,
+"face": 173
+},
+"watford/Edoardo Bove": {
+"skin": "#865b53",
+"light": 43.1,
+"warm": 36.0,
+"hair": "#6c574e",
+"spread": 9.2,
+"face": 73
+},
+"charlton-athletic/Matty Godden": {
+"skin": "#e29480",
+"light": 68.7,
+"warm": 40.0,
+"hair": "#835748",
+"spread": 14.0,
+"face": 149
+},
+"ipswich-town/Jack Clarke": {
+"skin": "#c08e8d",
+"light": 63.7,
+"warm": 23.0,
+"hair": "#7f655a",
+"spread": 13.1,
+"face": 88
+},
+"millwall/Jake Cooper": {
+"skin": "#a06256",
+"light": 72,
+"warm": 37.0,
+"hair": "#3b2b29",
+"spread": 7.3,
+"face": 133
+},
+"brentford/Kristoffer Ajer": {
+"skin": "#daa189",
+"light": 70.8,
+"warm": 49.0,
+"hair": "#9f7565",
+"spread": 10.1,
+"face": 153
+},
+"newcastle-united/Matias Fernandez-Pardo": {
+"skin": "#d9b4ae",
+"light": 76.4,
+"warm": 34.0,
+"hair": "#241c18",
+"spread": 3.2,
+"face": 139
+},
+"tottenham-hotspur/Jan Paul van Hecke": {
+"skin": "#b6a29d",
+"light": 68.0,
+"warm": 37.0,
+"hair": "#89827e",
+"spread": 7.8,
+"face": 136
+},
+"millwall/Camiel Neghli": {
+"skin": "#c4988a",
+"light": 66.4,
+"warm": 43.0,
+"hair": "#382c2b",
+"spread": 10.2,
+"face": 107
+},
+"millwall/Luke Cundle": {
+"skin": "#ae796a",
+"light": 71,
+"warm": 41.0,
+"hair": "#57423c",
+"spread": 7.0,
+"face": 159
+},
+"newcastle-united/Anthony Elanga": {
+"skin": "#845d48",
+"light": 42.9,
+"warm": 54.0,
+"hair": "#1a1715",
+"spread": 6.8,
+"face": 151
+},
+"portsmouth/Ryan Kavuma-McQueen": {
+"skin": "#86584b",
+"light": 44,
+"warm": 41.0,
+"hair": "#997671",
+"spread": 25.6,
+"face": 84
+},
+"norwich-city/Jacob Wright": {
+"skin": "#d09d93",
+"light": 69.1,
+"warm": 36.0,
+"hair": "#634a43",
+"spread": 3.7,
+"face": 92
+},
+"queens-park-rangers/Paul Smyth": {
+"skin": "#724d45",
+"light": 69,
+"warm": 37.0,
+"hair": "#3c2e29",
+"spread": 24.9,
+"face": 128
+},
+"cardiff-city/Rubin Colwill": {
+"skin": "#e7aba3",
+"light": 75.3,
+"warm": 31.0,
+"hair": "#423737",
+"spread": 17.7,
+"face": 281
+},
+"bournemouth/António Silva": {
+"skin": "#b69076",
+"light": 62.7,
+"warm": 61.0,
+"hair": "#4d453a",
+"spread": 22.2,
+"face": 148
+},
+"middlesbrough/Sebastian Berhalter": {
+"skin": "#ce8375",
+"light": 62.2,
+"warm": 36.0,
+"hair": "#35221d",
+"spread": 7.1,
+"face": 132
+},
+"arsenal/Eberechi Eze": {
+"skin": "#92756e",
+"light": 46,
+"warm": 40.0,
+"hair": "#92898b",
+"spread": 7.2,
+"face": 138
+},
+"queens-park-rangers/Jimmy Dunne": {
+"skin": "#e5b6aa",
+"light": 74,
+"warm": 39.0,
+"hair": "#554438",
+"spread": 4.2,
+"face": 129
+},
+"lincoln-city/Dom Jefferies": {
+"skin": "#d2a693",
+"light": 71.6,
+"warm": 50.0,
+"hair": "#353a42",
+"spread": 5.8,
+"face": 61
+},
+"liverpool/Bradley Barcola": {
+"skin": "#ba855e",
+"light": 59.9,
+"warm": 62.0,
+"hair": "#74675b",
+"spread": 15.5,
+"face": 172
+},
+"leeds-united/Jayden Bogle": {
+"skin": "#b49687",
+"light": 56,
+"warm": 55.0,
+"hair": "#3a312d",
+"spread": 8.8,
+"face": 159
+},
+"west-bromwich-albion/Callum Styles": {
+"skin": "#a17664",
+"light": 70,
+"warm": 49.0,
+"hair": "#564437",
+"spread": 4.3,
+"face": 182
+},
+"manchester-city/Iliman Ndiaye": {
+"skin": "#93664d",
+"light": 47.2,
+"warm": 54.0,
+"hair": "#17130f",
+"spread": 15.5,
+"face": 148
+},
+"southampton/Léo Scienza": {
+"skin": "#85634b",
+"light": 44.7,
+"warm": 61.0,
+"hair": "#593d2f",
+"spread": 4.3,
+"face": 72
+},
+"millwall/Caleb Taylor": {
+"skin": "#8d5b44",
+"light": 70,
+"warm": 51.0,
+"hair": "#3a291e",
+"spread": 14.1,
+"face": 152
+},
+"birmingham-city/Phil Neumann": {
+"skin": "#e5c0bb",
+"light": 72,
+"warm": 31.0,
+"hair": "#735a4b",
+"spread": 50.6,
+"face": 62
+},
+"watford/Amin Nabizada": {
+"skin": "#c57858",
+"light": 62,
+"warm": 49.0,
+"hair": "#231f24",
+"spread": 38.4,
+"face": 144
+},
+"brentford/Vitaly Janelt": {
+"skin": "#ac7c6b",
+"light": 72,
+"warm": 46.0,
+"hair": "#7e6b5b",
+"spread": 12.7,
+"face": 271
+},
+"birmingham-city/Carlos Vicente": {
+"skin": "#6a4d47",
+"light": 35.7,
+"warm": 38.0,
+"hair": "#544032",
+"spread": 15.8,
+"face": 67
+},
+"wolverhampton-wanderers/Ladislav Krejcí": {
+"skin": "#d89f7a",
+"light": 70.1,
+"warm": 60.0,
+"hair": "#231913",
+"spread": 58.7,
+"face": 151
+},
+"bolton-wanderers/Atsuki Ito": {
+"skin": "#d57a43",
+"light": 65,
+"warm": 55.0,
+"hair": "#1a120e",
+"spread": 17.6,
+"face": 120
+},
+"brentford/Fábio Carvalho": {
+"skin": "#f2c4a5",
+"light": 82.4,
+"warm": 62.0,
+"hair": "#d29b74",
+"spread": 4.9,
+"face": 180
+},
+"tottenham-hotspur/Omar Marmoush": {
+"skin": "#dca388",
+"light": 62,
+"warm": 52.0,
+"hair": "#523f3c",
+"spread": 16.4,
+"face": 157,
+"beard": true
+},
+"middlesbrough/Aidan Morris": {
+"skin": "#cc998a",
+"light": 67.5,
+"warm": 43.0,
+"hair": "#392d25",
+"spread": 8.9,
+"face": 210
+},
+"fulham/Oscar Bobb": {
+"skin": "#b07a61",
+"light": 56.0,
+"warm": 50.0,
+"hair": "#221818",
+"spread": 5.7,
+"face": 166
+},
+"brighton-and-hove-albion/Luka Vuskovic": {
+"skin": "#dbb19d",
+"light": 75.2,
+"warm": 52.0,
+"hair": "#544543",
+"spread": 6.6,
+"face": 103
+},
+"aston-villa/Emiliano Buendía": {
+"skin": "#e1b392",
+"light": 76.2,
+"warm": 62.0,
+"hair": "#4d4434",
+"spread": 11.9,
+"face": 107
+},
+"aston-villa/Brian Madjo": {
+"skin": "#5d4c4a",
+"light": 33.7,
+"warm": 27.0,
+"hair": "#202530",
+"spread": 25.7,
+"face": 85
+},
+"derby-county/Rhian Brewster": {
+"skin": "#633730",
+"light": 46,
+"warm": 35.0,
+"hair": "#ab0e1f",
+"spread": 24.3,
+"face": 168
+},
+"tottenham-hotspur/Mohammed Kudus": {
+"skin": "#ad928f",
+"light": 42,
+"warm": 28.0,
+"hair": "#5a4f4d",
+"spread": 52.9,
+"face": 116
+},
+"wrexham/Jacques Ekomié": {
+"skin": "#b48775",
+"light": 38,
+"warm": 48.0,
+"hair": "#694d45",
+"spread": 6.6,
+"face": 115
+},
+"southampton/Ryan Manning": {
+"skin": "#c4af9c",
+"light": 72.9,
+"warm": 70.0,
+"hair": "#363431",
+"spread": 15.5,
+"face": 67
+},
+"wrexham/Joe Worrall": {
+"skin": "#cea382",
+"light": 70.0,
+"warm": 64.0,
+"hair": "#594330",
+"spread": 6.2,
+"face": 90
+},
+"portsmouth/Ebou Adams": {
+"skin": "#9b6350",
+"light": 47.6,
+"warm": 44.0,
+"hair": "#3d413e",
+"spread": 14.6,
+"face": 98
+},
+"fulham/César Palacios": {
+"skin": "#d0a6a2",
+"light": 71.9,
+"warm": 28.0,
+"hair": "#7d6b66",
+"spread": 39.0,
+"face": 147
+},
+"derby-county/Mohammed Fuseini": {
+"skin": "#473226",
+"light": 32,
+"warm": 56.0,
+"hair": "#584548",
+"spread": 8.7,
+"face": 118
+},
+"crystal-palace/Eddie Nketiah": {
+"skin": "#654942",
+"light": 33.8,
+"warm": 38.0,
+"hair": "#5c494d",
+"spread": 22.9,
+"face": 79
+},
+"sunderland/Trai Hume": {
+"skin": "#c2877d",
+"light": 61.9,
+"warm": 35.0,
+"hair": "#59473e",
+"spread": 15.4,
+"face": 78
+},
+"birmingham-city/Max Bird": {
+"skin": "#ad8b89",
+"light": 72,
+"warm": 25.0,
+"hair": "#3b3130",
+"spread": 26.2,
+"face": 55
+},
+"watford/Edo Kayembe": {
+"skin": "#7a5e54",
+"light": 34,
+"warm": 46.0,
+"hair": null,
+"spread": 23.3,
+"face": 160
+},
+"preston-north-end/Jusef Erabi": {
+"skin": "#dfbfab",
+"light": 66,
+"warm": 59.0,
+"hair": "#e6c2b0",
+"spread": 23.1,
+"face": 79
+},
+"aston-villa/Leon Goretzka": {
+"skin": "#ba7d63",
+"light": 70,
+"warm": 49.0,
+"hair": "#473126",
+"spread": 12.6,
+"face": 153
+},
+"millwall/Mark Sykes": {
+"skin": "#e79d98",
+"light": 71.7,
+"warm": 28.0,
+"hair": "#9f6351",
+"spread": 7.9,
+"face": 211
+},
+"wolverhampton-wanderers/Marshall Munetsi": {
+"skin": "#7d4e34",
+"light": 38.0,
+"warm": 55.0,
+"hair": "#161513",
+"spread": 19.0,
+"face": 134
+},
+"bournemouth/Alex Scott": {
+"skin": "#e5ae9c",
+"light": 75.6,
+"warm": 43.0,
+"hair": "#422b18",
+"spread": 16.0,
+"face": 237
+},
+"brentford/Callum Wilson": {
+"skin": "#ccab96",
+"light": 55,
+"warm": 60.0,
+"hair": "#b08469",
+"spread": 2.2,
+"face": 171
+},
+"wolverhampton-wanderers/Rafiki Saïd": {
+"skin": "#774938",
+"light": 35.8,
+"warm": 47.0,
+"hair": "#3c241a",
+"spread": 10.3,
+"face": 120
+},
+"liverpool/Alexis Mac Allister": {
+"skin": "#bf8577",
+"light": 60.8,
+"warm": 39.0,
+"hair": "#b18987",
+"spread": 5.1,
+"face": 169
+},
+"crystal-palace/Darío Osorio": {
+"skin": "#c39a64",
+"light": 66.1,
+"warm": 76.0,
+"hair": null,
+"spread": 9.3,
+"face": 87
+},
+"west-ham-united/Manor Solomon": {
+"skin": "#674141",
+"light": 70,
+"warm": 23.0,
+"hair": "#52362d",
+"spread": 37.9,
+"face": 208
+},
+"west-ham-united/Maximilian Kilman": {
+"skin": "#dfad89",
+"light": 74.4,
+"warm": 62.0,
+"hair": "#724e3f",
+"spread": 8.6,
+"face": 98
+},
+"coventry-city/Yann Gboho": {
+"skin": "#a47366",
+"light": 52.9,
+"warm": 40.0,
+"hair": "#946e73",
+"spread": 5.5,
+"face": 170
+},
+"manchester-city/Phil Foden": {
+"skin": "#d5bdae",
+"light": 78.1,
+"warm": 58.0,
+"hair": "#241c18",
+"spread": 3.5,
+"face": 189
+},
+"tottenham-hotspur/Luca Williams-Barnett": {
+"skin": "#c99f7e",
+"light": 68.5,
+"warm": 65.0,
+"hair": "#2f2d2a",
+"spread": 25.4,
+"face": 84
+},
+"stoke-city/Bosun Lawal": {
+"skin": "#8f6b64",
+"light": 44,
+"warm": 35.0,
+"hair": "#72646c",
+"spread": 31.4,
+"face": 202,
+"style": "braids"
+},
+"manchester-city/Antoine Semenyo": {
+"skin": "#886252",
+"light": 45.1,
+"warm": 50.0,
+"hair": "#17130f",
+"spread": 8.2,
+"face": 160,
+"style": "braids"
+},
+"burnley/Aaron Ramsey": {
+"skin": "#f3a87f",
+"light": 54,
+"warm": 55.0,
+"hair": "#fcc298",
+"spread": 32.0,
+"face": 181
+},
+"preston-north-end/Thierry Small": {
+"skin": "#4c3e3b",
+"light": 34,
+"warm": 34.0,
+"hair": "#3d3d45",
+"spread": 10.9,
+"face": 117
+},
+"wrexham/Sam Smith": {
+"skin": "#daab93",
+"light": 73.6,
+"warm": 54.0,
+"hair": "#866a53",
+"spread": 12.9,
+"face": 163
+},
+"arsenal/Riccardo Calafiori": {
+"skin": "#928484",
+"light": 56.4,
+"warm": 23.0,
+"hair": "#727a7c",
+"spread": 8.7,
+"face": 81
+},
+"swansea-city/Stephen Eustaquio": {
+"skin": "#d5a082",
+"light": 70.2,
+"warm": 57.0,
+"hair": "#352921",
+"spread": 14.0,
+"face": 164
+},
+"crystal-palace/Daichi Kamada": {
+"skin": "#f0c7b9",
+"light": 74,
+"warm": 45.0,
+"hair": null,
+"spread": 19.0,
+"face": 176
+},
+"stoke-city/Róbert Bozeník": {
+"skin": "#ac856e",
+"light": 70,
+"warm": 57.0,
+"hair": "#645e4e",
+"spread": 4.8,
+"face": 201
+},
+"queens-park-rangers/Kwame Poku": {
+"skin": "#755c55",
+"light": 41.4,
+"warm": 42.0,
+"hair": "#756864",
+"spread": 7.3,
+"face": 142
+},
+"liverpool/Rio Ngumoha": {
+"skin": "#ad927e",
+"light": 42,
+"warm": 64.0,
+"hair": "#645852",
+"spread": 7.1,
+"face": 46
+},
+"manchester-united/Joshua Zirkzee": {
+"skin": "#eed3c8",
+"light": 60,
+"warm": 48.0,
+"hair": "#3f342f",
+"spread": 19.5,
+"face": 142
+},
+"blackburn-rovers/Ryoya Morishita": {
+"skin": "#ab806d",
+"light": 69,
+"warm": 51.0,
+"hair": null,
+"spread": 9.6,
+"face": 173
+},
+"sunderland/Nordi Mukiele": {
+"skin": "#83716f",
+"light": 40,
+"warm": 29.0,
+"hair": "#202329",
+"spread": 10.9,
+"face": 198
+},
+"ipswich-town/Florentino": {
+"skin": "#945348",
+"light": 42.7,
+"warm": 36.0,
+"hair": "#924f44",
+"spread": 4.3,
+"face": 236
+},
+"west-bromwich-albion/Rabby Nzingoula": {
+"skin": "#583c2d",
+"light": 36,
+"warm": 53.0,
+"hair": "#46322b",
+"spread": 16.7,
+"face": 146
+},
+"west-ham-united/Edvin Austbø": {
+"skin": "#eeb3b0",
+"light": 73,
+"warm": 25.0,
+"hair": "#815a53",
+"spread": 15.9,
+"face": 189
+},
+"manchester-united/Mason Mount": {
+"skin": "#c58d7d",
+"light": 72,
+"warm": 41.0,
+"hair": "#836756",
+"spread": 10.7,
+"face": 137
+},
+"chelsea/Jordan Henderson": {
+"skin": "#dca792",
+"light": 72.9,
+"warm": 49.0,
+"hair": "#806052",
+"spread": 10.0,
+"face": 169
+},
+"wolverhampton-wanderers/Sean Neave": {
+"skin": "#e5c7b7",
+"light": 73,
+"warm": 55.0,
+"hair": "#bca084",
+"spread": 24.6,
+"face": 75
+},
+"portsmouth/Abu Kamara": {
+"skin": "#753f2d",
+"light": 36,
+"warm": 44.0,
+"hair": "#502e25",
+"spread": 5.1,
+"face": 137
+},
+"arsenal/Christos Tzolis": {
+"skin": "#a48776",
+"light": 58.5,
+"warm": 58.0,
+"hair": "#201e1a",
+"spread": 5.3,
+"face": 128
+},
+"middlesbrough/Adilson Malanda": {
+"skin": "#5d4635",
+"light": 38,
+"warm": 62.0,
+"hair": "#0e0b0d",
+"spread": 8.3,
+"face": 147
+},
+"middlesbrough/Tommy Conway": {
+"skin": "#d09686",
+"light": 67.1,
+"warm": 40.0,
+"hair": "#5e402c",
+"spread": 12.6,
+"face": 126
+},
+"manchester-united/Youri Tielemans": {
+"skin": "#ddb291",
+"light": 66,
+"warm": 65.0,
+"hair": "#3f474d",
+"spread": 11.7,
+"face": 193
+},
+"leeds-united/Ao Tanaka": {
+"skin": "#dcaa8f",
+"light": 73.6,
+"warm": 56.0,
+"hair": "#3f352c",
+"spread": 63.7,
+"face": 134
+},
+"hull-city/Joe Gelhardt": {
+"skin": "#af8b86",
+"light": 74,
+"warm": 31.0,
+"hair": "#6f554c",
+"spread": 11.8,
+"face": 44
+},
+"newcastle-united/Malick Thiaw": {
+"skin": "#ca9072",
+"light": 54,
+"warm": 54.0,
+"hair": "#241c18",
+"spread": 8.6,
+"face": 174
+},
+"newcastle-united/Lewis Hall": {
+"skin": "#c39b86",
+"light": 66.9,
+"warm": 54.0,
+"hair": "#b08a58",
+"spread": 6.4,
+"face": 113
+},
+"cardiff-city/Chris Willock": {
+"skin": "#b47558",
+"light": 44,
+"warm": 51.0,
+"hair": "#1f1916",
+"spread": 14.1,
+"face": 42
+},
+"leeds-united/Sean Longstaff": {
+"skin": "#bb9791",
+"light": 65.4,
+"warm": 31.0,
+"hair": "#c3928a",
+"spread": 1.3,
+"face": 63
+},
+"arsenal/Viktor Gyökeres": {
+"skin": "#b3857b",
+"light": 59.7,
+"warm": 38.0,
+"hair": "#604b46",
+"spread": 7.4,
+"face": 155
+},
+"ipswich-town/Chuba Akpom": {
+"skin": "#d68c74",
+"light": 46,
+"warm": 44.0,
+"hair": "#3c3b41",
+"spread": 9.0,
+"face": 147
+},
+"brentford/Michael Kayode": {
+"skin": "#4f473c",
+"light": 36,
+"warm": 76.0,
+"hair": "#45413d",
+"spread": 5.8,
+"face": 187
+},
+"tottenham-hotspur/Conor Gallagher": {
+"skin": "#dda99a",
+"light": 73.7,
+"warm": 42.0,
+"hair": "#584439",
+"spread": 17.9,
+"face": 183
+},
+"ipswich-town/Daizen Maeda": {
+"skin": "#a27561",
+"light": 66,
+"warm": 50.0,
+"hair": "#5a4335",
+"spread": 4.3,
+"face": 198
+},
+"arsenal/Ezri Konsa": {
+"skin": "#8e5a3c",
+"light": 43.1,
+"warm": 55.0,
+"hair": "#755a4b",
+"spread": 3.1,
+"face": 140
+},
+"sunderland/Luke O'Nien": {
+"skin": "#dfc8b1",
+"light": 74,
+"warm": 72.0,
+"hair": "#393833",
+"spread": 26.5,
+"face": 88
+},
+"watford/Hector Kyprianou": {
+"skin": "#8b6a61",
+"light": 68,
+"warm": 41.0,
+"hair": "#49342a",
+"spread": 18.1,
+"face": 101
+},
+"bournemouth/Amine Adli": {
+"skin": "#85685b",
+"light": 46.5,
+"warm": 52.0,
+"hair": "#676460",
+"spread": 3.8,
+"face": 116
+},
+"wolverhampton-wanderers/Jordan James": {
+"skin": "#b89367",
+"light": 63.4,
+"warm": 74.0,
+"hair": "#423b23",
+"spread": 7.2,
+"face": 94
+},
+"charlton-athletic/Charlie Kelman": {
+"skin": "#ae8068",
+"light": 70,
+"warm": 53.0,
+"hair": "#332922",
+"spread": 36.5,
+"face": 153
+},
+"bristol-city/Yu Hirakawa": {
+"skin": "#b9796b",
+"light": 68,
+"warm": 37.0,
+"hair": null,
+"spread": 29.1,
+"face": 272
+},
+"blackburn-rovers/Jayden Fevrier": {
+"skin": "#9c725d",
+"light": 43,
+"warm": 53.0,
+"hair": "#362f2e",
+"spread": 26.2,
+"face": 87
+},
+"watford/Mamadou Doumbia": {
+"skin": "#daab97",
+"light": 34,
+"warm": 51.0,
+"hair": "#515562",
+"spread": 59.6,
+"face": 125
+},
+"manchester-united/Marcus Rashford": {
+"skin": "#9c6f59",
+"light": 50.8,
+"warm": 52.0,
+"hair": "#755f55",
+"spread": 7.9,
+"face": 143
+},
+"bristol-city/Jason Knight": {
+"skin": "#a06659",
+"light": 72,
+"warm": 38.0,
+"hair": "#a56c5b",
+"spread": 5.3,
+"face": 285
+},
+"ipswich-town/Dara O'Shea": {
+"skin": "#dfa09b",
+"light": 76,
+"warm": 28.0,
+"hair": "#382b25",
+"spread": 28.0,
+"face": 210
+},
+"arsenal/Jurriën Timber": {
+"skin": "#d6926e",
+"light": 66.6,
+"warm": 54.0,
+"hair": "#a47c73",
+"spread": 14.5,
+"face": 123
+},
+"burnley/Josh Laurent": {
+"skin": "#966b56",
+"light": 49.0,
+"warm": 51.0,
+"hair": "#2e2e32",
+"spread": 11.0,
+"face": 238
+},
+"manchester-united/Amad Diallo": {
+"skin": "#b3937d",
+"light": 48,
+"warm": 63.0,
+"hair": "#372a18",
+"spread": 7.5,
+"face": 203
+},
+"burnley/Jamie Vardy": {
+"skin": "#cd8d80",
+"light": 72,
+"warm": 37.0,
+"hair": "#4e3329",
+"spread": 17.6,
+"face": 183
+},
+"southampton/James Bree": {
+"skin": "#b78667",
+"light": 70,
+"warm": 58.0,
+"hair": "#5f4735",
+"spread": 4.8,
+"face": 157
+},
+"ipswich-town/Abdul Fatawu Issahaku": {
+"skin": "#7a584b",
+"light": 40.6,
+"warm": 48.0,
+"hair": "#373534",
+"spread": 10.0,
+"face": 191
+},
+"manchester-city/Josko Gvardiol": {
+"skin": "#e2bc9b",
+"light": 78.7,
+"warm": 67.0,
+"hair": "#201e1b",
+"spread": 7.4,
+"face": 150,
+"beard": true
+},
+"newcastle-united/Jacob Murphy": {
+"skin": "#dfab91",
+"light": 73.9,
+"warm": 53.0,
+"hair": "#9f7961",
+"spread": 11.2,
+"face": 69
+},
+"crystal-palace/Jefferson Lerma": {
+"skin": "#814a43",
+"light": 37.8,
+"warm": 34.0,
+"hair": "#0e0708",
+"spread": 33.1,
+"face": 231
+},
+"manchester-city/Jérémy Doku": {
+"skin": "#7b655f",
+"light": 40,
+"warm": 39.0,
+"hair": "#17130f",
+"spread": 16.5,
+"face": 141,
+"style": "braids"
+},
+"nottingham-forest/Neco Williams": {
+"skin": "#cfa495",
+"light": 71.0,
+"warm": 47.0,
+"hair": "#211b16",
+"spread": 3.0,
+"face": 44
+},
+"preston-north-end/Andrew Moran": {
+"skin": "#cea49d",
+"light": 70.9,
+"warm": 33.0,
+"hair": "#635b5a",
+"spread": 17.2,
+"face": 73
+},
+"southampton/James Ward-Prowse": {
+"skin": "#e7b69f",
+"light": 77.9,
+"warm": 52.0,
+"hair": "#6d4934",
+"spread": 23.8,
+"face": 88
+},
+"birmingham-city/Tomoki Iwata": {
+"skin": "#e9c0b3",
+"light": 69,
+"warm": 45.0,
+"hair": "#31251f",
+"spread": 29.2,
+"face": 71
+},
+"swansea-city/Melker Widell": {
+"skin": "#ae746c",
+"light": 74,
+"warm": 33.0,
+"hair": "#8c6b51",
+"spread": 16.4,
+"face": 70
+},
+"preston-north-end/Liam Lindsay": {
+"skin": "#58413a",
+"light": 71,
+"warm": 43.0,
+"hair": "#43362e",
+"spread": 5.8,
+"face": 141
+},
+"preston-north-end/Jordan Thompson": {
+"skin": "#cba193",
+"light": 69.8,
+"warm": 44.0,
+"hair": "#624b3f",
+"spread": 17.1,
+"face": 63
+},
+"hull-city/Sorba Thomas": {
+"skin": "#604225",
+"light": 45,
+"warm": 67.0,
+"hair": "#996e55",
+"spread": 12.4,
+"face": 109
+},
+"tottenham-hotspur/Mathys Tel": {
+"skin": "#773c20",
+"light": 42,
+"warm": 51.0,
+"hair": "#a07c62",
+"spread": 2.3,
+"face": 142
+},
+"charlton-athletic/Lloyd Jones": {
+"skin": "#ae7f7e",
+"light": 70,
+"warm": 25.0,
+"hair": "#2b2524",
+"spread": 24.5,
+"face": 158
+},
+"newcastle-united/Jacob Ramsey": {
+"skin": "#c99c84",
+"light": 58,
+"warm": 54.0,
+"hair": "#241c18",
+"spread": 44.8,
+"face": 94
+},
+"preston-north-end/Léo Leroy": {
+"skin": "#a07562",
+"light": 71,
+"warm": 51.0,
+"hair": "#22201f",
+"spread": 16.8,
+"face": 171
+},
+"middlesbrough/David Strelec": {
+"skin": "#4b3933",
+"light": 70,
+"warm": 44.0,
+"hair": "#151617",
+"spread": 10.3,
+"face": 58
+},
+"sheffield-united/Romelle Donovan": {
+"skin": "#c0aba8",
+"light": 71.7,
+"warm": 33.0,
+"hair": "#917c74",
+"spread": 6.7,
+"face": 133
+},
+"middlesbrough/Ashley Phillips": {
+"skin": "#a28780",
+"light": 52,
+"warm": 38.0,
+"hair": "#453733",
+"spread": 12.5,
+"face": 116
+},
+"derby-county/Oscar Fraulo": {
+"skin": "#dba58e",
+"light": 72.1,
+"warm": 49.0,
+"hair": "#675245",
+"spread": 18.3,
+"face": 167
+},
+"queens-park-rangers/Koki Saito": {
+"skin": "#af765d",
+"light": 69,
+"warm": 48.0,
+"hair": "#1d191b",
+"spread": 7.7,
+"face": 143
+},
+"newcastle-united/William Osula": {
+"skin": "#755654",
+"light": 39.7,
+"warm": 29.0,
+"hair": "#413e48",
+"spread": 6.2,
+"face": 218
+},
+"leeds-united/James Justin": {
+"skin": "#b0745c",
+"light": 54.5,
+"warm": 48.0,
+"hair": "#262324",
+"spread": 20.0,
+"face": 144
+},
+"crystal-palace/Anan Khalaili": {
+"skin": "#cb8f7b",
+"light": 64.8,
+"warm": 44.0,
+"hair": "#332a31",
+"spread": 19.7,
+"face": 141
+},
+"everton/Tyrique George": {
+"skin": "#6a574a",
+"light": 38.5,
+"warm": 62.0,
+"hair": "#7c6b5f",
+"spread": 5.0,
+"face": 63
+},
+"birmingham-city/Alex Cochrane": {
+"skin": "#a67e66",
+"light": 72,
+"warm": 57.0,
+"hair": "#201b1a",
+"spread": 23.2,
+"face": 151
+},
+"charlton-athletic/Kayne Ramsay": {
+"skin": "#f5c2ac",
+"light": 48,
+"warm": 49.0,
+"hair": "#8d5f5c",
+"spread": 1.3,
+"face": 120
+},
+"manchester-city/Elliot Anderson": {
+"skin": "#c68d7e",
+"light": 63.8,
+"warm": 40.0,
+"hair": "#4e3526",
+"spread": 17.6,
+"face": 164
+},
+"liverpool/Ronald Araujo": {
+"skin": "#9c7352",
+"light": 51.7,
+"warm": 63.0,
+"hair": "#987751",
+"spread": 19.4,
+"face": 90
+},
+"charlton-athletic/Miles Leaburn": {
+"skin": "#b4907d",
+"light": 50,
+"warm": 55.0,
+"hair": "#a39f95",
+"spread": 17.8,
+"face": 327
+},
+"fulham/Shea Charles": {
+"skin": "#bd926d",
+"light": 63.6,
+"warm": 66.0,
+"hair": "#36322e",
+"spread": 2.4,
+"face": 66
+},
+"middlesbrough/Callum Brittain": {
+"skin": "#ce937a",
+"light": 65.9,
+"warm": 49.0,
+"hair": "#a9785b",
+"spread": 12.0,
+"face": 156
+},
+"coventry-city/Sidiki Cherif": {
+"skin": "#4a3128",
+"light": 32,
+"warm": 46.0,
+"hair": "#4c3c39",
+"spread": 0.6,
+"face": 134
+},
+"sunderland/Nilson Angulo": {
+"skin": "#885d49",
+"light": 43.5,
+"warm": 51.0,
+"hair": "#9a9a93",
+"spread": 9.0,
+"face": 176
+},
+"bolton-wanderers/Xavier Simons": {
+"skin": "#bf927e",
+"light": 64.2,
+"warm": 51.0,
+"hair": "#393033",
+"spread": 13.0,
+"face": 63
+},
+"tottenham-hotspur/Sandro Tonali": {
+"skin": "#aa8d73",
+"light": 70,
+"warm": 69.0,
+"hair": "#101116",
+"spread": 25.8,
+"face": 88
+},
+"sheffield-united/Tahith Chong": {
+"skin": "#daaa8a",
+"light": 73.2,
+"warm": 60.0,
+"hair": "#171310",
+"spread": 16.8,
+"face": 91
+},
+"queens-park-rangers/Jonathan Varane": {
+"skin": "#f5b47b",
+"light": 54,
+"warm": 66.0,
+"hair": "#986e4e",
+"spread": 5.5,
+"face": 181
+},
+"bournemouth/James Hill": {
+"skin": "#c49783",
+"light": 66.3,
+"warm": 51.0,
+"hair": "#7e4c45",
+"spread": 9.6,
+"face": 246
+},
+"coventry-city/Ellis Simms": {
+"skin": "#794f3d",
+"light": 37.7,
+"warm": 50.0,
+"hair": "#070807",
+"spread": 11.9,
+"face": 193
+},
+"tottenham-hotspur/Pedro Porro": {
+"skin": "#ae755a",
+"light": 68,
+"warm": 51.0,
+"hair": "#1e2027",
+"spread": 2.6,
+"face": 180
+},
+"bristol-city/Jed Wallace": {
+"skin": "#bd8578",
+"light": 70,
+"warm": 38.0,
+"hair": null,
+"spread": 9.7,
+"face": 134
+},
+"everton/Jake O'Brien": {
+"skin": "#b07c69",
+"light": 74,
+"warm": 45.0,
+"hair": "#4e2e1b",
+"spread": 7.7,
+"face": 128
+},
+"portsmouth/Thomas Waddingham": {
+"skin": "#ceb2a1",
+"light": 74.3,
+"warm": 58.0,
+"hair": null,
+"spread": 7.5,
+"face": 51
+},
+"hull-city/Regan Slater": {
+"skin": "#fff4de",
+"light": 76,
+"warm": 51.0,
+"hair": "#fbe8c9",
+"spread": 1.0,
+"face": 166,
+"style": "long"
+},
+"bournemouth/Ryan Christie": {
+"skin": "#c89d8a",
+"light": 68.2,
+"warm": 50.0,
+"hair": "#4e3f3a",
+"spread": 44.6,
+"face": 149
+},
+"manchester-united/Harry Maguire": {
+"skin": "#b57f6f",
+"light": 72,
+"warm": 42.0,
+"hair": "#2d231d",
+"spread": 6.1,
+"face": 144
+},
+"brighton-and-hove-albion/Yankuba Minteh": {
+"skin": "#594b43",
+"light": 33.1,
+"warm": 60.0,
+"hair": "#594d44",
+"spread": 16.5,
+"face": 144
+},
+"middlesbrough/Jeremy Sarmiento": {
+"skin": "#e7a17d",
+"light": 72.3,
+"warm": 54.0,
+"hair": "#695c51",
+"spread": 16.5,
+"face": 222
+},
+"fulham/Ryan Sessegnon": {
+"skin": "#55392d",
+"light": 40,
+"warm": 51.0,
+"hair": "#564339",
+"spread": 25.1,
+"face": 92
+},
+"charlton-athletic/Joe Rankin-Costello": {
+"skin": "#ddaf9a",
+"light": 75.0,
+"warm": 51.0,
+"hair": "#30292a",
+"spread": 6.4,
+"face": 122
+},
+"nottingham-forest/Jair Cunha": {
+"skin": "#c2a491",
+"light": 69.5,
+"warm": 60.0,
+"hair": "#1e1c1c",
+"spread": 8.8,
+"face": 50
+},
+"coventry-city/Jay Dasilva": {
+"skin": "#b88569",
+"light": 59.7,
+"warm": 55.0,
+"hair": "#5e4943",
+"spread": 2.6,
+"face": 148
+},
+"arsenal/Mikel Merino": {
+"skin": "#cc9660",
+"light": 66.1,
+"warm": 69.0,
+"hair": "#443325",
+"spread": 9.4,
+"face": 170
+},
+"brighton-and-hove-albion/Georginio Rutter": {
+"skin": "#d1a983",
+"light": 56,
+"warm": 68.0,
+"hair": "#2d211c",
+"spread": 5.1,
+"face": 113
+},
+"crystal-palace/Adam Wharton": {
+"skin": "#d2b5a6",
+"light": 75.7,
+"warm": 54.0,
+"hair": "#624d42",
+"spread": 7.7,
+"face": 72
+},
+"fulham/Sander Berge": {
+"skin": "#bf8369",
+"light": 72,
+"warm": 49.0,
+"hair": "#694c3a",
+"spread": 7.1,
+"face": 137
+},
+"newcastle-united/Joelinton": {
+"skin": "#b68771",
+"light": 60.3,
+"warm": 52.0,
+"hair": "#a8845a",
+"spread": 10.9,
+"face": 124
+},
+"southampton/Samuel Edozie": {
+"skin": "#ab7162",
+"light": 48,
+"warm": 41.0,
+"hair": "#3a383a",
+"spread": 11.4,
+"face": 110
+},
+"bristol-city/Sam Bell": {
+"skin": "#c29d91",
+"light": 67.5,
+"warm": 43.0,
+"hair": "#564034",
+"spread": 12.9,
+"face": 118
+},
+"nottingham-forest/Chris Wood": {
+"skin": "#886451",
+"light": 68,
+"warm": 55.0,
+"hair": "#675045",
+"spread": 15.1,
+"face": 78
+},
+"tottenham-hotspur/Archie Gray": {
+"skin": "#dbad8d",
+"light": 74.0,
+"warm": 61.0,
+"hair": "#34281d",
+"spread": 25.3,
+"face": 67
+},
+"millwall/Jenson Metcalfe": {
+"skin": "#c99786",
+"light": 66.7,
+"warm": 44.0,
+"hair": "#2e231c",
+"spread": 18.0,
+"face": 260
+},
+"norwich-city/Kenny McLean": {
+"skin": "#b38770",
+"light": 71,
+"warm": 54.0,
+"hair": "#4d382f",
+"spread": 7.7,
+"face": 100
+},
+"hull-city/Tim Iroegbunam": {
+"skin": "#836c61",
+"light": 47.5,
+"warm": 54.0,
+"hair": "#585655",
+"spread": 9.4,
+"face": 54
+},
+"everton/Jarrad Branthwaite": {
+"skin": "#fee5db",
+"light": 76,
+"warm": 49.0,
+"hair": "#b78859",
+"spread": 36.6,
+"face": 157
+},
+"ipswich-town/Abdoul Ouattara": {
+"skin": "#4f2d1d",
+"light": 32,
+"warm": 51.0,
+"hair": "#646964",
+"spread": 3.2,
+"face": 45
+},
+"chelsea/Moisés Caicedo": {
+"skin": "#aa867f",
+"light": 46,
+"warm": 36.0,
+"hair": "#b8ada5",
+"spread": 11.2,
+"face": 180
+},
+"west-bromwich-albion/Ousmane Diakité": {
+"skin": "#926b5d",
+"light": 48.7,
+"warm": 46.0,
+"hair": "#262522",
+"spread": 11.6,
+"face": 129
+},
+"wolverhampton-wanderers/Tommy Doyle": {
+"skin": "#c5a487",
+"light": 69.7,
+"warm": 69.0,
+"hair": "#715a43",
+"spread": 17.2,
+"face": 60
+},
+"blackburn-rovers/Sean McLoughlin": {
+"skin": "#d49983",
+"light": 68.2,
+"warm": 46.0,
+"hair": "#bc8a77",
+"spread": 8.2,
+"face": 181
+},
+"fulham/Kenny Tete": {
+"skin": "#815445",
+"light": 40.3,
+"warm": 45.0,
+"hair": "#2a1f21",
+"spread": 16.0,
+"face": 103
+},
+"coventry-city/Victor Torp": {
+"skin": "#e6b391",
+"light": 76.8,
+"warm": 60.0,
+"hair": "#483b2a",
+"spread": 20.0,
+"face": 250
+},
+"burnley/Lucas Pires": {
+"skin": "#c9a9a3",
+"light": 71.8,
+"warm": 36.0,
+"hair": "#4d4540",
+"spread": 4.7,
+"face": 135
+},
+"brentford/Mamadou Sangaré": {
+"skin": "#a98068",
+"light": 56.9,
+"warm": 58.0,
+"hair": "#695243",
+"spread": 8.5,
+"face": 271
+},
+"birmingham-city/Ethan Laird": {
+"skin": "#a67c77",
+"light": 42,
+"warm": 31.0,
+"hair": "#151517",
+"spread": 6.5,
+"face": 101
+},
+"birmingham-city/Paik Seung-Ho": {
+"skin": "#e1bab2",
+"light": 70,
+"warm": 37.0,
+"hair": "#574f4f",
+"spread": 14.5,
+"face": 83
+},
+"southampton/Welington": {
+"skin": "#a0725a",
+"light": 42,
+"warm": 53.0,
+"hair": "#7d6966",
+"spread": 32.4,
+"face": 92
+},
+"lincoln-city/Andrei Coubis": {
+"skin": "#b2846d",
+"light": 68,
+"warm": 52.0,
+"hair": "#66594d",
+"spread": 34.3,
+"face": 107
+},
+"west-bromwich-albion/Nathaniel Phillips": {
+"skin": "#8f5842",
+"light": 42.9,
+"warm": 48.0,
+"hair": "#3d271b",
+"spread": 8.8,
+"face": 152
+},
+"middlesbrough/Neto Borges": {
+"skin": "#ae7e5f",
+"light": 54,
+"warm": 58.0,
+"hair": "#332216",
+"spread": 7.0,
+"face": 47,
+"style": "curls"
+},
+"derby-county/Ryan Hedges": {
+"skin": "#c59884",
+"light": 66.5,
+"warm": 51.0,
+"hair": "#c5999a",
+"spread": 26.0,
+"face": 216
+},
+"sunderland/Kevin Danso": {
+"skin": "#a87159",
+"light": 44,
+"warm": 49.0,
+"hair": "#4f3c34",
+"spread": 37.1,
+"face": 61
+},
+"nottingham-forest/Ryan Yates": {
+"skin": "#dda892",
+"light": 73.2,
+"warm": 50.0,
+"hair": "#6e4e34",
+"spread": 16.8,
+"face": 115
+},
+"aston-villa/Pau Torres": {
+"skin": "#c3a17d",
+"light": 68.3,
+"warm": 73.0,
+"hair": "#393022",
+"spread": 2.9,
+"face": 98
+},
+"crystal-palace/Axel Disasi": {
+"skin": "#cb867d",
+"light": 40,
+"warm": 32.0,
+"hair": "#f38877",
+"spread": 14.5,
+"face": 153
+},
+"middlesbrough/Leo Castledine": {
+"skin": "#c69483",
+"light": 65.6,
+"warm": 45.0,
+"hair": "#443833",
+"spread": 7.9,
+"face": 183
+},
+"sheffield-united/Liam Kitching": {
+"skin": "#c19072",
+"light": 63.7,
+"warm": 58.0,
+"hair": "#5e4432",
+"spread": 10.6,
+"face": 261
+},
+"cardiff-city/Callum Robinson": {
+"skin": "#cc9983",
+"light": 67.4,
+"warm": 50.0,
+"hair": "#9a7666",
+"spread": 1.1,
+"face": 125
+},
+"watford/Rocco Vata": {
+"skin": "#bc8870",
+"light": 71,
+"warm": 51.0,
+"hair": "#503a2c",
+"spread": 23.8,
+"face": 226
+},
+"nottingham-forest/Ousmane Diomande": {
+"skin": "#7a5341",
+"light": 39.2,
+"warm": 51.0,
+"hair": "#3c424f",
+"spread": 8.7,
+"face": 183
+},
+"bristol-city/Rio Cardines": {
+"skin": "#985b4c",
+"light": 56,
+"warm": 40.0,
+"hair": "#5a342d",
+"spread": 27.2,
+"face": 123
+},
+"charlton-athletic/Billy Koumetio": {
+"skin": "#8e574b",
+"light": 42.9,
+"warm": 37.0,
+"hair": "#5e3734",
+"spread": 21.0,
+"face": 124
+},
+"manchester-city/Marc Guéhi": {
+"skin": "#6d4e3f",
+"light": 36.1,
+"warm": 53.0,
+"hair": "#17130f",
+"spread": 16.7,
+"face": 158
+},
+"newcastle-united/Bazoumana Touré": {
+"skin": "#7c5543",
+"light": 39.7,
+"warm": 51.0,
+"hair": "#17130f",
+"spread": 3.7,
+"face": 127
+},
+"newcastle-united/Sven Botman": {
+"skin": "#bc8d84",
+"light": 72,
+"warm": 35.0,
+"hair": "#554438",
+"spread": 16.0,
+"face": 70
+},
+"fulham/David Affengruber": {
+"skin": "#875f4d",
+"light": 70,
+"warm": 51.0,
+"hair": "#221b19",
+"spread": 7.8,
+"face": 82
+},
+"manchester-united/Luke Shaw": {
+"skin": "#d8aa9c",
+"light": 73.4,
+"warm": 42.0,
+"hair": "#8c604d",
+"spread": 13.3,
+"face": 118
+},
+"aston-villa/Ian Maatsen": {
+"skin": "#be8056",
+"light": 59.1,
+"warm": 59.0,
+"hair": "#2d2b2b",
+"spread": 12.8,
+"face": 131
+},
+"nottingham-forest/Xaver Schlager": {
+"skin": "#f3b58f",
+"light": 78.4,
+"warm": 58.0,
+"hair": "#ddb58a",
+"spread": 9.3,
+"face": 121
+},
+"arsenal/Piero Hincapié": {
+"skin": "#d5957b",
+"light": 67.4,
+"warm": 49.0,
+"hair": "#161210",
+"spread": 19.7,
+"face": 173
+},
+"watford/Jordan Zemura": {
+"skin": "#643739",
+"light": 40,
+"warm": 22.0,
+"hair": "#130b0e",
+"spread": 3.3,
+"face": 250
+},
+"brighton-and-hove-albion/Jaouen Hadjam": {
+"skin": "#c3a76e",
+"light": 69.7,
+"warm": 85.0,
+"hair": "#ae945a",
+"spread": 9.3,
+"face": 80
+},
+"watford/Stephy Mavididi": {
+"skin": "#4f3c39",
+"light": 38,
+"warm": 33.0,
+"hair": "#3d3537",
+"spread": 10.9,
+"face": 137
+},
+"queens-park-rangers/Glen Kamara": {
+"skin": "#ab7c6e",
+"light": 44,
+"warm": 42.0,
+"hair": "#3a2821",
+"spread": 22.9,
+"face": 233
+},
+"wrexham/Issa Kaboré": {
+"skin": "#4a3329",
+"light": 23.7,
+"warm": 51.0,
+"hair": "#171417",
+"spread": 15.9,
+"face": 162
+},
+"tottenham-hotspur/Micky van de Ven": {
+"skin": "#e9b598",
+"light": 77.6,
+"warm": 56.0,
+"hair": "#504841",
+"spread": 5.4,
+"face": 115
+},
+"aston-villa/Victor Lindelöf": {
+"skin": "#b28172",
+"light": 72,
+"warm": 45.0,
+"hair": "#1b1311",
+"spread": 8.1,
+"face": 200
+},
+"crystal-palace/Ben Chilwell": {
+"skin": "#d7996c",
+"light": 68.2,
+"warm": 61.0,
+"hair": "#362419",
+"spread": 7.2,
+"face": 55
+},
+"sunderland/Noah Sadiki": {
+"skin": "#9b7461",
+"light": 38,
+"warm": 52.0,
+"hair": "#564739",
+"spread": 18.2,
+"face": 49
+},
+"aston-villa/Boubacar Kamara": {
+"skin": "#d9b376",
+"light": 56,
+"warm": 80.0,
+"hair": null,
+"spread": 2.1,
+"face": 83
+},
+"norwich-city/Jack Stacey": {
+"skin": "#bd907c",
+"light": 71,
+"warm": 51.0,
+"hair": "#614c42",
+"spread": 28.0,
+"face": 226
+},
+"derby-county/Jack Robinson": {
+"skin": "#bd8777",
+"light": 71,
+"warm": 42.0,
+"hair": "#624f34",
+"spread": 22.8,
+"face": 69
+},
+"middlesbrough/Riley McGree": {
+"skin": "#c3a681",
+"light": 69.8,
+"warm": 77.0,
+"hair": "#6c583d",
+"spread": 15.3,
+"face": 180
+},
+"everton/James Garner": {
+"skin": "#cf9285",
+"light": 65.9,
+"warm": 36.0,
+"hair": "#6b4334",
+"spread": 8.7,
+"face": 256
+},
+"aston-villa/Ross Barkley": {
+"skin": "#e7aea0",
+"light": 76.0,
+"warm": 40.0,
+"hair": "#5a3d2e",
+"spread": 57.7,
+"face": 62
+},
+"blackburn-rovers/Yuki Ohashi": {
+"skin": "#e6c1a8",
+"light": 71,
+"warm": 61.0,
+"hair": "#3f3025",
+"spread": 3.6,
+"face": 99
+},
+"hull-city/Lucas Gourna-Douath": {
+"skin": "#dbc5b8",
+"light": 44,
+"warm": 58.0,
+"hair": "#4b5054",
+"spread": 7.8,
+"face": 124
+},
+"everton/Brennan Johnson": {
+"skin": "#bf9577",
+"light": 64.7,
+"warm": 61.0,
+"hair": "#1c1816",
+"spread": 4.3,
+"face": 87
+},
+"manchester-united/Benjamin Sesko": {
+"skin": "#a87f73",
+"light": 70,
+"warm": 42.0,
+"hair": "#27211b",
+"spread": 11.4,
+"face": 191
+},
+"watford/Othmane Maamma": {
+"skin": "#e8814c",
+"light": 64.4,
+"warm": 52.0,
+"hair": "#352319",
+"spread": 15.5,
+"face": 218
+},
+"liverpool/Virgil van Dijk": {
+"skin": "#e3b58a",
+"light": 58,
+"warm": 69.0,
+"hair": "#7f7a7c",
+"spread": 4.7,
+"face": 218,
+"style": "swept"
+},
+"cardiff-city/Alex Robertson": {
+"skin": "#e1b09a",
+"light": 74,
+"warm": 52.0,
+"hair": "#1c1615",
+"spread": 21.6,
+"face": 128
+},
+"watford/Branimir Mlacic": {
+"skin": "#d9a792",
+"light": 72.5,
+"warm": 49.0,
+"hair": "#503d36",
+"spread": 16.8,
+"face": 135
+},
+"charlton-athletic/Millenic Alli": {
+"skin": "#ad7364",
+"light": 40,
+"warm": 40.0,
+"hair": "#291e1e",
+"spread": 12.2,
+"face": 148
+},
+"sheffield-united/Kalvin Phillips": {
+"skin": "#bd8469",
+"light": 60.2,
+"warm": 51.0,
+"hair": "#6a5246",
+"spread": 12.5,
+"face": 46
+},
+"manchester-city/Rúben Dias": {
+"skin": "#bf927b",
+"light": 64.2,
+"warm": 54.0,
+"hair": "#3e3532",
+"spread": 7.5,
+"face": 196,
+"beard": true
+},
+"crystal-palace/Quinten Timber": {
+"skin": "#dfa280",
+"light": 56,
+"warm": 56.0,
+"hair": "#b07261",
+"spread": 20.6,
+"face": 58
+},
+"leeds-united/Tarik Muharemovic": {
+"skin": "#e5bea2",
+"light": 79.7,
+"warm": 64.0,
+"hair": "#383b3f",
+"spread": 3.6,
+"face": 137
+},
+"west-bromwich-albion/Mikey Johnston": {
+"skin": "#c19688",
+"light": 65.6,
+"warm": 45.0,
+"hair": "#2a241e",
+"spread": 4.3,
+"face": 224
+},
+"blackburn-rovers/Gady Beyuku": {
+"skin": "#c59888",
+"light": 36,
+"warm": 45.0,
+"hair": "#5f5554",
+"spread": 62.6,
+"face": 163
+},
+"leeds-united/Lukas Nmecha": {
+"skin": "#8d624b",
+"light": 45.5,
+"warm": 54.0,
+"hair": "#373026",
+"spread": 44.1,
+"face": 49
+},
+"liverpool/Lewis Koumas": {
+"skin": "#c19390",
+"light": 65.0,
+"warm": 26.0,
+"hair": "#4f5159",
+"spread": 6.2,
+"face": 272
+},
+"fulham/Timothy Castagne": {
+"skin": "#bf958b",
+"light": 65.3,
+"warm": 38.0,
+"hair": "#281f1e",
+"spread": 7.5,
+"face": 188
+},
+"everton/Ainsley Maitland-Niles": {
+"skin": "#825a4c",
+"light": 42.0,
+"warm": 45.0,
+"hair": "#1b191b",
+"spread": 11.9,
+"face": 98
+},
+"millwall/Romain Esse": {
+"skin": "#3b2c2a",
+"light": 32,
+"warm": 34.0,
+"hair": "#353737",
+"spread": 22.8,
+"face": 123
+},
+"middlesbrough/Max Arfsten": {
+"skin": "#e2c4ba",
+"light": 71,
+"warm": 43.0,
+"hair": "#2e2729",
+"spread": 4.8,
+"face": 194
+},
+"middlesbrough/Alfie Jones": {
+"skin": "#a5776d",
+"light": 70,
+"warm": 37.0,
+"hair": "#241e21",
+"spread": 11.2,
+"face": 307
+},
+"bristol-city/Cameron Pring": {
+"skin": "#b88985",
+"light": 61.3,
+"warm": 28.0,
+"hair": "#514947",
+"spread": 8.4,
+"face": 156
+},
+"arsenal/Declan Rice": {
+"skin": "#cb9c8d",
+"light": 68.2,
+"warm": 43.0,
+"hair": "#1e1817",
+"spread": 11.9,
+"face": 180
+},
+"manchester-united/Diogo Dalot": {
+"skin": "#c39b88",
+"light": 67.1,
+"warm": 52.0,
+"hair": null,
+"spread": 21.1,
+"face": 143
+},
+"leeds-united/Ethan Ampadu": {
+"skin": "#c1947d",
+"light": 56,
+"warm": 54.0,
+"hair": "#221914",
+"spread": 29.1,
+"face": 168
+},
+"bolton-wanderers/Kyliane Dong": {
+"skin": "#b78d7e",
+"light": 62.2,
+"warm": 47.0,
+"hair": "#453c3f",
+"spread": 6.7,
+"face": 241
+},
+"birmingham-city/Patrick Roberts": {
+"skin": "#d1a19a",
+"light": 70.4,
+"warm": 32.0,
+"hair": "#543e35",
+"spread": 10.1,
+"face": 115
+},
+"tottenham-hotspur/Ben Davies": {
+"skin": "#d1b4a2",
+"light": 75.4,
+"warm": 60.0,
+"hair": "#443b2d",
+"spread": 27.3,
+"face": 217
+},
+"preston-north-end/Stanley Mills": {
+"skin": "#976d5a",
+"light": 71,
+"warm": 51.0,
+"hair": "#757578",
+"spread": 29.8,
+"face": 164
+},
+"cardiff-city/Perry Ng": {
+"skin": "#edbea9",
+"light": 71,
+"warm": 51.0,
+"hair": "#726854",
+"spread": 47.9,
+"face": 50
+},
+"everton/Jack Grealish": {
+"skin": "#ce9e92",
+"light": 69.2,
+"warm": 39.0,
+"hair": "#5a4433",
+"spread": 6.4,
+"face": 207,
+"style": "swept"
+},
+"norwich-city/Anis Ben Slimane": {
+"skin": "#d0a27b",
+"light": 69.8,
+"warm": 65.0,
+"hair": "#41372b",
+"spread": 3.2,
+"face": 108
+},
+"crystal-palace/Dwight McNeil": {
+"skin": "#bb8d71",
+"light": 62.5,
+"warm": 58.0,
+"hair": "#b19587",
+"spread": 16.1,
+"face": 49
+},
+"coventry-city/Ethan Pinnock": {
+"skin": "#baa079",
+"light": 46,
+"warm": 80.0,
+"hair": "#634721",
+"spread": 41.4,
+"face": 122
+},
+"fulham/Calvin Bassey": {
+"skin": "#664130",
+"light": 31.4,
+"warm": 51.0,
+"hair": null,
+"spread": 31.2,
+"face": 200,
+"style": "braids"
+},
+"bournemouth/Adam Smith": {
+"skin": "#deb097",
+"light": 75.3,
+"warm": 56.0,
+"hair": "#554938",
+"spread": 8.3,
+"face": 71
+},
+"liverpool/Milos Kerkez": {
+"skin": "#c37e82",
+"light": 74,
+"warm": 19.0,
+"hair": "#2e1c15",
+"spread": 45.2,
+"face": 146
+},
+"southampton/Tom Fellows": {
+"skin": "#896b60",
+"light": 71,
+"warm": 46.0,
+"hair": "#554d48",
+"spread": 30.8,
+"face": 87
+},
+"preston-north-end/Jordan Storey": {
+"skin": "#9f716f",
+"light": 70,
+"warm": 24.0,
+"hair": "#1b191f",
+"spread": 53.3,
+"face": 158
+},
+"sheffield-united/Sam McCallum": {
+"skin": "#a97f6b",
+"light": 52,
+"warm": 53.0,
+"hair": "#0f0d0a",
+"spread": 6.6,
+"face": 125
+},
+"wolverhampton-wanderers/Nasser Djiga": {
+"skin": "#835e41",
+"light": 42.9,
+"warm": 63.0,
+"hair": "#483322",
+"spread": 25.5,
+"face": 147
+},
+"wrexham/Josh Windass": {
+"skin": "#c99a98",
+"light": 67.7,
+"warm": 24.0,
+"hair": "#3c2b25",
+"spread": 9.9,
+"face": 81
+},
+"newcastle-united/Lewis Miley": {
+"skin": "#9c7552",
+"light": 72,
+"warm": 67.0,
+"hair": "#1f1d16",
+"spread": 12.1,
+"face": 91
+},
+"brighton-and-hove-albion/Lewis Dunk": {
+"skin": "#cb8760",
+"light": 62.4,
+"warm": 56.0,
+"hair": "#6b4633",
+"spread": 14.0,
+"face": 168
+},
+"cardiff-city/Krystian Bielik": {
+"skin": "#ca8b6c",
+"light": 63.4,
+"warm": 52.0,
+"hair": "#32231d",
+"spread": 2.2,
+"face": 54
+},
+"ipswich-town/Issa Diop": {
+"skin": "#d89e88",
+"light": 48,
+"warm": 47.0,
+"hair": "#6e524d",
+"spread": 27.6,
+"face": 183
+},
+"coventry-city/Gustavo Hamer": {
+"skin": "#be8375",
+"light": 60.2,
+"warm": 39.0,
+"hair": "#936d65",
+"spread": 28.2,
+"face": 150
+},
+"manchester-city/Nico O'Reilly": {
+"skin": "#c6937c",
+"light": 56,
+"warm": 51.0,
+"hair": "#231b17",
+"spread": 3.2,
+"face": 152,
+"style": "curls"
+},
+"charlton-athletic/Harvey Knibbs": {
+"skin": "#a7735d",
+"light": 60,
+"warm": 49.0,
+"hair": "#e1d2be",
+"spread": 47.0,
+"face": 110
+},
+"nottingham-forest/Daniel Muñoz": {
+"skin": "#c28162",
+"light": 59.9,
+"warm": 52.0,
+"hair": "#2a1d1b",
+"spread": 36.2,
+"face": 224
+},
+"derby-county/Dion Sanderson": {
+"skin": "#8d6a60",
+"light": 47.9,
+"warm": 41.0,
+"hair": "#2e231f",
+"spread": 10.9,
+"face": 137,
+"style": "braids"
+},
+"arsenal/William Saliba": {
+"skin": "#92654f",
+"light": 46.9,
+"warm": 53.0,
+"hair": "#564541",
+"spread": 7.3,
+"face": 148
+},
+"wolverhampton-wanderers/Tawanda Chirewa": {
+"skin": "#875f4d",
+"light": 44.1,
+"warm": 51.0,
+"hair": null,
+"spread": 8.8,
+"face": 257
+},
+"derby-county/Shane Duffy": {
+"skin": "#d6b399",
+"light": 75.3,
+"warm": 63.0,
+"hair": "#54503e",
+"spread": 7.5,
+"face": 102
+},
+"wolverhampton-wanderers/Hugo Bueno": {
+"skin": "#c49384",
+"light": 65.1,
+"warm": 43.0,
+"hair": "#292625",
+"spread": 1.6,
+"face": 100
+},
+"west-bromwich-albion/George Campbell": {
+"skin": "#c78b70",
+"light": 63.2,
+"warm": 51.0,
+"hair": "#4f4544",
+"spread": 5.9,
+"face": 124
+},
+"tottenham-hotspur/Mateus Fernandes": {
+"skin": "#d29184",
+"light": 66.4,
+"warm": 37.0,
+"hair": "#181717",
+"spread": 16.2,
+"face": 223
+},
+"tottenham-hotspur/Rodrigo Bentancur": {
+"skin": "#f6b994",
+"light": 79.8,
+"warm": 58.0,
+"hair": "#61402b",
+"spread": 6.1,
+"face": 209
+},
+"hull-city/Matt Crooks": {
+"skin": "#b08c79",
+"light": 70,
+"warm": 55.0,
+"hair": "#322f2a",
+"spread": 16.1,
+"face": 66
+},
+"sunderland/Thomas Meunier": {
+"skin": "#dac4b9",
+"light": 74,
+"warm": 53.0,
+"hair": "#2a2119",
+"spread": 29.2,
+"face": 181
+},
+"hull-city/John Egan": {
+"skin": "#be997b",
+"light": 65.8,
+"warm": 64.0,
+"hair": "#1a1a1b",
+"spread": 1.3,
+"face": 40
+},
+"brentford/Sepp van den Berg": {
+"skin": "#cdb392",
+"light": 74.3,
+"warm": 77.0,
+"hair": "#875e2a",
+"spread": 13.1,
+"face": 175
+},
+"coventry-city/Loum Tchaouna": {
+"skin": "#6a4d38",
+"light": 35.3,
+"warm": 61.0,
+"hair": "#7d634f",
+"spread": 5.3,
+"face": 130
+},
+"charlton-athletic/Sonny Carey": {
+"skin": "#c88c78",
+"light": 63.8,
+"warm": 45.0,
+"hair": "#513124",
+"spread": 13.2,
+"face": 80
+},
+"charlton-athletic/Alan Mwamba": {
+"skin": "#a16850",
+"light": 49.5,
+"warm": 49.0,
+"hair": "#7d665d",
+"spread": 12.2,
+"face": 176
+},
+"chelsea/Valentín Barco": {
+"skin": "#bc9581",
+"light": 64.6,
+"warm": 53.0,
+"hair": "#57382b",
+"spread": 7.1,
+"face": 137
+},
+"chelsea/Danny Welbeck": {
+"skin": "#906764",
+"light": 47.6,
+"warm": 29.0,
+"hair": "#362c2e",
+"spread": 6.4,
+"face": 237
+},
+"sunderland/Jules Ahoka": {
+"skin": "#92817f",
+"light": 40,
+"warm": 30.0,
+"hair": "#372f32",
+"spread": 47.0,
+"face": 113
+},
+"arsenal/Myles Lewis-Skelly": {
+"skin": "#d7a57d",
+"light": 54,
+"warm": 64.0,
+"hair": "#57493e",
+"spread": 23.8,
+"face": 56
+},
+"wrexham/Nathan Broadhead": {
+"skin": "#a67b73",
+"light": 71,
+"warm": 35.0,
+"hair": "#5b4032",
+"spread": 16.1,
+"face": 48
+},
+"west-bromwich-albion/Chris Mepham": {
+"skin": "#8f6653",
+"light": 72,
+"warm": 51.0,
+"hair": "#1f0f11",
+"spread": 18.3,
+"face": 194
+},
+"millwall/Mathis Servais": {
+"skin": "#d6997e",
+"light": 68.4,
+"warm": 50.0,
+"hair": "#795738",
+"spread": 21.3,
+"face": 90
+},
+"bristol-city/Joe Williams": {
+"skin": "#b0786d",
+"light": 70,
+"warm": 35.0,
+"hair": "#615861",
+"spread": 10.6,
+"face": 330
+},
+"manchester-united/Lisandro Martínez": {
+"skin": "#d4a48f",
+"light": 71.2,
+"warm": 50.0,
+"hair": "#222224",
+"spread": 6.1,
+"face": 160
+},
+"bournemouth/Álvaro Rodríguez": {
+"skin": "#845634",
+"light": 40.9,
+"warm": 61.0,
+"hair": "#66452a",
+"spread": 14.1,
+"face": 187
+},
+"liverpool/Trey Nyoni": {
+"skin": "#d2a590",
+"light": 40,
+"warm": 51.0,
+"hair": null,
+"spread": 21.4,
+"face": 89
+},
+"southampton/Jack Stephens": {
+"skin": "#d5a59a",
+"light": 71.8,
+"warm": 38.0,
+"hair": "#36241d",
+"spread": 7.3,
+"face": 58
+},
+"bournemouth/David Brooks": {
+"skin": "#c3978e",
+"light": 66.4,
+"warm": 36.0,
+"hair": "#593a21",
+"spread": 15.4,
+"face": 152
+},
+"norwich-city/José Córdoba": {
+"skin": "#5f4032",
+"light": 36,
+"warm": 50.0,
+"hair": "#594641",
+"spread": 19.0,
+"face": 127
+},
+"fulham/Kevin": {
+"skin": "#805b4f",
+"light": 42.1,
+"warm": 45.0,
+"hair": "#4c4340",
+"spread": 12.9,
+"face": 94
+},
+"fulham/Antonee Robinson": {
+"skin": "#c6a9a7",
+"light": 60,
+"warm": 26.0,
+"hair": "#957f75",
+"spread": 6.2,
+"face": 128
+},
+"birmingham-city/Luis Vázquez": {
+"skin": "#cfa891",
+"light": 71.6,
+"warm": 57.0,
+"hair": "#232426",
+"spread": 13.9,
+"face": 97
+},
+"queens-park-rangers/Boy Kemper": {
+"skin": "#f6a990",
+"light": 75.9,
+"warm": 43.0,
+"hair": "#b2735c",
+"spread": 10.1,
+"face": 218
+},
+"sheffield-united/Mark McGuinness": {
+"skin": "#bc7e78",
+"light": 74,
+"warm": 30.0,
+"hair": "#6e4937",
+"spread": 10.4,
+"face": 174
+},
+"chelsea/Reece James": {
+"skin": "#b98969",
+"light": 54,
+"warm": 60.0,
+"hair": "#4b3c34",
+"spread": 2.7,
+"face": 174
+},
+"bournemouth/Adrien Truffert": {
+"skin": "#debba7",
+"light": 78.2,
+"warm": 56.0,
+"hair": "#e1c9b2",
+"spread": 11.5,
+"face": 54
+},
+"manchester-united/Matthijs de Ligt": {
+"skin": "#e3cecb",
+"light": 84.3,
+"warm": 31.0,
+"hair": "#9ea1a0",
+"spread": 9.5,
+"face": 112
+},
+"west-ham-united/Kyle Walker-Peters": {
+"skin": "#5d3b22",
+"light": 42,
+"warm": 60.0,
+"hair": "#342b22",
+"spread": 17.3,
+"face": 200
+},
+"crystal-palace/Chris Richards": {
+"skin": "#bb7b54",
+"light": 57.5,
+"warm": 56.0,
+"hair": "#1e1613",
+"spread": 28.2,
+"face": 170,
+"style": "curls"
+},
+"chelsea/Maxence Lacroix": {
+"skin": "#bc8b6d",
+"light": 61.8,
+"warm": 58.0,
+"hair": "#46494e",
+"spread": 1.7,
+"face": 154
+},
+"swansea-city/Stephen Welsh": {
+"skin": "#dfab9a",
+"light": 74.2,
+"warm": 45.0,
+"hair": "#8e5f40",
+"spread": 9.6,
+"face": 108
+},
+"brighton-and-hove-albion/Promise David": {
+"skin": "#a88977",
+"light": 42,
+"warm": 58.0,
+"hair": "#b9a9a1",
+"spread": 19.2,
+"face": 160
+},
+"derby-county/Eiran Cashin": {
+"skin": "#9e8278",
+"light": 70,
+"warm": 45.0,
+"hair": "#676674",
+"spread": 31.8,
+"face": 99
+},
+"millwall/Daniel Kelly": {
+"skin": "#835348",
+"light": 40.3,
+"warm": 38.0,
+"hair": "#46342c",
+"spread": 3.3,
+"face": 145
+},
+"manchester-city/Ayyoub Bouaddi": {
+"skin": "#ca9872",
+"light": 66.6,
+"warm": 63.0,
+"hair": "#1a1715",
+"spread": 9.8,
+"face": 50,
+"style": "long"
+},
+"millwall/Mihailo Ivanovic": {
+"skin": "#d69583",
+"light": 67.5,
+"warm": 41.0,
+"hair": "#544339",
+"spread": 19.2,
+"face": 225
+},
+"wrexham/Matty James": {
+"skin": "#826e54",
+"light": 47.7,
+"warm": 78.0,
+"hair": null,
+"spread": 9.9,
+"face": 60
+},
+"derby-county/Alex Mowatt": {
+"skin": "#a88d7a",
+"light": 71,
+"warm": 62.0,
+"hair": "#100f0f",
+"spread": 6.7,
+"face": 75
+},
+"hull-city/Lewie Coyle": {
+"skin": "#a8877c",
+"light": 71,
+"warm": 43.0,
+"hair": "#725b55",
+"spread": 10.9,
+"face": 113
+},
+"portsmouth/Rocco Shein": {
+"skin": "#f6ddbb",
+"light": 71,
+"warm": 80.0,
+"hair": null,
+"spread": 26.3,
+"face": 40
+},
+"leeds-united/Gabriel Gudmundsson": {
+"skin": "#d8a28b",
+"light": 71.0,
+"warm": 49.0,
+"hair": "#563829",
+"spread": 28.7,
+"face": 122
+},
+"blackburn-rovers/Augustus Kargbo": {
+"skin": "#8c766a",
+"light": 38,
+"warm": 55.0,
+"hair": "#6c5b40",
+"spread": 8.0,
+"face": 62
+},
+"aston-villa/Tyrone Mings": {
+"skin": "#bf936b",
+"light": 52,
+"warm": 68.0,
+"hair": "#161513",
+"spread": 7.3,
+"face": 130
+},
+"everton/Hayden Hackney": {
+"skin": "#b57875",
+"light": 70,
+"warm": 26.0,
+"hair": "#81605c",
+"spread": 8.7,
+"face": 132
+},
+"aston-villa/Taylor Harwood-Bellis": {
+"skin": "#9d6941",
+"light": 70,
+"warm": 62.0,
+"hair": "#6f4b32",
+"spread": 21.9,
+"face": 152
+},
+"manchester-united/Shea Lacey": {
+"skin": "#f3a688",
+"light": 74.7,
+"warm": 47.0,
+"hair": "#37251a",
+"spread": 6.2,
+"face": 35
+},
+"burnley/Kyle Walker": {
+"skin": "#b37d64",
+"light": 52,
+"warm": 51.0,
+"hair": "#251c17",
+"spread": 23.3,
+"face": 226
+},
+"brighton-and-hove-albion/Ferdi Kadıoğlu": {
+"skin": "#a16650",
+"light": 68,
+"warm": 47.0,
+"hair": "#463120",
+"spread": 13.5,
+"face": 213
+},
+"manchester-united/Noussair Mazraoui": {
+"skin": "#a06956",
+"light": 49.9,
+"warm": 46.0,
+"hair": "#a67b71",
+"spread": 4.7,
+"face": 109
+},
+"millwall/Tristan Crama": {
+"skin": "#6b4c4b",
+"light": 35.6,
+"warm": 25.0,
+"hair": "#21232a",
+"spread": 6.1,
+"face": 153
+},
+"newcastle-united/Amar Dedic": {
+"skin": "#dfb999",
+"light": 77.6,
+"warm": 67.0,
+"hair": "#705944",
+"spread": 11.2,
+"face": 119,
+"style": "swept"
+},
+"bolton-wanderers/Jayden Nelson": {
+"skin": "#926342",
+"light": 46.3,
+"warm": 60.0,
+"hair": "#755f51",
+"spread": 7.9,
+"face": 119
+},
+"chelsea/Malo Gusto": {
+"skin": "#b9775f",
+"light": 56.5,
+"warm": 46.0,
+"hair": "#5b3e37",
+"spread": 10.8,
+"face": 174
+},
+"tottenham-hotspur/Andy Robertson": {
+"skin": "#d2a9a6",
+"light": 72.7,
+"warm": 27.0,
+"hair": "#302e3b",
+"spread": 7.2,
+"face": 168
+},
+"brentford/Mathias Jensen": {
+"skin": "#efd0b0",
+"light": 85.4,
+"warm": 73.0,
+"hair": "#f1e2c6",
+"spread": 12.9,
+"face": 126
+},
+"aston-villa/Matty Cash": {
+"skin": "#c98f81",
+"light": 64.6,
+"warm": 39.0,
+"hair": "#ad7f6f",
+"spread": 10.9,
+"face": 230
+},
+"crystal-palace/Evann Guessand": {
+"skin": "#7c5543",
+"light": 39.9,
+"warm": 51.0,
+"hair": "#383944",
+"spread": 0.9,
+"face": 162
+},
+"coventry-city/Matt Grimes": {
+"skin": "#c4877e",
+"light": 71,
+"warm": 32.0,
+"hair": "#806254",
+"spread": 7.6,
+"face": 68
+},
+"hull-city/Elliot Stroud": {
+"skin": "#d3b0a7",
+"light": 74.7,
+"warm": 42.0,
+"hair": "#53392d",
+"spread": 26.6,
+"face": 156
+},
+"coventry-city/Frank Onyeka": {
+"skin": "#522a18",
+"light": 32,
+"warm": 50.0,
+"hair": "#645f56",
+"spread": 18.6,
+"face": 109
+},
+"portsmouth/Jayden Meghoma": {
+"skin": "#a4684c",
+"light": 49.8,
+"warm": 51.0,
+"hair": "#1f1d1d",
+"spread": 12.9,
+"face": 143
+},
+"millwall/Jordi Osei-Tutu": {
+"skin": "#866b5b",
+"light": 47.3,
+"warm": 57.0,
+"hair": "#38322c",
+"spread": 16.5,
+"face": 55
+},
+"middlesbrough/Sam Byram": {
+"skin": "#ca988f",
+"light": 67.1,
+"warm": 34.0,
+"hair": "#372623",
+"spread": 6.1,
+"face": 67
+},
+"millwall/Derek Mazou-Sacko": {
+"skin": "#5a3625",
+"light": 34,
+"warm": 51.0,
+"hair": "#414854",
+"spread": 7.0,
+"face": 98
+},
+"manchester-united/Leny Yoro": {
+"skin": "#b98f78",
+"light": 62.6,
+"warm": 55.0,
+"hair": "#706461",
+"spread": 11.6,
+"face": 50
+},
+"tottenham-hotspur/Mikey Moore": {
+"skin": "#ad7f74",
+"light": 72,
+"warm": 38.0,
+"hair": "#876e6e",
+"spread": 40.4,
+"face": 195
+},
+"sunderland/Malick Fofana": {
+"skin": "#8d5e40",
+"light": 44.3,
+"warm": 58.0,
+"hair": "#221913",
+"spread": 7.2,
+"face": 116
+},
+"brighton-and-hove-albion/Mats Wieffer": {
+"skin": "#d57b72",
+"light": 70,
+"warm": 31.0,
+"hair": "#de9889",
+"spread": 44.3,
+"face": 109
+},
+"everton/Vitalii Mykolenko": {
+"skin": "#facdb6",
+"light": 85.6,
+"warm": 54.0,
+"hair": "#604535",
+"spread": 8.2,
+"face": 301
+},
+"blackburn-rovers/Sam Morsy": {
+"skin": "#f1c299",
+"light": 66,
+"warm": 67.0,
+"hair": "#25150f",
+"spread": 2.0,
+"face": 70
+},
+"arsenal/Martín Zubimendi": {
+"skin": "#a67766",
+"light": 54.2,
+"warm": 47.0,
+"hair": "#372d2b",
+"spread": 5.2,
+"face": 138
+},
+"queens-park-rangers/Rayan Kolli": {
+"skin": "#bb9280",
+"light": 63,
+"warm": 51.0,
+"hair": "#343337",
+"spread": 33.1,
+"face": 112
+},
+"chelsea/Wesley Fofana": {
+"skin": "#6b4e4b",
+"light": 36.1,
+"warm": 29.0,
+"hair": "#362829",
+"spread": 3.3,
+"face": 73
+},
+"millwall/Zak Sturge": {
+"skin": "#9d7f72",
+"light": 48,
+"warm": 49.0,
+"hair": "#72605b",
+"spread": 40.0,
+"face": 137
+},
+"norwich-city/Kellen Fisher": {
+"skin": "#e1c9b5",
+"light": 74,
+"warm": 68.0,
+"hair": "#3c2713",
+"spread": 16.6,
+"face": 106
+},
+"derby-county/Matt Clarke": {
+"skin": "#fedbbc",
+"light": 72,
+"warm": 69.0,
+"hair": "#fee9d2",
+"spread": 8.9,
+"face": 187
+},
+"manchester-united/Carlos Baleba": {
+"skin": "#5c5956",
+"light": 37.9,
+"warm": 74.0,
+"hair": "#1a1d16",
+"spread": 12.6,
+"face": 62
+},
+"nottingham-forest/Callum Hudson-Odoi": {
+"skin": "#766662",
+"light": 44.5,
+"warm": 39.0,
+"hair": "#908680",
+"spread": 18.5,
+"face": 92
+},
+"brighton-and-hove-albion/Matt O'Riley": {
+"skin": "#cc9177",
+"light": 65.1,
+"warm": 49.0,
+"hair": "#181713",
+"spread": 3.1,
+"face": 64
+},
+"ipswich-town/Jacob Greaves": {
+"skin": "#dda789",
+"light": 72.6,
+"warm": 55.0,
+"hair": "#595556",
+"spread": 13.7,
+"face": 206
+},
+"southampton/Caspar Jander": {
+"skin": "#7b5542",
+"light": 39.7,
+"warm": 52.0,
+"hair": "#82695f",
+"spread": 11.5,
+"face": 68
+},
+"bristol-city/George Tanner": {
+"skin": "#c2b0ac",
+"light": 73.2,
+"warm": 42.0,
+"hair": "#594f48",
+"spread": 7.0,
+"face": 111
+},
+"swansea-city/Joshua Key": {
+"skin": "#686562",
+"light": 42.7,
+"warm": 61.0,
+"hair": "#191d26",
+"spread": 5.9,
+"face": 36
+},
+"bournemouth/Ben Gannon-Doak": {
+"skin": "#bc9c91",
+"light": 67.0,
+"warm": 46.0,
+"hair": "#525151",
+"spread": 15.4,
+"face": 164
+},
+"lincoln-city/Ivan Varfolomeev": {
+"skin": "#f8bcbc",
+"light": 72,
+"warm": 21.0,
+"hair": "#614e42",
+"spread": 7.1,
+"face": 58
+},
+"everton/Michael Keane": {
+"skin": "#cc897f",
+"light": 72,
+"warm": 33.0,
+"hair": "#161110",
+"spread": 10.7,
+"face": 57
+},
+"lincoln-city/Sonny Bradley": {
+"skin": "#855f51",
+"light": 70,
+"warm": 46.0,
+"hair": "#27221d",
+"spread": 15.1,
+"face": 104
+},
+"manchester-city/Mateo Kovacic": {
+"skin": "#c2957e",
+"light": 65.4,
+"warm": 53.0,
+"hair": "#423b35",
+"spread": 8.6,
+"face": 139,
+"beard": true
+},
+"watford/Marc Bola": {
+"skin": "#875947",
+"light": 40,
+"warm": 47.0,
+"hair": "#7f5f5d",
+"spread": 25.5,
+"face": 169
+},
+"brighton-and-hove-albion/Olivier Boscagli": {
+"skin": "#6f4b41",
+"light": 70,
+"warm": 41.0,
+"hair": "#241b15",
+"spread": 13.5,
+"face": 96
+},
+"watford/Kévin Keben": {
+"skin": "#a06e58",
+"light": 44,
+"warm": 49.0,
+"hair": "#534137",
+"spread": 36.9,
+"face": 65
+},
+"bolton-wanderers/Ben Davies": {
+"skin": "#c99381",
+"light": 65.7,
+"warm": 45.0,
+"hair": "#9b705e",
+"spread": 10.0,
+"face": 226
+},
+"birmingham-city/Bright Osayi-Samuel": {
+"skin": "#8b6350",
+"light": 45.6,
+"warm": 51.0,
+"hair": null,
+"spread": 10.9,
+"face": 76
+},
+"sunderland/Granit Xhaka": {
+"skin": "#aa8077",
+"light": 68,
+"warm": 37.0,
+"hair": "#181214",
+"spread": 4.0,
+"face": 105
+},
+"preston-north-end/Lewis Gibson": {
+"skin": "#886033",
+"light": 44.0,
+"warm": 71.0,
+"hair": "#7a5b2f",
+"spread": 10.2,
+"face": 54
+},
+"bournemouth/Tyler Adams": {
+"skin": "#aa8175",
+"light": 57.5,
+"warm": 43.0,
+"hair": "#584a4a",
+"spread": 11.5,
+"face": 143
+},
+"newcastle-united/Fabian Schär": {
+"skin": "#a45d48",
+"light": 72,
+"warm": 42.0,
+"hair": "#160e0a",
+"spread": 21.6,
+"face": 199
+},
+"sheffield-united/Joe Rothwell": {
+"skin": "#9f7562",
+"light": 71,
+"warm": 51.0,
+"hair": "#27180f",
+"spread": 13.8,
+"face": 181
+},
+"arsenal/Ben White": {
+"skin": "#b58b76",
+"light": 61.4,
+"warm": 54.0,
+"hair": "#221e16",
+"spread": 17.5,
+"face": 98
+},
+"coventry-city/Caleb Yirenkyi": {
+"skin": "#a5918d",
+"light": 40,
+"warm": 36.0,
+"hair": "#423e3e",
+"spread": 7.7,
+"face": 140
+},
+"ipswich-town/Marcelino Núñez": {
+"skin": "#ca916a",
+"light": 64.8,
+"warm": 60.0,
+"hair": "#363131",
+"spread": 9.1,
+"face": 246
+},
+"manchester-city/Abdukodir Khusanov": {
+"skin": "#cf9980",
+"light": 67.6,
+"warm": 51.0,
+"hair": "#403332",
+"spread": 10.6,
+"face": 101
+},
+"charlton-athletic/Conor Coventry": {
+"skin": "#ca8685",
+"light": 62.7,
+"warm": 24.0,
+"hair": "#82514c",
+"spread": 9.0,
+"face": 200
+},
+"wrexham/Dominic Hyam": {
+"skin": "#e9baa5",
+"light": 73,
+"warm": 51.0,
+"hair": "#403c3c",
+"spread": 3.9,
+"face": 165
+},
+"manchester-united/Andrey Santos": {
+"skin": "#c2886b",
+"light": 56,
+"warm": 53.0,
+"hair": "#614e41",
+"spread": 16.3,
+"face": 92
+},
+"derby-county/Sondre Langås": {
+"skin": "#c89283",
+"light": 73,
+"warm": 41.0,
+"hair": "#815c4b",
+"spread": 20.5,
+"face": 151
+},
+"burnley/Hjalmar Ekdal": {
+"skin": "#c38d6b",
+"light": 63.0,
+"warm": 58.0,
+"hair": "#91735f",
+"spread": 10.8,
+"face": 90
+},
+"bristol-city/Elijah Adebayo": {
+"skin": "#48342f",
+"light": 34,
+"warm": 41.0,
+"hair": "#352b2b",
+"spread": 17.4,
+"face": 93
+},
+"queens-park-rangers/Tariq Lamptey": {
+"skin": "#a17663",
+"light": 42,
+"warm": 51.0,
+"hair": null,
+"spread": 9.6,
+"face": 100
+},
+"charlton-athletic/Dan McNamara": {
+"skin": "#d29288",
+"light": 66.6,
+"warm": 33.0,
+"hair": "#58403d",
+"spread": 14.2,
+"face": 129
+},
+"portsmouth/Marlon Pack": {
+"skin": "#b87362",
+"light": 70,
+"warm": 39.0,
+"hair": "#24171a",
+"spread": 9.9,
+"face": 62
+},
+"brentford/El Hadji Malick Diouf": {
+"skin": "#857270",
+"light": 36,
+"warm": 31.0,
+"hair": "#867475",
+"spread": 14.6,
+"face": 122
+},
+"brentford/Jannik Schuster": {
+"skin": "#c08164",
+"light": 59.7,
+"warm": 51.0,
+"hair": "#29190f",
+"spread": 27.2,
+"face": 115
+},
+"wolverhampton-wanderers/Toti Gomes": {
+"skin": "#9c7b6f",
+"light": 40,
+"warm": 46.0,
+"hair": "#755146",
+"spread": 5.5,
+"face": 56
+},
+"sheffield-united/Hamza Choudhury": {
+"skin": "#cb8d6b",
+"light": 54,
+"warm": 55.0,
+"hair": "#251d1b",
+"spread": 35.5,
+"face": 176,
+"style": "curls"
+},
+"brentford/Aaron Hickey": {
+"skin": "#c2a69f",
+"light": 70.2,
+"warm": 40.0,
+"hair": "#444042",
+"spread": 12.2,
+"face": 205
+},
+"sunderland/Reinildo Mandava": {
+"skin": "#c7905f",
+"light": 44,
+"warm": 66.0,
+"hair": "#16180c",
+"spread": 7.0,
+"face": 87
+},
+"derby-county/Patrick Agyemang": {
+"skin": "#724a47",
+"light": 35.9,
+"warm": 29.0,
+"hair": null,
+"spread": 19.6,
+"face": 177
+},
+"southampton/Flynn Downes": {
+"skin": "#cfb09a",
+"light": 73.9,
+"warm": 63.0,
+"hair": "#ad9176",
+"spread": 5.2,
+"face": 68
+},
+"liverpool/Ryan Gravenberch": {
+"skin": "#bc8a6c",
+"light": 54,
+"warm": 58.0,
+"hair": "#744b34",
+"spread": 1.9,
+"face": 139
+},
+"aston-villa/George Hemmings": {
+"skin": "#c69872",
+"light": 66.1,
+"warm": 64.0,
+"hair": "#161516",
+"spread": 0.5,
+"face": 172
+},
+"west-ham-united/Edson Álvarez": {
+"skin": "#e0a68d",
+"light": 64,
+"warm": 50.0,
+"hair": "#221b19",
+"spread": 17.3,
+"face": 118
+},
+"watford/Soumaïla Coulibaly": {
+"skin": "#6a5143",
+"light": 36.5,
+"warm": 55.0,
+"hair": "#62564b",
+"spread": 8.9,
+"face": 109
+},
+"wrexham/Bailey Cadamarteri": {
+"skin": "#b18b76",
+"light": 58,
+"warm": 56.0,
+"hair": "#323439",
+"spread": 18.0,
+"face": 116
+},
+"tottenham-hotspur/Tosin Adarabioyo": {
+"skin": "#4d2b1b",
+"light": 34,
+"warm": 51.0,
+"hair": "#898786",
+"spread": 2.8,
+"face": 149
+},
+"wolverhampton-wanderers/Yerson Mosquera": {
+"skin": "#593525",
+"light": 34,
+"warm": 51.0,
+"hair": "#151219",
+"spread": 14.9,
+"face": 134
+},
+"manchester-city/Rico Lewis": {
+"skin": "#cb9e85",
+"light": 68.5,
+"warm": 55.0,
+"hair": "#232120",
+"spread": 11.5,
+"face": 94,
+"style": "curls"
+},
+"lincoln-city/Daniel Oyegoke": {
+"skin": "#845c4a",
+"light": 42.8,
+"warm": 51.0,
+"hair": "#625b63",
+"spread": 13.2,
+"face": 192
+},
+"ipswich-town/Sindre Egeli": {
+"skin": "#ba8e73",
+"light": 62.4,
+"warm": 58.0,
+"hair": "#5d4d41",
+"spread": 0.8,
+"face": 220
+},
+"burnley/Armando Broja": {
+"skin": "#a2806d",
+"light": 67,
+"warm": 57.0,
+"hair": "#1f2724",
+"spread": 5.9,
+"face": 124
+},
+"tottenham-hotspur/Dejan Kulusevski": {
+"skin": "#d2a892",
+"light": 72.1,
+"warm": 55.0,
+"hair": "#664626",
+"spread": 19.6,
+"face": 92
+},
+"portsmouth/Benjamin Arthur": {
+"skin": "#904f35",
+"light": 41.0,
+"warm": 47.0,
+"hair": "#242427",
+"spread": 25.3,
+"face": 156
+},
+"bristol-city/Brian De Keersmaecker": {
+"skin": "#dfb8a9",
+"light": 73,
+"warm": 46.0,
+"hair": "#947157",
+"spread": 8.6,
+"face": 143
+},
+"manchester-united/Ayden Heaven": {
+"skin": "#533f30",
+"light": 28.2,
+"warm": 62.0,
+"hair": "#241c12",
+"spread": 5.1,
+"face": 45
+},
+"charlton-athletic/Nathaniel Chalobah": {
+"skin": "#633a29",
+"light": 38,
+"warm": 49.0,
+"hair": "#302019",
+"spread": 15.8,
+"face": 124
+},
+"manchester-city/Matheus Nunes": {
+"skin": "#b38979",
+"light": 60.8,
+"warm": 48.0,
+"hair": "#241c18",
+"spread": 18.3,
+"face": 158,
+"beard": true
+},
+"queens-park-rangers/Jake Clarke-Salter": {
+"skin": "#ba978d",
+"light": 50,
+"warm": 43.0,
+"hair": "#393840",
+"spread": 27.0,
+"face": 133
+},
+"cardiff-city/Isaak Davies": {
+"skin": "#754f3d",
+"light": 37.2,
+"warm": 51.0,
+"hair": "#1f191a",
+"spread": 10.0,
+"face": 206
+},
+"wolverhampton-wanderers/Bertrand Traoré": {
+"skin": "#675d56",
+"light": 40.3,
+"warm": 65.0,
+"hair": "#464743",
+"spread": 20.1,
+"face": 112
+},
+"bristol-city/Tomi Horvat": {
+"skin": "#d0b189",
+"light": 73.8,
+"warm": 77.0,
+"hair": "#cbb894",
+"spread": 12.2,
+"face": 64
+},
+"charlton-athletic/Oliver Skipp": {
+"skin": "#9c6f69",
+"light": 72,
+"warm": 32.0,
+"hair": "#9d7471",
+"spread": 2.6,
+"face": 222
+},
+"fulham/Emile Smith Rowe": {
+"skin": "#ad8583",
+"light": 73,
+"warm": 24.0,
+"hair": "#565050",
+"spread": 4.0,
+"face": 172
+},
+"bristol-city/Noah Eile": {
+"skin": "#d5a989",
+"light": 72.3,
+"warm": 62.0,
+"hair": "#261b11",
+"spread": 23.7,
+"face": 138
+},
+"preston-north-end/Greg Docherty": {
+"skin": "#f6bcaa",
+"light": 72,
+"warm": 42.0,
+"hair": "#62514c",
+"spread": 6.6,
+"face": 344
+},
+"liverpool/Joe Gomez": {
+"skin": "#a47464",
+"light": 53.2,
+"warm": 44.0,
+"hair": "#47393c",
+"spread": 11.8,
+"face": 113
+},
+"bristol-city/Luke McNally": {
+"skin": "#b97c6c",
+"light": 71,
+"warm": 40.0,
+"hair": "#99645a",
+"spread": 9.8,
+"face": 320
+},
+"nottingham-forest/Ola Aina": {
+"skin": "#684f35",
+"light": 35.4,
+"warm": 71.0,
+"hair": "#2d200f",
+"spread": 2.9,
+"face": 102
+},
+"wolverhampton-wanderers/Boubacar Traoré": {
+"skin": "#69544d",
+"light": 37.5,
+"warm": 45.0,
+"hair": "#70645b",
+"spread": 8.9,
+"face": 68
+},
+"watford/Krépin Diatta": {
+"skin": "#9a705d",
+"light": 32,
+"warm": 51.0,
+"hair": null,
+"spread": 26.6,
+"face": 176
+},
+"queens-park-rangers/Liam Morrison": {
+"skin": "#a8917d",
+"light": 73,
+"warm": 67.0,
+"hair": "#95745d",
+"spread": 37.2,
+"face": 40
+},
+"ipswich-town/Cédric Kipré": {
+"skin": "#a17663",
+"light": 42,
+"warm": 51.0,
+"hair": "#e6f2ff",
+"spread": 25.0,
+"face": 81
+},
+"derby-county/Lewis Travis": {
+"skin": "#fbbc94",
+"light": 70,
+"warm": 59.0,
+"hair": "#b2966c",
+"spread": 34.1,
+"face": 45
+},
+"ipswich-town/Sasa Lukic": {
+"skin": "#a37966",
+"light": 68,
+"warm": 51.0,
+"hair": "#797280",
+"spread": 3.9,
+"face": 284
+},
+"wrexham/Ryan Longman": {
+"skin": "#e69e84",
+"light": 71.4,
+"warm": 46.0,
+"hair": "#4d3d34",
+"spread": 8.8,
+"face": 77
+},
+"millwall/Casper De Norre": {
+"skin": "#97706f",
+"light": 73,
+"warm": 22.0,
+"hair": "#896a6a",
+"spread": 3.4,
+"face": 137
+},
+"bournemouth/Lewis Cook": {
+"skin": "#cd9688",
+"light": 66.9,
+"warm": 40.0,
+"hair": "#3e2e2b",
+"spread": 12.1,
+"face": 117
+},
+"crystal-palace/Jaydee Canvot": {
+"skin": "#855e46",
+"light": 43.3,
+"warm": 57.0,
+"hair": "#6a5553",
+"spread": 20.1,
+"face": 91
+},
+"aston-villa/Matteo Ruggeri": {
+"skin": "#dfa998",
+"light": 73.8,
+"warm": 44.0,
+"hair": "#4b352f",
+"spread": 5.3,
+"face": 88
+},
+"nottingham-forest/Arnaud Kalimuendo": {
+"skin": "#b58e79",
+"light": 44,
+"warm": 56.0,
+"hair": "#6b5341",
+"spread": 6.7,
+"face": 103
+},
+"liverpool/Kostas Tsimikas": {
+"skin": "#b98866",
+"light": 60.7,
+"warm": 61.0,
+"hair": "#75462a",
+"spread": 15.6,
+"face": 140
+},
+"ipswich-town/Kasey McAteer": {
+"skin": "#954e45",
+"light": 60,
+"warm": 33.0,
+"hair": null,
+"spread": 18.7,
+"face": 241
+},
+"millwall/Zak Lovelace": {
+"skin": "#7b5632",
+"light": 39.6,
+"warm": 68.0,
+"hair": "#8d6651",
+"spread": 10.5,
+"face": 53
+},
+"newcastle-united/Nico González": {
+"skin": "#dca583",
+"light": 72.0,
+"warm": 58.0,
+"hair": "#3e342d",
+"spread": 10.4,
+"face": 103
+},
+"blackburn-rovers/Tom Atcheson": {
+"skin": "#b7928c",
+"light": 73,
+"warm": 35.0,
+"hair": "#63554c",
+"spread": 43.4,
+"face": 182
+},
+"swansea-city/Jenson Seelt": {
+"skin": "#c69e98",
+"light": 68.4,
+"warm": 33.0,
+"hair": "#1e1a1c",
+"spread": 12.7,
+"face": 141
+},
+"preston-north-end/Andrija Vukcevic": {
+"skin": "#d5b1a7",
+"light": 75.1,
+"warm": 43.0,
+"hair": "#e1c4b7",
+"spread": 19.2,
+"face": 215
+},
+"derby-county/Charlie Taylor": {
+"skin": "#865a48",
+"light": 42.2,
+"warm": 48.0,
+"hair": "#805f43",
+"spread": 1.6,
+"face": 164
+},
+"west-ham-united/Ollie Scarles": {
+"skin": "#e0b98f",
+"light": 71,
+"warm": 72.0,
+"hair": "#6d5d4b",
+"spread": 7.1,
+"face": 92
+},
+"manchester-city/Allan": {
+"skin": "#9c7866",
+"light": 53.4,
+"warm": 52.0,
+"hair": "#3f2e2c",
+"spread": 9.2,
+"face": 126
+},
+"ipswich-town/Exequiel Palacios": {
+"skin": "#ac8172",
+"light": 68,
+"warm": 45.0,
+"hair": "#373337",
+"spread": 6.1,
+"face": 119
+},
+"fulham/Tom Cairney": {
+"skin": "#a98471",
+"light": 70,
+"warm": 54.0,
+"hair": "#3f332a",
+"spread": 10.9,
+"face": 81
+},
+"bournemouth/Daniel Jebbison": {
+"skin": "#e6c2a1",
+"light": 56,
+"warm": 69.0,
+"hair": "#4f3521",
+"spread": 17.2,
+"face": 197
+},
+"millwall/Alfie Doughty": {
+"skin": "#b17f78",
+"light": 72,
+"warm": 33.0,
+"hair": "#826e60",
+"spread": 12.7,
+"face": 115
+},
+"chelsea/Jorrel Hato": {
+"skin": "#593930",
+"light": 36,
+"warm": 43.0,
+"hair": "#19161b",
+"spread": 4.5,
+"face": 108
+},
+"watford/Kwadwo Baah": {
+"skin": "#8d6452",
+"light": 34,
+"warm": 51.0,
+"hair": null,
+"spread": 17.8,
+"face": 223
+},
+"hull-city/Lucas Herrington": {
+"skin": "#cd8e76",
+"light": 64.6,
+"warm": 47.0,
+"hair": "#2b262b",
+"spread": 14.4,
+"face": 160
+},
+"newcastle-united/Sean Steur": {
+"skin": "#a88574",
+"light": 72,
+"warm": 53.0,
+"hair": "#4c453d",
+"spread": 5.9,
+"face": 130
+},
+"newcastle-united/Tino Livramento": {
+"skin": "#806153",
+"light": 62,
+"warm": 51.0,
+"hair": "#222121",
+"spread": 32.1,
+"face": 126
+},
+"queens-park-rangers/Kealey Adamson": {
+"skin": "#9e6d56",
+"light": 56,
+"warm": 51.0,
+"hair": "#5a3f35",
+"spread": 10.6,
+"face": 143
+},
+"newcastle-united/Aladji Bamba": {
+"skin": "#413426",
+"light": 38,
+"warm": 72.0,
+"hair": "#a6a6ab",
+"spread": 11.3,
+"face": 113
+},
+"millwall/Elkan Baggott": {
+"skin": "#d49785",
+"light": 67.9,
+"warm": 42.0,
+"hair": "#41322b",
+"spread": 6.2,
+"face": 183
+},
+"sheffield-united/Jairo Riedewald": {
+"skin": "#de9e7a",
+"light": 70.4,
+"warm": 55.0,
+"hair": "#2e1e1c",
+"spread": 7.7,
+"face": 107
+},
+"hull-city/Ryan Giles": {
+"skin": "#efc29f",
+"light": 81.4,
+"warm": 65.0,
+"hair": "#5d4f4b",
+"spread": 11.4,
+"face": 89
+},
+"fulham/Joachim Andersen": {
+"skin": "#9f7259",
+"light": 72,
+"warm": 56.0,
+"hair": "#784d31",
+"spread": 4.2,
+"face": 146
+},
+"coventry-city/Kaine Kesler-Hayden": {
+"skin": "#9a6653",
+"light": 48.2,
+"warm": 45.0,
+"hair": "#503327",
+"spread": 32.8,
+"face": 305
+},
+"coventry-city/Joël Latibeaudiere": {
+"skin": "#bc916b",
+"light": 50,
+"warm": 68.0,
+"hair": "#0e1010",
+"spread": 40.6,
+"face": 270
+},
+"coventry-city/Liam Kitching": {
+"skin": "#c19072",
+"light": 63.7,
+"warm": 58.0,
+"hair": "#5e4432",
+"spread": 10.6,
+"face": 261
+},
+"west-ham-united/Morato": {
+"skin": "#a25843",
+"light": 65,
+"warm": 41.0,
+"hair": "#281512",
+"spread": 23.8,
+"face": 248
+},
+"aston-villa/Aaron Wan-Bissaka": {
+"skin": "#78563d",
+"light": 39.5,
+"warm": 61.0,
+"hair": "#9a8174",
+"spread": 10.9,
+"face": 84
+},
+"aston-villa/Tammy Abraham": {
+"skin": "#967f74",
+"light": 46,
+"warm": 52.0,
+"hair": "#4d4040",
+"spread": 14.3,
+"face": 90
+},
+"aston-villa/Bradley Burrowes": {
+"skin": "#c0a486",
+"light": 52,
+"warm": 74.0,
+"hair": "#342d1c",
+"spread": 28.4,
+"face": 63
+},
+"aston-villa/Lamare Bogarde": {
+"skin": "#755b54",
+"light": 41.0,
+"warm": 40.0,
+"hair": "#816d69",
+"spread": 6.4,
+"face": 208
+},
+"watford/Jeremy Ngakia": {
+"skin": "#4f2d1d",
+"light": 32,
+"warm": 51.0,
+"hair": "#37343c",
+"spread": 6.7,
+"face": 73
+},
+"lincoln-city/Tendayi Darikwa": {
+"skin": "#a3897a",
+"light": 40,
+"warm": 59.0,
+"hair": "#5e585a",
+"spread": 32.2,
+"face": 42
+},
+"west-ham-united/Joël Veltman": {
+"skin": "#604821",
+"light": 71,
+"warm": 78.0,
+"hair": "#2a1d10",
+"spread": 16.3,
+"face": 77
+},
+"ipswich-town/Darnell Furlong": {
+"skin": "#cda38f",
+"light": 58,
+"warm": 52.0,
+"hair": "#31251a",
+"spread": 14.0,
+"face": 91
+},
+"ipswich-town/Azor Matusiwa": {
+"skin": "#805846",
+"light": 41.4,
+"warm": 51.0,
+"hair": "#242826",
+"spread": 4.1,
+"face": 137
+},
+"brentford/Gustavo Nunes": {
+"skin": "#ac7a68",
+"light": 55.7,
+"warm": 45.0,
+"hair": "#292829",
+"spread": 3.8,
+"face": 119
+},
+"sunderland/Dayann Méthalie": {
+"skin": "#e1cdb9",
+"light": 48,
+"warm": 73.0,
+"hair": "#2b3130",
+"spread": 66.8,
+"face": 145
+},
+"burnley/Josh Cullen": {
+"skin": "#91654e",
+"light": 71,
+"warm": 54.0,
+"hair": "#3b302a",
+"spread": 24.0,
+"face": 90
+},
+"wolverhampton-wanderers/Jackson Tchatchoua": {
+"skin": "#6e4b3e",
+"light": 35.3,
+"warm": 47.0,
+"hair": null,
+"spread": 28.8,
+"face": 106
+},
+"everton/Christian Nørgaard": {
+"skin": "#b4906d",
+"light": 62.1,
+"warm": 70.0,
+"hair": "#383125",
+"spread": 6.9,
+"face": 75
+},
+"millwall/Ryan Leonard": {
+"skin": "#c39682",
+"light": 65.9,
+"warm": 51.0,
+"hair": "#0d0a0a",
+"spread": 20.2,
+"face": 130
+},
+"chelsea/Aaron Anselmino": {
+"skin": "#d7997f",
+"light": 68.4,
+"warm": 49.0,
+"hair": "#21160f",
+"spread": 2.4,
+"face": 147
+},
+"cardiff-city/Will Fish": {
+"skin": "#aa7f7b",
+"light": 71,
+"warm": 28.0,
+"hair": "#463937",
+"spread": 19.6,
+"face": 254
+},
+"arsenal/Max Dowman": {
+"skin": "#73635f",
+"light": 43.4,
+"warm": 39.0,
+"hair": "#ab9a8e",
+"spread": 16.9,
+"face": 83
+},
+"arsenal/Cristhian Mosquera": {
+"skin": "#6b6363",
+"light": 42.7,
+"warm": 20.0,
+"hair": "#444041",
+"spread": 16.8,
+"face": 40
+},
+"tottenham-hotspur/Richarlison": {
+"skin": "#cea093",
+"light": 64,
+"warm": 42.0,
+"hair": "#86675d",
+"spread": 7.2,
+"face": 163
+},
+"tottenham-hotspur/Marcos Senesi": {
+"skin": "#d0afa4",
+"light": 74.0,
+"warm": 43.0,
+"hair": "#1e1916",
+"spread": 7.2,
+"face": 142
+},
+"tottenham-hotspur/Mykhailo Mudryk": {
+"skin": "#cf9786",
+"light": 67.3,
+"warm": 43.0,
+"hair": "#d59d88",
+"spread": 9.4,
+"face": 131
+},
+"tottenham-hotspur/Kevin Danso": {
+"skin": "#a87159",
+"light": 44,
+"warm": 49.0,
+"hair": "#4f3c34",
+"spread": 37.1,
+"face": 61
+},
+"tottenham-hotspur/Destiny Udogie": {
+"skin": "#b9926f",
+"light": 44,
+"warm": 68.0,
+"hair": "#5f5f58",
+"spread": 6.2,
+"face": 151
+},
+"hull-city/Robinio Vaz": {
+"skin": "#64483e",
+"light": 33.4,
+"warm": 47.0,
+"hair": "#4c4f4b",
+"spread": 15.2,
+"face": 110
+},
+"hull-city/Matt Targett": {
+"skin": "#cbaca9",
+"light": 72.9,
+"warm": 28.0,
+"hair": "#524437",
+"spread": 14.8,
+"face": 58
+},
+"hull-city/Hidemasa Morita": {
+"skin": "#9c4c34",
+"light": 68,
+"warm": 43.0,
+"hair": "#2b0e0f",
+"spread": 8.2,
+"face": 119
+},
+"hull-city/Kieran Dowell": {
+"skin": "#a07367",
+"light": 70,
+"warm": 39.0,
+"hair": "#895b4f",
+"spread": 13.8,
+"face": 88
+},
+"hull-city/Paddy McNair": {
+"skin": "#b39881",
+"light": 64.6,
+"warm": 68.0,
+"hair": "#362c25",
+"spread": 15.3,
+"face": 68
+},
+"wrexham/Zak Vyner": {
+"skin": "#ae7a67",
+"light": 52,
+"warm": 45.0,
+"hair": "#4c515d",
+"spread": 13.5,
+"face": 284
+},
+"bournemouth/Juanlu Sánchez": {
+"skin": "#c1835e",
+"light": 60.1,
+"warm": 56.0,
+"hair": "#362822",
+"spread": 23.1,
+"face": 66
+},
+"bournemouth/Bafodé Diakité": {
+"skin": "#856546",
+"light": 45.2,
+"warm": 68.0,
+"hair": "#343530",
+"spread": 6.3,
+"face": 188
+},
+"bournemouth/Julio Soler": {
+"skin": "#814b34",
+"light": 62,
+"warm": 49.0,
+"hair": "#1b1913",
+"spread": 27.7,
+"face": 192
+},
+"lincoln-city/Mason Melia": {
+"skin": "#d0a478",
+"light": 71,
+"warm": 70.0,
+"hair": "#46371c",
+"spread": 51.3,
+"face": 67
+},
+"liverpool/Federico Chiesa": {
+"skin": "#946c52",
+"light": 70,
+"warm": 58.0,
+"hair": "#443a2d",
+"spread": 30.7,
+"face": 173
+},
+"liverpool/Luke Chambers": {
+"skin": "#9c725f",
+"light": 70,
+"warm": 51.0,
+"hair": null,
+"spread": 15.0,
+"face": 264
+},
+"liverpool/Wataru Endo": {
+"skin": "#ddad88",
+"light": 74.3,
+"warm": 65.0,
+"hair": "#0d0c0a",
+"spread": 8.1,
+"face": 150
+},
+"wrexham/Ben Sheaf": {
+"skin": "#caa399",
+"light": 70.2,
+"warm": 39.0,
+"hair": "#62594f",
+"spread": 1.2,
+"face": 51
+},
+"crystal-palace/Cheick Doucouré": {
+"skin": "#af8967",
+"light": 42,
+"warm": 69.0,
+"hair": "#b49d89",
+"spread": 1.4,
+"face": 62
+},
+"crystal-palace/Takehiro Tomiyasu": {
+"skin": "#a58466",
+"light": 70,
+"warm": 69.0,
+"hair": "#171516",
+"spread": 0.5,
+"face": 36
+},
+"crystal-palace/Ismaïla Sarr": {
+"skin": "#594637",
+"light": 31.2,
+"warm": 64.0,
+"hair": "#2b2a30",
+"spread": 6.6,
+"face": 137
+},
+"crystal-palace/Borna Sosa": {
+"skin": "#a57466",
+"light": 72,
+"warm": 42.0,
+"hair": "#5e4a3f",
+"spread": 11.2,
+"face": 168
+},
+"crystal-palace/Chadi Riad": {
+"skin": "#f9b692",
+"light": 62,
+"warm": 54.0,
+"hair": "#2f2320",
+"spread": 16.1,
+"face": 225
+},
+"sunderland/Tom Proctor": {
+"skin": "#cba393",
+"light": 70.1,
+"warm": 48.0,
+"hair": "#716050",
+"spread": 6.5,
+"face": 153
+},
+"sunderland/Jocelin Ta Bi": {
+"skin": "#694332",
+"light": 32.4,
+"warm": 51.0,
+"hair": "#6e6e73",
+"spread": 4.4,
+"face": 94
+},
+"sunderland/Alan Browne": {
+"skin": "#d29890",
+"light": 68.0,
+"warm": 32.0,
+"hair": "#d9a69e",
+"spread": 11.5,
+"face": 122
+},
+"queens-park-rangers/Justin Obikwu": {
+"skin": "#f2b48a",
+"light": 44,
+"warm": 60.0,
+"hair": "#d7b094",
+"spread": 28.6,
+"face": 149
+},
+"west-ham-united/Ezra Mayers": {
+"skin": "#b58467",
+"light": 56,
+"warm": 56.0,
+"hair": "#2b2019",
+"spread": 5.3,
+"face": 125
+},
+"manchester-united/Tyler Fletcher": {
+"skin": "#d2a9a7",
+"light": 72.8,
+"warm": 24.0,
+"hair": "#695b52",
+"spread": 5.0,
+"face": 171
+},
+"manchester-united/Harry Amass": {
+"skin": "#957070",
+"light": 70,
+"warm": 22.0,
+"hair": "#ebeef6",
+"spread": 32.0,
+"face": 95
+},
+"west-bromwich-albion/Conor Townsend": {
+"skin": "#f9c599",
+"light": 72,
+"warm": 67.0,
+"hair": "#725336",
+"spread": 4.4,
+"face": 47
+},
+"manchester-city/Rayan Aït-Nouri": {
+"skin": "#c5a385",
+"light": 69.1,
+"warm": 68.0,
+"hair": "#201d1a",
+"spread": 1.7,
+"face": 140,
+"beard": true
+},
+"manchester-city/Omar Marmoush": {
+"skin": "#dda488",
+"light": 62,
+"warm": 52.0,
+"hair": "#493a37",
+"spread": 18.5,
+"face": 158,
+"beard": true
+},
+"manchester-city/Jack Grealish": {
+"skin": "#ce9e92",
+"light": 69.2,
+"warm": 39.0,
+"hair": "#5a4433",
+"spread": 6.4,
+"face": 207,
+"style": "swept"
+},
+"manchester-city/Vitor Reis": {
+"skin": "#9e7064",
+"light": 66,
+"warm": 40.0,
+"hair": "#3d383d",
+"spread": 5.3,
+"face": 113
+},
+"brighton-and-hove-albion/Femi Azeez": {
+"skin": "#c38369",
+"light": 48,
+"warm": 48.0,
+"hair": "#b9826a",
+"spread": 4.9,
+"face": 136
+},
+"fulham/Jorge Cuenca": {
+"skin": "#a67d6f",
+"light": 70,
+"warm": 44.0,
+"hair": "#232126",
+"spread": 31.1,
+"face": 100
+},
+"fulham/Harrison Reed": {
+"skin": "#edc1a8",
+"light": 81.3,
+"warm": 58.0,
+"hair": "#9e8c7b",
+"spread": 29.6,
+"face": 152
+},
+"fulham/Manuel Ángel": {
+"skin": "#d59b88",
+"light": 69.0,
+"warm": 44.0,
+"hair": "#6a5c4f",
+"spread": 27.4,
+"face": 135
+},
+"leeds-united/Jayden Lienou": {
+"skin": "#c3a098",
+"light": 56,
+"warm": 37.0,
+"hair": "#5e555f",
+"spread": 15.9,
+"face": 145
+},
+"leeds-united/Melvin Bard": {
+"skin": "#e5b3a2",
+"light": 77.0,
+"warm": 45.0,
+"hair": "#a58374",
+"spread": 25.5,
+"face": 70
+},
+"leeds-united/Ilia Gruev": {
+"skin": "#c08363",
+"light": 68,
+"warm": 54.0,
+"hair": "#4a382c",
+"spread": 5.4,
+"face": 132
+},
+"leeds-united/Wilfried Gnonto": {
+"skin": "#736865",
+"light": 45.0,
+"warm": 41.0,
+"hair": null,
+"spread": 22.5,
+"face": 135
+},
+"birmingham-city/Taylor Gardner-Hickman": {
+"skin": "#cda08b",
+"light": 69.4,
+"warm": 51.0,
+"hair": "#585555",
+"spread": 13.0,
+"face": 46
+},
+"wolverhampton-wanderers/Kieran Trippier": {
+"skin": "#89694d",
+"light": 47.0,
+"warm": 67.0,
+"hair": "#282015",
+"spread": 5.2,
+"face": 237
+},
+"derby-county/Craig Forsyth": {
+"skin": "#e8bca9",
+"light": 73,
+"warm": 50.0,
+"hair": "#947464",
+"spread": 30.4,
+"face": 47
+},
+"bristol-city/Adam Randell": {
+"skin": "#f3c2af",
+"light": 73,
+"warm": 48.0,
+"hair": "#4d3833",
+"spread": 8.9,
+"face": 115
+},
+"burnley/Mike Trésor": {
+"skin": "#72483d",
+"light": 35.0,
+"warm": 40.0,
+"hair": "#271c1c",
+"spread": 15.0,
+"face": 169
+},
+"birmingham-city/Kristoffer Lund": {
+"skin": "#2d2312",
+"light": 70,
+"warm": 82.0,
+"hair": "#15150d",
+"spread": 9.4,
+"face": 107
+},
+"sheffield-united/Rhys Norrington-Davies": {
+"skin": "#ddb2aa",
+"light": 76.2,
+"warm": 36.0,
+"hair": "#f9cfcb",
+"spread": 5.7,
+"face": 168
+},
+"sheffield-united/Jamie Shackleton": {
+"skin": "#c58c77",
+"light": 63.3,
+"warm": 47.0,
+"hair": "#4f3926",
+"spread": 11.2,
+"face": 408
+},
+"sheffield-united/Jamal Baptiste": {
+"skin": "#936f60",
+"light": 44,
+"warm": 48.0,
+"hair": "#2c2322",
+"spread": 17.2,
+"face": 117
+},
+"blackburn-rovers/Adam Forshaw": {
+"skin": "#cba4a3",
+"light": 70.6,
+"warm": 21.0,
+"hair": "#926f70",
+"spread": 48.6,
+"face": 47
+},
+"stoke-city/Aaron Cresswell": {
+"skin": "#f0b69c",
+"light": 71,
+"warm": 50.0,
+"hair": "#110c08",
+"spread": 36.1,
+"face": 244
+},
+"west-ham-united/Soungoutou Magassa": {
+"skin": "#544034",
+"light": 28.7,
+"warm": 56.0,
+"hair": "#2f2826",
+"spread": 4.3,
+"face": 111
+},
+"preston-north-end/Liam Gibbs": {
+"skin": "#9d756f",
+"light": 71,
+"warm": 33.0,
+"hair": "#585458",
+"spread": 20.4,
+"face": 219
+},
+"preston-north-end/Pol Valentín": {
+"skin": "#bb8972",
+"light": 67,
+"warm": 51.0,
+"hair": "#706560",
+"spread": 21.9,
+"face": 100
+},
+"wolverhampton-wanderers/Ghislain Konan": {
+"skin": "#7f5846",
+"light": 41.1,
+"warm": 51.0,
+"hair": null,
+"spread": 12.3,
+"face": 153
+},
+"derby-county/Jacob Widell Zetterström": {
+"skin": "#dfb7a9",
+"light": 73,
+"warm": 45.0,
+"hair": "#72696a",
+"spread": 7.1,
+"face": 129,
+"style": "swept"
+},
+"watford/Jack Grieves": {
+"skin": "#612824",
+"light": 71,
+"warm": 31.0,
+"hair": "#45342f",
+"spread": 4.2,
+"face": 99
+},
+"watford/Leo Ramirez-Espain": {
+"skin": "#885247",
+"light": 64,
+"warm": 36.0,
+"hair": "#281d1f",
+"spread": 33.7,
+"face": 109
+},
+"watford/Albert Eames": {
+"skin": "#e0b9b0",
+"light": 74,
+"warm": 37.0,
+"hair": "#e5c6bb",
+"spread": 12.9,
+"face": 138
+},
+"norwich-city/Ali Ahmed": {
+"skin": "#8f684e",
+"light": 47.3,
+"warm": 60.0,
+"hair": "#a28e82",
+"spread": 1.8,
+"face": 134
+},
+"portsmouth/Josh Knight": {
+"skin": "#e0bdb4",
+"light": 73,
+"warm": 40.0,
+"hair": "#88776b",
+"spread": 6.8,
+"face": 53
+},
+"lincoln-city/Josh Honohan": {
+"skin": "#9e665b",
+"light": 48.9,
+"warm": 37.0,
+"hair": "#291b15",
+"spread": 4.9,
+"face": 189
+},
+"lincoln-city/Tanto Olaofe": {
+"skin": "#846152",
+"light": 44.3,
+"warm": 51.0,
+"hair": "#3a312b",
+"spread": 27.6,
+"face": 121
+},
+"swansea-city/Leo Walta": {
+"skin": "#c8a996",
+"light": 71.4,
+"warm": 59.0,
+"hair": "#5f5142",
+"spread": 9.0,
+"face": 170
+},
+"swansea-city/Cameron Burgess": {
+"skin": "#f2cec7",
+"light": 73,
+"warm": 34.0,
+"hair": "#69524e",
+"spread": 11.4,
+"face": 144
+},
+"charlton-athletic/Greg Docherty": {
+"skin": "#f6bcaa",
+"light": 72,
+"warm": 42.0,
+"hair": "#62514c",
+"spread": 6.6,
+"face": 344
+},
+"charlton-athletic/Kai Enslin": {
+"skin": "#c7907b",
+"light": 64.5,
+"warm": 47.0,
+"hair": "#201a1a",
+"spread": 9.0,
+"face": 195
+},
+"charlton-athletic/Timothy Ouma": {
+"skin": "#8a5f56",
+"light": 34,
+"warm": 36.0,
+"hair": "#7b7673",
+"spread": 35.2,
+"face": 105
+},
+"charlton-athletic/Daniel Kanu": {
+"skin": "#af7d66",
+"light": 42,
+"warm": 52.0,
+"hair": "#3a302f",
+"spread": 12.2,
+"face": 124
+},
+"charlton-athletic/Zach Mitchell": {
+"skin": "#c18c7b",
+"light": 74,
+"warm": 43.0,
+"hair": "#684a3e",
+"spread": 17.9,
+"face": 169
+},
+"charlton-athletic/Amari'i Bell": {
+"skin": "#966a56",
+"light": 48.7,
+"warm": 50.0,
+"hair": "#957e74",
+"spread": 13.5,
+"face": 114
+},
+"charlton-athletic/Tanto Olaofe": {
+"skin": "#846152",
+"light": 44.3,
+"warm": 51.0,
+"hair": "#3a312b",
+"spread": 27.6,
+"face": 121
+},
+"charlton-athletic/Junior Nkeng": {
+"skin": "#ae7a67",
+"light": 44,
+"warm": 47.0,
+"hair": "#8b706d",
+"spread": 9.3,
+"face": 148
+},
+"charlton-athletic/Collins Sichenje": {
+"skin": "#603b2a",
+"light": 34,
+"warm": 51.0,
+"hair": "#5d5a66",
+"spread": 9.5,
+"face": 69
+},
+"charlton-athletic/Ibrahim Fullah": {
+"skin": "#795143",
+"light": 38.4,
+"warm": 45.0,
+"hair": "#8b5944",
+"spread": 14.2,
+"face": 161
+},
+"charlton-athletic/Reece Burke": {
+"skin": "#976352",
+"light": 47.1,
+"warm": 44.0,
+"hair": "#3c2b1b",
+"spread": 1.6,
+"face": 53
+},
+"charlton-athletic/Rob Apter": {
+"skin": "#b48579",
+"light": 68,
+"warm": 39.0,
+"hair": "#180f0d",
+"spread": 49.5,
+"face": 137
+},
+"charlton-athletic/Josh Edwards": {
+"skin": "#816546",
+"light": 44.7,
+"warm": 72.0,
+"hair": "#17110a",
+"spread": 11.9,
+"face": 169
+},
+"charlton-athletic/Keenan Gough": {
+"skin": "#b97967",
+"light": 66,
+"warm": 41.0,
+"hair": "#554140",
+"spread": 16.7,
+"face": 107
+},
+"blackburn-rovers/Mathias Jørgensen": {
+"skin": "#cc917b",
+"light": 65.2,
+"warm": 46.0,
+"hair": "#4e3a2f",
+"spread": 7.4,
+"face": 134
+},
+"millwall/Ajay Matthews": {
+"skin": "#e19e8e",
+"light": 71.2,
+"warm": 40.0,
+"hair": "#3d302a",
+"spread": 6.0,
+"face": 204
+},
+"millwall/Raees Bangura-Williams": {
+"skin": "#d29e87",
+"light": 48,
+"warm": 50.0,
+"hair": "#756058",
+"spread": 33.1,
+"face": 107
+},
+"millwall/Alfie Massey": {
+"skin": "#614741",
+"light": 62,
+"warm": 37.0,
+"hair": "#70554f",
+"spread": 4.3,
+"face": 194
+},
+"queens-park-rangers/Leon Scarlett": {
+"skin": "#a6735c",
+"light": 52,
+"warm": 51.0,
+"hair": "#6d4c3c",
+"spread": 13.4,
+"face": 91
+},
+"southampton/Ben Brereton Díaz": {
+"skin": "#deaf85",
+"light": 69,
+"warm": 67.0,
+"hair": "#5c5e63",
+"spread": 80.0,
+"face": 168
+},
+"southampton/Cameron Archer": {
+"skin": "#7c605a",
+"light": 52,
+"warm": 35.0,
+"hair": "#81716d",
+"spread": 17.3,
+"face": 59
+},
+"southampton/Mads Roerslev": {
+"skin": "#fad2c5",
+"light": 74,
+"warm": 44.0,
+"hair": "#6e4017",
+"spread": 3.6,
+"face": 94
+},
+"west-ham-united/Adama Boiro": {
+"skin": "#5d4c3f",
+"light": 33.4,
+"warm": 64.0,
+"hair": "#0e0f0e",
+"spread": 12.0,
+"face": 247
+},
+"west-ham-united/Taty Castellanos": {
+"skin": "#e9a163",
+"light": 72.0,
+"warm": 64.0,
+"hair": "#413022",
+"spread": 13.1,
+"face": 150
+},
+"birmingham-city/Scott Wright": {
+"skin": "#b49178",
+"light": 62.6,
+"warm": 62.0,
+"hair": "#3f3228",
+"spread": 8.2,
+"face": 60
+},
+"middlesbrough/George Edmundson": {
+"skin": "#dfa08c",
+"light": 71.3,
+"warm": 43.0,
+"hair": "#563d33",
+"spread": 17.8,
+"face": 146
+},
+"newcastle-united/Lukás Hornícek": {
+"skin": "#d9b291",
+"light": 75.1,
+"warm": 66.0,
+"hair": "#c39c7a",
+"spread": 9.1,
+"face": 99,
+"style": "long"
+},
+"burnley/Zian Flemming": {
+"skin": "#b07a66",
+"light": 70,
+"warm": 46.0,
+"hair": "#46342b",
+"spread": 13.8,
+"face": 259
+},
+"hull-city/Liam Millar": {
+"skin": "#c9947a",
+"light": 65.8,
+"warm": 53.0,
+"hair": "#ce9b7d",
+"spread": 16.3,
+"face": 133
+},
+"aston-villa/Marco Bizot": {
+"skin": "#957b6f",
+"light": 72,
+"warm": 52.0,
+"hair": "#79695c",
+"spread": 10.0,
+"face": 88
+},
+"aston-villa/Zion Suzuki": {
+"skin": "#785858",
+"light": 40.6,
+"warm": 23.0,
+"hair": "#3f383b",
+"spread": 4.8,
+"face": 148
+},
+"ipswich-town/Christian Walton": {
+"skin": "#ddaf8e",
+"light": 74.9,
+"warm": 63.0,
+"hair": "#d5be93",
+"spread": 12.2,
+"face": 53
+},
+"ipswich-town/Kjell Scherpen": {
+"skin": "#f3c4ab",
+"light": 82.6,
+"warm": 55.0,
+"hair": "#896851",
+"spread": 8.9,
+"face": 63
+},
+"coventry-city/Dan Bentley": {
+"skin": "#cba38d",
+"light": 70.0,
+"warm": 56.0,
+"hair": "#8f7d6d",
+"spread": 6.1,
+"face": 82
+},
+"everton/Mark Travers": {
+"skin": "#d5b3a1",
+"light": 75.3,
+"warm": 56.0,
+"hair": "#5f4830",
+"spread": 10.1,
+"face": 235
+},
+"everton/Jordan Pickford": {
+"skin": "#cc9589",
+"light": 66.6,
+"warm": 37.0,
+"hair": "#846a57",
+"spread": 17.8,
+"face": 139
+},
+"tottenham-hotspur/Martin Dúbravka": {
+"skin": "#be9d8c",
+"light": 67.2,
+"warm": 55.0,
+"hair": "#62514a",
+"spread": 11.7,
+"face": 66
+},
+"hull-city/Jack Butland": {
+"skin": "#af7e6f",
+"light": 71,
+"warm": 43.0,
+"hair": "#31251b",
+"spread": 8.6,
+"face": 123
+},
+"hull-city/Konstantinos Tzolakis": {
+"skin": "#fee0a9",
+"light": 72,
+"warm": 85.0,
+"hair": "#93663f",
+"spread": 19.6,
+"face": 38
+},
+"hull-city/Dillon Phillips": {
+"skin": "#d59d7c",
+"light": 69.4,
+"warm": 58.0,
+"hair": "#977355",
+"spread": 1.0,
+"face": 65
+},
+"arsenal/Kepa Arrizabalaga": {
+"skin": "#f5cb9e",
+"light": 84.3,
+"warm": 73.0,
+"hair": "#251b0c",
+"spread": 4.7,
+"face": 148
+},
+"arsenal/David Raya": {
+"skin": "#b28772",
+"light": 68,
+"warm": 52.0,
+"hair": "#1a1715",
+"spread": 3.6,
+"face": 193,
+"style": "braids"
+},
+"nottingham-forest/Matz Sels": {
+"skin": "#dcc8c1",
+"light": 82.0,
+"warm": 45.0,
+"hair": "#ccb4ad",
+"spread": 42.8,
+"face": 159
+},
+"liverpool/Giorgi Mamardashvili": {
+"skin": "#e9d9d5",
+"light": 72,
+"warm": 39.0,
+"hair": "#6b646b",
+"spread": 10.1,
+"face": 95
+},
+"liverpool/Alisson Becker": {
+"skin": "#eab0a2",
+"light": 76.6,
+"warm": 38.0,
+"hair": "#4d4241",
+"spread": 2.8,
+"face": 144,
+"style": "swept",
+"beard": true
+},
+"bournemouth/Djordje Petrovic": {
+"skin": "#e4b191",
+"light": 75.9,
+"warm": 59.0,
+"hair": "#78604f",
+"spread": 6.0,
+"face": 89
+},
+"bournemouth/Michele Di Gregorio": {
+"skin": "#a77c65",
+"light": 70,
+"warm": 55.0,
+"hair": "#685343",
+"spread": 10.2,
+"face": 56
+},
+"newcastle-united/Nick Pope": {
+"skin": "#95645b",
+"light": 72,
+"warm": 36.0,
+"hair": "#2b1f17",
+"spread": 16.3,
+"face": 82
+},
+"sunderland/Melker Ellborg": {
+"skin": "#856b5c",
+"light": 72,
+"warm": 58.0,
+"hair": "#504631",
+"spread": 6.1,
+"face": 99
+},
+"sunderland/Robin Roefs": {
+"skin": "#cda29a",
+"light": 70.1,
+"warm": 33.0,
+"hair": "#695959",
+"spread": 9.2,
+"face": 98
+},
+"chelsea/Mike Penders": {
+"skin": "#cc9e95",
+"light": 69.0,
+"warm": 35.0,
+"hair": "#403532",
+"spread": 9.2,
+"face": 122
+},
+"chelsea/Teddy Sharman-Lowe": {
+"skin": "#d2a897",
+"light": 72.2,
+"warm": 50.0,
+"hair": "#4e4136",
+"spread": 16.1,
+"face": 115
+},
+"chelsea/Emiliano Martínez": {
+"skin": "#d0b3aa",
+"light": 75.0,
+"warm": 45.0,
+"hair": "#302d2e",
+"spread": 5.8,
+"face": 134
+},
+"brighton-and-hove-albion/Jason Steele": {
+"skin": "#b18b79",
+"light": 72,
+"warm": 52.0,
+"hair": "#84664e",
+"spread": 5.3,
+"face": 45
+},
+"leeds-united/Alex Cairns": {
+"skin": "#9a857f",
+"light": 71,
+"warm": 41.0,
+"hair": "#877d82",
+"spread": 16.6,
+"face": 103
+},
+"leeds-united/Lucas Perri": {
+"skin": "#bb9176",
+"light": 63.4,
+"warm": 60.0,
+"hair": "#2a1f13",
+"spread": 12.2,
+"face": 174
+},
+"leeds-united/James Trafford": {
+"skin": "#d7a78e",
+"light": 72.3,
+"warm": 54.0,
+"hair": "#a18b80",
+"spread": 14.4,
+"face": 104,
+"style": "swept"
+},
+"crystal-palace/Dean Henderson": {
+"skin": "#dfb9ad",
+"light": 78.0,
+"warm": 43.0,
+"hair": "#8d706a",
+"spread": 3.5,
+"face": 138
+},
+"crystal-palace/Remi Matthews": {
+"skin": "#c4a499",
+"light": 69.8,
+"warm": 44.0,
+"hair": "#11151e",
+"spread": 25.3,
+"face": 241
+},
+"crystal-palace/Walter Benítez": {
+"skin": "#deab93",
+"light": 74.0,
+"warm": 51.0,
+"hair": "#6f4f4e",
+"spread": 15.8,
+"face": 174
+},
+"manchester-united/Tom Heaton": {
+"skin": "#ce9d84",
+"light": 68.5,
+"warm": 53.0,
+"hair": "#49413b",
+"spread": 10.0,
+"face": 191
+},
+"manchester-united/Senne Lammens": {
+"skin": "#d6ac9c",
+"light": 73.6,
+"warm": 47.0,
+"hair": "#3a3436",
+"spread": 5.6,
+"face": 140
+},
+"fulham/Bernd Leno": {
+"skin": "#d1957b",
+"light": 66.7,
+"warm": 49.0,
+"hair": "#a26a4e",
+"spread": 6.5,
+"face": 177
+},
+"fulham/Benjamin Lecomte": {
+"skin": "#dca78f",
+"light": 72.7,
+"warm": 51.0,
+"hair": "#7a6348",
+"spread": 48.1,
+"face": 121
+},
+"burnley/Max Weiß": {
+"skin": "#cab8b4",
+"light": 75.9,
+"warm": 37.0,
+"hair": "#535353",
+"spread": 12.1,
+"face": 91
+},
+"wrexham/Anthony Patterson": {
+"skin": "#a1817f",
+"light": 73,
+"warm": 28.0,
+"hair": "#5c5b62",
+"spread": 4.6,
+"face": 152
+},
+"wrexham/Danny Ward": {
+"skin": "#d7b08f",
+"light": 74.3,
+"warm": 66.0,
+"hair": "#533933",
+"spread": 9.8,
+"face": 109
+},
+"sheffield-united/Adam Davies": {
+"skin": "#b48b74",
+"light": 61.1,
+"warm": 56.0,
+"hair": "#614a33",
+"spread": 8.1,
+"face": 132
+},
+"stoke-city/Viktor Johansson": {
+"skin": "#e59b80",
+"light": 70.7,
+"warm": 47.0,
+"hair": "#ecb8a2",
+"spread": 9.5,
+"face": 159,
+"beard": true
+},
+"preston-north-end/Lee Nicholls": {
+"skin": "#9a7761",
+"light": 71,
+"warm": 58.0,
+"hair": "#35211b",
+"spread": 10.4,
+"face": 66
+},
+"watford/Daniel Bachmann": {
+"skin": "#e5b6a1",
+"light": 72,
+"warm": 51.0,
+"hair": null,
+"spread": 28.6,
+"face": 94
+},
+"west-bromwich-albion/Max O'Leary": {
+"skin": "#a2695f",
+"light": 70,
+"warm": 35.0,
+"hair": "#1e110f",
+"spread": 14.6,
+"face": 208
+},
+"bristol-city/Sam Tickle": {
+"skin": "#b6826d",
+"light": 69,
+"warm": 47.0,
+"hair": "#3d2d28",
+"spread": 17.5,
+"face": 147
+},
+"bristol-city/Brad Collins": {
+"skin": "#dcb9a7",
+"light": 73,
+"warm": 54.0,
+"hair": "#573e2f",
+"spread": 7.2,
+"face": 157
+},
+"bolton-wanderers/Gavin Bazunu": {
+"skin": "#d59e90",
+"light": 70.0,
+"warm": 41.0,
+"hair": "#925a5b",
+"spread": 14.4,
+"face": 265
+},
+"norwich-city/Daniel Grimshaw": {
+"skin": "#a79f95",
+"light": 66.0,
+"warm": 83.0,
+"hair": "#787c7f",
+"spread": 14.5,
+"face": 200
+},
+"norwich-city/Vladan Kovačević": {
+"skin": "#d09c7f",
+"light": 68.4,
+"warm": 55.0,
+"hair": "#1c1915",
+"spread": 4.7,
+"face": 111
+},
+"portsmouth/Daniel Bielica": {
+"skin": "#d8ab97",
+"light": 73.5,
+"warm": 50.0,
+"hair": "#75584a",
+"spread": 16.1,
+"face": 43
+},
+"swansea-city/Lawrence Vigouroux": {
+"skin": "#aa7d65",
+"light": 50,
+"warm": 54.0,
+"hair": "#bbbdba",
+"spread": 6.0,
+"face": 134
+},
+"charlton-athletic/Arthur Okonkwo": {
+"skin": "#967d72",
+"light": 44,
+"warm": 51.0,
+"hair": "#453f39",
+"spread": 40.4,
+"face": 205,
+"style": "braids"
+},
+"charlton-athletic/Will Mannion": {
+"skin": "#cdb0ae",
+"light": 72,
+"warm": 26.0,
+"hair": "#6c625c",
+"spread": 22.3,
+"face": 143
+},
+"charlton-athletic/Thomas Kaminski": {
+"skin": "#d7a090",
+"light": 70.7,
+"warm": 42.0,
+"hair": "#d29c8a",
+"spread": 23.7,
+"face": 224
+},
+"millwall/Lukas Jensen": {
+"skin": "#ad7b6e",
+"light": 72,
+"warm": 40.0,
+"hair": "#7d5c53",
+"spread": 11.8,
+"face": 180
+},
+"millwall/Max Crocombe": {
+"skin": "#facab4",
+"light": 70,
+"warm": 52.0,
+"hair": "#6b554b",
+"spread": 13.1,
+"face": 153
+},
+"blackburn-rovers/Aynsley Pears": {
+"skin": "#a87260",
+"light": 71,
+"warm": 43.0,
+"hair": "#875843",
+"spread": 9.2,
+"face": 56
+},
+"blackburn-rovers/Balázs Tóth": {
+"skin": "#ebc0a8",
+"light": 73,
+"warm": 57.0,
+"hair": "#937752",
+"spread": 5.5,
+"face": 222
+},
+"lincoln-city/Joe Gauci": {
+"skin": "#cda186",
+"light": 69.7,
+"warm": 59.0,
+"hair": "#85614a",
+"spread": 20.6,
+"face": 71
+},
+"queens-park-rangers/Pierce Charles": {
+"skin": "#b1795f",
+"light": 48,
+"warm": 51.0,
+"hair": "#7c5e53",
+"spread": 7.9,
+"face": 73,
+"style": "curls"
+},
+"west-ham-united/Mads Hermansen": {
+"skin": "#6d4735",
+"light": 73,
+"warm": 51.0,
+"hair": "#413c42",
+"spread": 10.7,
+"face": 129
+},
+"birmingham-city/James Beadle": {
+"skin": "#b58e88",
+"light": 73,
+"warm": 32.0,
+"hair": "#42373e",
+"spread": 19.3,
+"face": 46
+},
+"middlesbrough/Radek Vítek": {
+"skin": "#e7bfa9",
+"light": 73,
+"warm": 56.0,
+"hair": "#2f2416",
+"spread": 7.0,
+"face": 158
+},
+"southampton/Aaron Ramsdale": {
+"skin": "#caa9a3",
+"light": 72.0,
+"warm": 37.0,
+"hair": "#bba08b",
+"spread": 2.5,
+"face": 168
+},
+"southampton/Daniel Peretz": {
+"skin": "#e4a88b",
+"light": 73.8,
+"warm": 53.0,
+"hair": "#452c1b",
+"spread": 8.7,
+"face": 129
+},
+"southampton/George Long": {
+"skin": "#edac9a",
+"light": 75.9,
+"warm": 41.0,
+"hair": "#68442d",
+"spread": 9.8,
+"face": 43
+},
+"wolverhampton-wanderers/João Virgínia": {
+"skin": "#8a6550",
+"light": 45.9,
+"warm": 55.0,
+"hair": "#2e2d2f",
+"spread": 12.7,
+"face": 75
+},
+"wolverhampton-wanderers/José Sá": {
+"skin": "#dcb5a6",
+"light": 76.7,
+"warm": 47.0,
+"hair": "#413532",
+"spread": 9.3,
+"face": 156,
+"beard": true
+},
+"everton/Iliman Ndiaye": {
+"skin": "#93664d",
+"light": 47.2,
+"warm": 54.0,
+"hair": "#17130f",
+"spread": 15.5,
+"face": 148
+},
+"cardiff-city/Nathan Trott": {
+"skin": "#ae7258",
+"light": 46,
+"warm": 50.0,
+"hair": "#49372e",
+"spread": 9.6,
+"face": 62
+},
+"everton/Beto": {
+"skin": "#ecb088",
+"light": 48,
+"warm": 60.0,
+"hair": "#a37150",
+"spread": 34.9,
+"face": 92
+},
+"stoke-city/Sorba Thomas": {
+"skin": "#604225",
+"light": 45,
+"warm": 67.0,
+"hair": "#996e55",
+"spread": 12.4,
+"face": 109
+},
+"crystal-palace/Daniel Muñoz": {
+"skin": "#c28162",
+"light": 59.9,
+"warm": 52.0,
+"hair": "#2a1d1b",
+"spread": 36.2,
+"face": 224
+},
+"newcastle-united/Nick Woltemade": {
+"skin": "#dea392",
+"light": 72.0,
+"warm": 42.0,
+"hair": "#b08a58",
+"spread": 7.5,
+"face": 168,
+"style": "long"
+},
+"ipswich-town/Cameron Humphreys": {
+"skin": "#efc0ab",
+"light": 81.2,
+"warm": 51.0,
+"hair": "#313134",
+"spread": 12.4,
+"face": 142
+},
+"everton/Nathan Patterson": {
+"skin": "#f0c0ab",
+"light": 81.4,
+"warm": 51.0,
+"hair": "#403638",
+"spread": 8.3,
+"face": 200
+},
+"everton/Tim Iroegbunam": {
+"skin": "#836c61",
+"light": 47.5,
+"warm": 54.0,
+"hair": "#585655",
+"spread": 9.4,
+"face": 54
+},
+"middlesbrough/Morgan Whittaker": {
+"skin": "#8b593f",
+"light": 42.5,
+"warm": 52.0,
+"hair": "#4d352a",
+"spread": 9.6,
+"face": 123
+},
+"manchester-city/Nico González": {
+"skin": "#dca583",
+"light": 72.0,
+"warm": 58.0,
+"hair": "#3e342d",
+"spread": 10.4,
+"face": 103
+},
+"chelsea/Enzo Fernández": {
+"skin": "#f1cbbd",
+"light": 74,
+"warm": 47.0,
+"hair": "#40302b",
+"spread": 35.7,
+"face": 222
+},
+"southampton/Taylor Harwood-Bellis": {
+"skin": "#9d6941",
+"light": 70,
+"warm": 62.0,
+"hair": "#6f4b32",
+"spread": 21.9,
+"face": 152
+},
+"fulham/Luc De Fougerolles": {
+"skin": "#d09d7f",
+"light": 68.7,
+"warm": 58.0,
+"hair": "#977a5f",
+"spread": 7.5,
+"face": 147
+},
+"middlesbrough/Abdoulaye Kanté": {
+"skin": "#806054",
+"light": 43.7,
+"warm": 47.0,
+"hair": "#756966",
+"spread": 13.7,
+"face": 87
+},
+"west-bromwich-albion/Krystian Bielik": {
+"skin": "#ca8b6c",
+"light": 63.4,
+"warm": 52.0,
+"hair": "#32231d",
+"spread": 2.2,
+"face": 54
+},
+"millwall/Femi Azeez": {
+"skin": "#c38369",
+"light": 48,
+"warm": 48.0,
+"hair": "#b9826a",
+"spread": 4.9,
+"face": 136
+},
+"west-ham-united/James Ward-Prowse": {
+"skin": "#e7b69f",
+"light": 77.9,
+"warm": 52.0,
+"hair": "#6d4934",
+"spread": 23.8,
+"face": 88
+},
+"west-ham-united/El Hadji Malick Diouf": {
+"skin": "#857270",
+"light": 36,
+"warm": 31.0,
+"hair": "#867475",
+"spread": 14.6,
+"face": 122
+},
+"wolverhampton-wanderers/David Møller Wolfe": {
+"skin": "#e0ab8c",
+"light": 73.9,
+"warm": 57.0,
+"hair": "#543724",
+"spread": 11.1,
+"face": 185
+},
+"wolverhampton-wanderers/Pedro Lima": {
+"skin": "#d0a078",
+"light": 54,
+"warm": 66.0,
+"hair": "#503e2c",
+"spread": 24.4,
+"face": 279
+},
+"chelsea/Robert Sánchez": {
+"skin": "#a88070",
+"light": 56.9,
+"warm": 47.0,
+"hair": "#726c74",
+"spread": 11.0,
+"face": 191
+},
+"wolverhampton-wanderers/Daniel Bentley": {
+"skin": "#cba38d",
+"light": 70.0,
+"warm": 56.0,
+"hair": "#8f7d6d",
+"spread": 6.1,
+"face": 82
+}
+}

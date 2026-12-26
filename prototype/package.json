@@ -1,0 +1,28 @@
+{
+  "name": "pl-forecast-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run build.ts",
+    "start": "bun .built/server.js",
+    "live:test": "bun live-test.ts",
+    "stage": "nice -n 10 bun .built/stage.js",
+    "dev": "bun run build.ts && bun --watch run .built/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.types.json"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "hono": "^5.0.5",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/bun": "^1.5.0",
+    "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2"
+  }
+}

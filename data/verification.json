@@ -1,0 +1,247 @@
+{
+  "generated_at": "2026-12-25T17:13:37.049Z",
+  "latest_played": "2026-12-20",
+  "goal_kinds_2026": {
+    "goal": 1092,
+    "penalty": 69,
+    "own goal": 41
+  },
+  "playoff_ties_set_aside": 30,
+  "duplicate_shots_dropped": 10401,
+  "checks": [
+    {
+      "name": "PL 2026/27 scores: nightly vs season-2627",
+      "compared": 159,
+      "agreed": 159,
+      "only_in_first": 0,
+      "only_in_second": 1,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2026/27 scores: nightly vs odds-2627",
+      "compared": 159,
+      "agreed": 159,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2026/27 scores: nightly vs openfootball",
+      "compared": 45,
+      "agreed": 45,
+      "only_in_first": 114,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "CH 2026/27 scores: nightly vs openfootball",
+      "compared": 88,
+      "agreed": 88,
+      "only_in_first": 176,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2010-2025 scores: nightly vs football-datasets",
+      "compared": 6080,
+      "agreed": 6080,
+      "only_in_first": 0,
+      "only_in_second": 6624,
+      "floor": 0.999,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2010-2025 scores: nightly vs openfootball",
+      "compared": 6053,
+      "agreed": 6053,
+      "only_in_first": 27,
+      "only_in_second": 0,
+      "floor": 0.999,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2012-2025 scores: nightly vs transfermarkt",
+      "compared": 5320,
+      "agreed": 5320,
+      "only_in_first": 760,
+      "only_in_second": 0,
+      "floor": 0.999,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2025/26 scores: nightly vs odds-2526",
+      "compared": 380,
+      "agreed": 380,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "CH 2018-2025 scores: nightly vs openfootball",
+      "compared": 3278,
+      "agreed": 3277,
+      "only_in_first": 34,
+      "only_in_second": 4416,
+      "floor": 0.995,
+      "passed": true,
+      "differences": [
+        "CH|2018|Bolton Wanderers|Brentford: 0-0 vs 0-1"
+      ]
+    },
+    {
+      "name": "2026/27 tables: rebuilt from matches vs published (both divisions)",
+      "compared": 44,
+      "agreed": 44,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2026/27 goals per player: nightly vs season-2627",
+      "compared": 193,
+      "agreed": 192,
+      "only_in_first": 1,
+      "only_in_second": 1,
+      "floor": 0.95,
+      "passed": true,
+      "differences": [
+        "Aston Villa|alysson: 6 vs 8"
+      ]
+    },
+    {
+      "name": "PL 2026/27 goals per player: season-2627 vs fbref-2627",
+      "compared": 189,
+      "agreed": 189,
+      "only_in_first": 5,
+      "only_in_second": 5,
+      "floor": 0.95,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2026/27 assists: events never exceed fbref-2627 totals",
+      "compared": 85,
+      "agreed": 83,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 0.97,
+      "passed": true,
+      "differences": [
+        "Everton|hall: within vs event file 2, fbref 1",
+        "Manchester City|ndiaye: within vs event file 4, fbref 3"
+      ]
+    },
+    {
+      "name": "PL shots 2015-2021: shot goals + own goals vs final score",
+      "compared": 2437,
+      "agreed": 2389,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 0.98,
+      "passed": true,
+      "differences": [
+        "452: 1-0 vs 1-1",
+        "362: 1-0 vs 1-1",
+        "11744: 0-2 vs 1-2",
+        "14515: 0-2 vs 1-2",
+        "3399: 2-1 vs 3-1",
+        "423: 2-1 vs 2-2",
+        "7205: 0-2 vs 1-2",
+        "3491: 2-1 vs 2-2",
+        "14504: 1-0 vs 2-0",
+        "11760: 2-0 vs 2-1",
+        "11789: 2-0 vs 2-1",
+        "14726: 1-1 vs 3-1",
+        "16422: 2-0 vs 3-0",
+        "11997: 1-0 vs 1-1",
+        "126: 2-1 vs 3-1",
+        "102: 1-0 vs 1-1",
+        "11721: 0-0 vs 1-0",
+        "16445: 0-1 vs 2-1",
+        "7320: 4-0 vs 5-0",
+        "7406: 3-1 vs 4-1",
+        "439: 1-3 vs 1-4",
+        "252: 0-0 vs 1-0",
+        "11829: 4-0 vs 4-1",
+        "456: 1-1 vs 2-1",
+        "16464: 1-2 vs 2-2",
+        "7386: 0-0 vs 1-0",
+        "129: 2-2 vs 3-2",
+        "16382: 2-2 vs 3-2",
+        "16516: 0-1 vs 2-1",
+        "507: 2-1 vs 3-1",
+        "16523: 0-3 vs 1-3",
+        "95: 2-1 vs 2-2",
+        "7194: 7-1 vs 7-2",
+        "11883: 2-0 vs 2-1",
+        "243: 1-1 vs 1-2",
+        "143: 1-1 vs 2-1",
+        "12003: 0-0 vs 1-0",
+        "7181: 1-1 vs 2-1",
+        "87: 1-2 vs 2-2",
+        "7356: 1-0 vs 2-0"
+      ]
+    },
+    {
+      "name": "PL shots 2014-2021: final scores vs nightly",
+      "compared": 2817,
+      "agreed": 2817,
+      "only_in_first": 0,
+      "only_in_second": 3263,
+      "floor": 0.999,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "2026/27 starts add up to eleven per match, within one match",
+      "compared": 43,
+      "agreed": 43,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 1,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "PL 2026/27 starts and appearances per player: articles vs match records",
+      "compared": 472,
+      "agreed": 472,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 0.99,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "name": "Championship 2026/27 goals per player: articles vs match records",
+      "compared": 251,
+      "agreed": 246,
+      "only_in_first": 0,
+      "only_in_second": 0,
+      "floor": 0.95,
+      "passed": true,
+      "differences": [
+        "west-bromwich-albion|Aune Heggebø: 6 vs 7",
+        "west-bromwich-albion|Jimmy-Jay Morgan: 7 vs 6",
+        "blackburn-rovers|Ryoya Morishita: 1 vs 2",
+        "watford|Hector Kyprianou: 0 vs 1",
+        "bolton-wanderers|Josh Sheehan: 1 vs 2"
+      ]
+    }
+  ]
+}

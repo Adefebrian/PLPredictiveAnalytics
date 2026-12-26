@@ -1,0 +1,36 @@
+node_modules/
+target/
+dist/
+.DS_Store
+.env
+.env.*
+
+# Raw third-party data and club crests keep their own licences and are fetched
+# locally with scripts/data/. They are never committed.
+data/raw/
+data/crests/
+data/photos/
+
+# Parsed copies made by the engine; rebuilt when missing.
+data/processed/
+
+# The exported site, made by deploy/ship.sh
+deploy/site/
+deploy/edge/
+
+# Forecast folders are 100 MB each and come from the closed store (scripts/live/cloud.ts); the ledgers with their hashes stay here.
+data/forecast/
+
+# Work of this machine
+.wrangler/
+.jal/
+.claude/
+.cache/
+.built/
+prototype/shots/
+audit/results/
+*.log
+
+# Built pages with everybody's photograph in them, and a recorded real match other people own
+docs/design/night/*.html
+scripts/checks/real.bin

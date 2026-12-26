@@ -1,0 +1,3 @@
+# Hashes of these files are published: not one byte may change on the way
+data/ledger/* -text
+*.sha256 -text

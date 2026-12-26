@@ -1,0 +1,13 @@
+// The published site: files that Cloudflare hands out by itself, and one small Hono worker for /live/*.
+{
+  "name": "pl-adefebrian",
+  "main": "edge/worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pl.adefebrian.com", "custom_domain": true }],
+  "assets": { "directory": "site", "not_found_handling": "404-page", "run_worker_first": ["/live/*"] },
+  "r2_buckets": [{ "binding": "LIVE", "bucket_name": "pl-adefebrian-live" }],
+  "observability": { "enabled": true }
+}

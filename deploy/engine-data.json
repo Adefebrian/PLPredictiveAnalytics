@@ -1,0 +1,8 @@
+{
+  "base": "v3.2",
+  "parts": {
+    "raw-1": "86d39b185a5015c6b8da11aa2c317aa581a1d960315afe37d82a53b34fd0b60a",
+    "raw-2": "aabd01059d7813b19076103d158e342a036bfdee4de07b0cab2ccc7d123f17c1",
+    "base": "7131116aa3439329f487ca226f59eb03d64e3a14d7e9e9b600256d29cfb5a684"
+  }
+}

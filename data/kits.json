@@ -1,0 +1,1392 @@
+{
+ "birmingham-city": {
+  "home": {
+   "shirt": "#0000ff",
+   "second": "#ffffff",
+   "sleeve": "#0000ff",
+   "shorts": "#ffffff",
+   "socks": "#0000ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffef00",
+   "second": "#0000ff",
+   "sleeve": "#ffef00",
+   "shorts": "#0000ff",
+   "socks": "#ffef00",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Birmingham_City_F.C._season"
+ },
+ "blackburn-rovers": {
+  "home": {
+   "shirt": "#1f97e6",
+   "second": "#ffffff",
+   "sleeve": "#1f97e6",
+   "shorts": "#1f97e6",
+   "socks": "#1f97e6",
+   "pattern": "halves",
+   "count": 1,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#ff0000",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ff0000",
+   "second": "#ff0000",
+   "sleeve": "#ff0000",
+   "shorts": "#ff0000",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Blackburn_Rovers_F.C._season"
+ },
+ "bolton-wanderers": {
+  "home": {
+   "shirt": "#fdfdfd",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#5e1836",
+   "second": "#000000",
+   "sleeve": "#800000",
+   "shorts": "#000000",
+   "socks": "#800000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bolton_Wanderers_F.C._season"
+ },
+ "burnley": {
+  "home": {
+   "shirt": "#841e43",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#841e43",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#faefd9",
+   "second": "#bbb1a2",
+   "sleeve": "#fefcf8",
+   "shorts": "#440c25",
+   "socks": "#fdf9f0",
+   "pattern": "hoops",
+   "count": 8,
+   "season": true
+  },
+  "third": {
+   "shirt": "#06402b",
+   "second": "#000000",
+   "sleeve": "#06402b",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Burnley_F.C._season"
+ },
+ "cardiff-city": {
+  "home": {
+   "shirt": "#0000ff",
+   "second": "#ffffff",
+   "sleeve": "#0000ff",
+   "shorts": "#ffffff",
+   "socks": "#0000ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fef3da",
+   "second": "#0000fe",
+   "sleeve": "#fffdf8",
+   "shorts": "#0000fe",
+   "socks": "#fef3da",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": null,
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cardiff_City_F.C._season"
+ },
+ "charlton-athletic": {
+  "home": {
+   "shirt": "#fa0000",
+   "second": "#ff9b9b",
+   "sleeve": "#ff0000",
+   "shorts": "#ffffff",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "away": {
+   "shirt": "#fbfdfe",
+   "second": "#ffffff",
+   "sleeve": "#fefeff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Charlton_Athletic_F.C._season"
+ },
+ "derby-county": {
+  "home": {
+   "shirt": "#fbfbfb",
+   "second": "#bbbbbb",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#f83e8f",
+   "second": "#f83e8f",
+   "sleeve": "#f83e8f",
+   "shorts": "#f83e8f",
+   "socks": "#f83e8f",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "third": null,
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Derby_County_F.C._season"
+ },
+ "lincoln-city": {
+  "home": {
+   "shirt": "#de3d43",
+   "second": "#ffffff",
+   "sleeve": "#de3d43",
+   "shorts": "#1c1819",
+   "socks": "#ec1c40",
+   "pattern": "stripes",
+   "count": 3,
+   "season": false
+  },
+  "away": null,
+  "third": null,
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lincoln_City_F.C._season"
+ },
+ "middlesbrough": {
+  "home": {
+   "shirt": "#ff0000",
+   "second": "#ff0000",
+   "sleeve": "#ff0000",
+   "shorts": "#ff0000",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffff00",
+   "second": "#161e84",
+   "sleeve": "#ffff00",
+   "shorts": "#161e84",
+   "socks": "#161e84",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Middlesbrough_F.C._season"
+ },
+ "millwall": {
+  "home": {
+   "shirt": "#1a294a",
+   "second": "#8b8d95",
+   "sleeve": "#000f36",
+   "shorts": "#181d3b",
+   "socks": "#000f36",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#d70926",
+   "second": "#d70926",
+   "sleeve": "#d70926",
+   "shorts": "#d70926",
+   "socks": "#d70926",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Millwall_F.C._season"
+ },
+ "norwich-city": {
+  "home": {
+   "shirt": "#ffff00",
+   "second": "#009a40",
+   "sleeve": "#ffff00",
+   "shorts": "#009a40",
+   "socks": "#ffff00",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#000000",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 7,
+   "season": false
+  },
+  "third": {
+   "shirt": "#d8bfd8",
+   "second": "#dcd0ff",
+   "sleeve": "#d8bfd8",
+   "shorts": "#dcd0ff",
+   "socks": "#dcd0ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Norwich_City_F.C._season"
+ },
+ "portsmouth": {
+  "home": {
+   "shirt": "#0000ff",
+   "second": "#ffffff",
+   "sleeve": "#0000ff",
+   "shorts": "#ffffff",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffff00",
+   "second": "#0000ff",
+   "sleeve": "#ffef00",
+   "shorts": "#0000ff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "third": {
+   "shirt": "#141414",
+   "second": "#141414",
+   "sleeve": "#141414",
+   "shorts": "#141414",
+   "socks": "#141414",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Portsmouth_F.C._season"
+ },
+ "preston-north-end": {
+  "home": {
+   "shirt": "#fafafa",
+   "second": "#000055",
+   "sleeve": "#ffffff",
+   "shorts": "#000055",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#0937b0",
+   "second": "#0033ff",
+   "sleeve": "#0033ff",
+   "shorts": "#ffffff",
+   "socks": "#0033ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ff0000",
+   "second": "#880000",
+   "sleeve": "#ff0000",
+   "shorts": "#880000",
+   "socks": "#880000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Preston_North_End_F.C._season"
+ },
+ "queens-park-rangers": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#0033ff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "hoops",
+   "count": 4,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ded1f2",
+   "second": "#0033ff",
+   "sleeve": "#e7ddf7",
+   "shorts": "#0033ff",
+   "socks": "#0033ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Queens_Park_Rangers_F.C._season"
+ },
+ "sheffield-united": {
+  "home": {
+   "shirt": "#000000",
+   "second": "#ffffff",
+   "sleeve": "#ff0000",
+   "shorts": "#000000",
+   "socks": "#ff0000",
+   "pattern": "stripes",
+   "count": 7,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#010101",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#000000",
+   "pattern": "sash",
+   "count": 1,
+   "season": true
+  },
+  "third": {
+   "shirt": "#d8fa0d",
+   "second": "#d8fa0d",
+   "sleeve": "#d8fa0d",
+   "shorts": "#d8fa0d",
+   "socks": "#d8fa0d",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sheffield_United_F.C._season"
+ },
+ "southampton": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#ff0000",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#ffffff",
+   "pattern": "stripes",
+   "count": 7,
+   "season": false
+  },
+  "away": {
+   "shirt": "#ffef00",
+   "second": "#0044ff",
+   "sleeve": "#ffef00",
+   "shorts": "#0044ff",
+   "socks": "#ffef00",
+   "pattern": "stripes",
+   "count": 5,
+   "season": false
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#ffffff",
+   "sleeve": "#000000",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/Southampton_F.C."
+ },
+ "stoke-city": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#ff0000",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ff0000",
+   "pattern": "stripes",
+   "count": 5,
+   "season": true
+  },
+  "away": {
+   "shirt": "#628267",
+   "second": "#cbb88d",
+   "sleeve": "#628267",
+   "shorts": "#5e5e5e",
+   "socks": "#5e5e5e",
+   "pattern": "sash",
+   "count": 1,
+   "season": true
+  },
+  "third": {
+   "shirt": "#96c7e2",
+   "second": "#96c7e2",
+   "sleeve": "#96c7e2",
+   "shorts": "#96c7e2",
+   "socks": "#96c7e2",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Stoke_City_F.C._season"
+ },
+ "swansea-city": {
+  "home": {
+   "shirt": "#fefefe",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "away": null,
+  "third": null,
+  "source": "https://en.wikipedia.org/wiki/Swansea_City_A.F.C."
+ },
+ "watford": {
+  "home": {
+   "shirt": "#f5e500",
+   "second": "#b4ac00",
+   "sleeve": "#fdf200",
+   "shorts": "#ff0000",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "away": {
+   "shirt": "#151515",
+   "second": "#f6eb00",
+   "sleeve": "#111111",
+   "shorts": "#111111",
+   "socks": "#111111",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "third": {
+   "shirt": "#533785",
+   "second": "#533785",
+   "sleeve": "#533785",
+   "shorts": "#533785",
+   "socks": "#533785",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/Watford_F.C."
+ },
+ "west-bromwich-albion": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#031265",
+   "sleeve": "#091453",
+   "shorts": "#ffffff",
+   "socks": "#091453",
+   "pattern": "stripes",
+   "count": 4,
+   "season": false
+  },
+  "away": {
+   "shirt": "#fdef00",
+   "second": "#009c80",
+   "sleeve": "#fdef00",
+   "shorts": "#00ab8d",
+   "socks": "#00ab8d",
+   "pattern": "stripes",
+   "count": 4,
+   "season": false
+  },
+  "third": {
+   "shirt": "#1f1f1f",
+   "second": "#1f1f1f",
+   "sleeve": "#1f1f1f",
+   "shorts": "#1f1f1f",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "source": "https://en.wikipedia.org/wiki/West_Bromwich_Albion_F.C."
+ },
+ "west-ham-united": {
+  "home": {
+   "shirt": "#7e1823",
+   "second": "#ffffff",
+   "sleeve": "#7e1823",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#efe5dc",
+   "second": "#282e3c",
+   "sleeve": "#efe5dc",
+   "shorts": "#282e3c",
+   "socks": "#efe5dc",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#f4d070",
+   "sleeve": "#000000",
+   "shorts": "#f4d070",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_West_Ham_United_F.C._season"
+ },
+ "wolverhampton-wanderers": {
+  "home": {
+   "shirt": "#ee871c",
+   "second": "#000000",
+   "sleeve": "#f4b125",
+   "shorts": "#000000",
+   "socks": "#f4b125",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fbfbfb",
+   "second": "#898989",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Wolverhampton_Wanderers_F.C._season"
+ },
+ "wrexham": {
+  "home": {
+   "shirt": "#f90000",
+   "second": "#ff0000",
+   "sleeve": "#ff0000",
+   "shorts": "#ff0000",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#4b4545",
+   "second": "#87cefa",
+   "sleeve": "#87cefa",
+   "shorts": "#87cefa",
+   "socks": "#87cefa",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#faf9f6",
+   "second": "#faf9f6",
+   "sleeve": "#faf9f6",
+   "shorts": "#faf9f6",
+   "socks": "#faf9f6",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Wrexham_A.F.C._season"
+ },
+ "arsenal": {
+  "home": {
+   "shirt": "#ec0000",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#f00000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#072866",
+   "second": "#0d1b5c",
+   "sleeve": "#0d1b5c",
+   "shorts": "#0d1b5c",
+   "socks": "#0d1b5c",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#f6f4c2",
+   "second": "#172e4e",
+   "sleeve": "#f6f4c2",
+   "shorts": "#172e4e",
+   "socks": "#13223f",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Arsenal_F.C._season"
+ },
+ "aston-villa": {
+  "home": {
+   "shirt": "#67081b",
+   "second": "#b7d2ee",
+   "sleeve": "#69091c",
+   "shorts": "#bbd5f2",
+   "socks": "#bbd5f2",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#0b0b0b",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#bbd5f2",
+   "second": "#69091c",
+   "sleeve": "#bbd5f2",
+   "shorts": "#69091c",
+   "socks": "#69091c",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Aston_Villa_F.C._season"
+ },
+ "bournemouth": {
+  "home": {
+   "shirt": "#000000",
+   "second": "#ff2c2c",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 5,
+   "season": true
+  },
+  "away": {
+   "shirt": "#9f99d9",
+   "second": "#6254bd",
+   "sleeve": "#800080",
+   "shorts": "#800080",
+   "socks": "#800080",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#faf9f6",
+   "second": "#000000",
+   "sleeve": "#faf9f6",
+   "shorts": "#000000",
+   "socks": "#faf9f6",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Bournemouth_season"
+ },
+ "brentford": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#ff0000",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 3,
+   "season": true
+  },
+  "away": {
+   "shirt": "#000040",
+   "second": "#625e6c",
+   "sleeve": "#000080",
+   "shorts": "#000080",
+   "socks": "#000080",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffed29",
+   "second": "#ffed29",
+   "sleeve": "#ffed29",
+   "shorts": "#ffed29",
+   "socks": "#ffed29",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Brentford_F.C._season"
+ },
+ "brighton-and-hove-albion": {
+  "home": {
+   "shirt": "#1143db",
+   "second": "#597de7",
+   "sleeve": "#1144dd",
+   "shorts": "#1144dd",
+   "socks": "#1144dd",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fdfdfd",
+   "second": "#b6c4f4",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#1144dd",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#00587e",
+   "second": "#00587e",
+   "sleeve": "#00587e",
+   "shorts": "#00587e",
+   "socks": "#00587e",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/Brighton_and_Hove_Albion_F.C."
+ },
+ "chelsea": {
+  "home": {
+   "shirt": "#1145d0",
+   "second": "#2054cc",
+   "sleeve": "#2054cc",
+   "shorts": "#2054cc",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#040404",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#f0d104",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Chelsea_F.C._season"
+ },
+ "coventry-city": {
+  "home": {
+   "shirt": "#4ba9df",
+   "second": "#ffffff",
+   "sleeve": "#62b5e5",
+   "shorts": "#62b5e5",
+   "socks": "#62b5e5",
+   "pattern": "stripes",
+   "count": 5,
+   "season": true
+  },
+  "away": {
+   "shirt": "#f5f3f1",
+   "second": "#f5f3f1",
+   "sleeve": "#f5f3f1",
+   "shorts": "#f5f3f1",
+   "socks": "#f5f3f1",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#e795df",
+   "second": "#e795df",
+   "sleeve": "#e795df",
+   "shorts": "#e795df",
+   "socks": "#e795df",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Coventry_City_F.C._season"
+ },
+ "crystal-palace": {
+  "home": {
+   "shirt": "#fdfdfd",
+   "second": "#7f7fff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "sash",
+   "count": 1,
+   "season": true
+  },
+  "away": {
+   "shirt": "#212121",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#0000ff",
+   "second": "#0000ff",
+   "sleeve": "#0000ff",
+   "shorts": "#0000ff",
+   "socks": "#0000ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Crystal_Palace_F.C._season"
+ },
+ "everton": {
+  "home": {
+   "shirt": "#0030b0",
+   "second": "#0000ff",
+   "sleeve": "#0000ff",
+   "shorts": "#ffffff",
+   "socks": "#0000ff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fffdfb",
+   "second": "#090040",
+   "sleeve": "#ffffff",
+   "shorts": "#090040",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#006400",
+   "second": "#006400",
+   "sleeve": "#006400",
+   "shorts": "#006400",
+   "socks": "#006400",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Everton_F.C._season"
+ },
+ "fulham": {
+  "home": {
+   "shirt": "#fdfdfd",
+   "second": "#000000",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#000000",
+   "second": "#ff0000",
+   "sleeve": "#fefefe",
+   "shorts": "#fe0000",
+   "socks": "#ff0000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#add8e6",
+   "second": "#add8e6",
+   "sleeve": "#add8e6",
+   "shorts": "#add8e6",
+   "socks": "#add8e6",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Fulham_F.C._season"
+ },
+ "hull-city": {
+  "home": {
+   "shirt": "#000000",
+   "second": "#ff9000",
+   "sleeve": "#000000",
+   "shorts": "#ffffff",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 3,
+   "season": true
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#000000",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#305cde",
+   "second": "#ffffff",
+   "sleeve": "#305cde",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Hull_City_A.F.C._season"
+ },
+ "ipswich-town": {
+  "home": {
+   "shirt": "#203fa3",
+   "second": "#fefefe",
+   "sleeve": "#0333a0",
+   "shorts": "#fefefe",
+   "socks": "#0333a0",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#f7ebc8",
+   "second": "#fd2f28",
+   "sleeve": "#f7ebc8",
+   "shorts": "#000000",
+   "socks": "#f7ebc8",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ipswich_Town_F.C._season"
+ },
+ "leeds-united": {
+  "home": {
+   "shirt": "#ffffff",
+   "second": "#8989ff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fffb00",
+   "second": "#fefefe",
+   "sleeve": "#fefefe",
+   "shorts": "#000030",
+   "socks": "#ffff00",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Leeds_United_F.C._season"
+ },
+ "liverpool": {
+  "home": {
+   "shirt": "#da0101",
+   "second": "#e95e5e",
+   "sleeve": "#8f1e32",
+   "shorts": "#8f1e32",
+   "socks": "#8f1e32",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fcfcfc",
+   "second": "#8f1e32",
+   "sleeve": "#ffffff",
+   "shorts": "#8f1e32",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#000000",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liverpool_F.C._season"
+ },
+ "manchester-city": {
+  "home": {
+   "shirt": "#a9d3f3",
+   "second": "#ffffff",
+   "sleeve": "#98c6eb",
+   "shorts": "#ffffff",
+   "socks": "#1c214f",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#030303",
+   "second": "#000000",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#fccd10",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Manchester_City_F.C._season"
+ },
+ "manchester-united": {
+  "home": {
+   "shirt": "#fc0000",
+   "second": "#ffffff",
+   "sleeve": "#e20e0e",
+   "shorts": "#ffffff",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#0001e8",
+   "second": "#0000f0",
+   "sleeve": "#0000f0",
+   "shorts": "#0000f0",
+   "socks": "#0000f0",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#faf9f6",
+   "second": "#faf9f6",
+   "sleeve": "#faf9f6",
+   "shorts": "#faf9f6",
+   "socks": "#faf9f6",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Manchester_United_F.C._season"
+ },
+ "newcastle-united": {
+  "home": {
+   "shirt": "#000000",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 9,
+   "season": true
+  },
+  "away": {
+   "shirt": "#111f36",
+   "second": "#0c192c",
+   "sleeve": "#152640",
+   "shorts": "#0c192c",
+   "socks": "#0c192c",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#cbc3e3",
+   "second": "#cbc3e3",
+   "sleeve": "#cbc3e3",
+   "shorts": "#cbc3e3",
+   "socks": "#cbc3e3",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Newcastle_United_F.C._season"
+ },
+ "nottingham-forest": {
+  "home": {
+   "shirt": "#e5061c",
+   "second": "#ffffff",
+   "sleeve": "#d70926",
+   "shorts": "#ffffff",
+   "socks": "#d70926",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#163429",
+   "second": "#0a3023",
+   "sleeve": "#0a3023",
+   "shorts": "#0a3023",
+   "socks": "#0a3023",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#ffffff",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nottingham_Forest_F.C._season"
+ },
+ "sunderland": {
+  "home": {
+   "shirt": "#fafafa",
+   "second": "#fa0000",
+   "sleeve": "#ff0000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "stripes",
+   "count": 5,
+   "season": true
+  },
+  "away": {
+   "shirt": "#fb9dbc",
+   "second": "#020202",
+   "sleeve": "#ff9fbf",
+   "shorts": "#ff9fbf",
+   "socks": "#ff9fbf",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#00008b",
+   "second": "#00008b",
+   "sleeve": "#00008b",
+   "shorts": "#00008b",
+   "socks": "#00008b",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sunderland_A.F.C._season"
+ },
+ "tottenham-hotspur": {
+  "home": {
+   "shirt": "#fdfdfd",
+   "second": "#ffffff",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "away": {
+   "shirt": "#000e4c",
+   "second": "#ffab00",
+   "sleeve": "#000000",
+   "shorts": "#000000",
+   "socks": "#000000",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "third": {
+   "shirt": "#800080",
+   "second": "#800080",
+   "sleeve": "#800080",
+   "shorts": "#800080",
+   "socks": "#800080",
+   "pattern": "plain",
+   "count": 0,
+   "season": true
+  },
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tottenham_Hotspur_F.C._season"
+ },
+ "bristol-city": {
+  "home": {
+   "shirt": "#e21f29",
+   "second": "#ffffff",
+   "sleeve": "#e21f29",
+   "shorts": "#ffffff",
+   "socks": "#e21f29",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "away": {
+   "shirt": "#ffffff",
+   "second": "#e21f29",
+   "sleeve": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#ffffff",
+   "pattern": "plain",
+   "count": 0,
+   "season": false
+  },
+  "third": null,
+  "source": "https://en.wikipedia.org/wiki/Bristol_City_F.C.#Colours_and_badge",
+  "worded": true
+ }
+}

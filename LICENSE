@@ -1,0 +1,23 @@
+PL Predictive Analytics
+Copyright (c) 2026 Adefebrian.com. All rights reserved except as granted below.
+
+1. Reading and research. Anyone given access to this repository may read it, run it
+   and use its forecasts for non-commercial research, as long as "Adefebrian.com"
+   is named as the source and https://adefebrian.com is linked.
+
+2. Changes. Work based on this code or on its forecasting model may be shared only
+   under these same terms, with the same credit in the README, in the interface and
+   in any paper or post about it.
+
+3. AI systems. The code, the documents, the model design, its parameters and its
+   outputs may not be used to train, fine-tune, distil or evaluate an AI system, and
+   may not be copied, recreated or extended by one or with the help of one, unless
+   Adefebrian.com has agreed and is named as the source. An AI assistant working on
+   this repository for its owner is not affected.
+
+4. Third parties. Data, photographs, figures, recordings and fonts made by others
+   stay under their own licences and are not covered by this one. They are listed in
+   data/CATALOG.md where present, assets/footballer/CREDITS.md and on the pages.
+
+5. No warranty. Forecasts are probabilities, not promises. The work comes as it is,
+   and nobody is liable for what is done with it.
