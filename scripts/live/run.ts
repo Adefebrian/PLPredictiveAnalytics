@@ -8,7 +8,7 @@
  *   bun scripts/live/run.ts --force         make a new forecast without new results
  *   options: --base v3.2  --seasons 200000  --threads 5  --no-squads (leave the 44 squad articles as they are)
  *
- * Started by hand; nothing is scheduled. It can be run again at any time: without new results it changes nothing.
+ * Started by hand, or by .github/workflows/live.yml after the matches of a slot (cloud.ts). It can be run again at any time: without new results it changes nothing.
  * Forecasts go to data/forecast/live, new results to data/processed/live. The base is never written, and the run
  * proves that at its end. Design: docs/superpowers/specs/2026-12-26-live-mode-design.md, sizes: docs/model/live.md.
  */
@@ -438,5 +438,7 @@ async function publish(proof: () => Promise<void>, from: string, stamp: string, 
   for (const f of old) await rm(join(LIVE, f), { recursive: true });
 }
 
+// A mistyped option must not start a real run.
+if (import.meta.main) { const known = ["log-only", "no-fetch", "force", "base", "seasons", "threads", "no-squads", "seal-data"], odd = process.argv.slice(2).filter((a) => a.startsWith("--") && !known.includes(a.slice(2))); if (odd.length) { console.error(`${odd.join(", ")}: not known. There is ${known.map((k) => `--${k}`).join(", ")}.`); process.exit(2); } }
 if (import.meta.main && has("seal-data")) { if (existsSync(DATA)) stop(`${DATA} is already there`); await Bun.write(DATA, await dataHashes()); say(`sealed ${(await dataHashes()).trim().split("\n").length} files`); process.exit(0); }
 if (import.meta.main) await main().catch((e) => { console.error((e as Error).message); process.exit(1); });
