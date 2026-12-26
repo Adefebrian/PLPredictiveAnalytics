@@ -191,6 +191,8 @@ Find the cause of each (`scripts/checks/sweep.ts <id>`, `docs/design/night/laws.
 
 - **Public:** Worker `pl-adefebrian` (version `80a6a8ee`), 9,354 files, custom domain connected. `deploy/check.ts` holds on the public address except the AI crawler switch, which only the dashboard has. For the first minute some addresses answered 500 "Script not found" while the new Worker spread; after that 150 of 150 requests were good.
 - **Stores:** `pl-adefebrian-live` holds the pack `20261226T185046Z-b642db51ed` (18 results); `pl-adefebrian-engine` holds the engine's data for v3.2 and the state. Neither is open to the internet.
+- **Tables:** `/tables?table=now` shows the real standings, `/tables` the forecast for the end of the season with a "Place now" column; both name the matches whose result is not in yet. Owner was confused by one page before.
+- **Pull test:** a fresh clone took data, base and state back from the closed store and got the identical forecast.
 - **Labels:** every match says "Real result", "Forecast" or "Simulated" (`prototype/src/ui/parts.ts`).
 - **Cloudflare's own visitor counter** is added to the page by the zone and refused by our content policy: one line in the console, nothing else. Allowing it is a choice for the owner.
 - **Left for Brian:** key for GitHub (R2 edit only), then switch the schedule on; AI crawler switch. Until then new results come in only by a run on the laptop.
