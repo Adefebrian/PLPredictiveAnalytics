@@ -47,7 +47,7 @@ export function bracketView(s: Shared): View {
       const paint = (roll = true) => { grass?.paint(draw, roll); void grass?.stand(step === 3 ? winner : null, 0, -15.5, 17); };
 
       /* panels */
-      const said = h("span", null), claim = h("p", { class: "claim" }, h("strong", null, W ? `The play-offs of simulated season ${W.season + 1}, not the forecast.` : "One simulated example, not the forecast."), " ", said);
+      const said = h("span", null), claim = h("p", { class: "claim" }, h("strong", null, W ? `The play-offs of ${W.of > 1 ? `simulated season ${W.season + 1}` : "the simulated season"}, not the forecast.` : "One simulated example, not the forecast."), " ", said);
       const head = h("header", { class: "title cut" }, h("h1", null, "Championship play-offs"), h("p", { class: "dim" }, "Six clubs, one place in the Premier League"), twin("/play-offs"));
       const steps = seg("Round", STEPS, "0", (v) => { halt(); set(+v); });
       const set = (n: number, roll = true) => { step = n; steps.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-checked", String(i === n))); const f = tie("final").example, l = f.legs[0]!; text(said, n < 3 ? "The percentages are the forecast." : `${club(winner).name} go up: ${l.home === winner ? `${l.score.home}-${l.score.away}` : `${l.score.away}-${l.score.home}`}${f.decided_by === "90 minutes" ? "" : f.decided_by === "penalties" ? ", on penalties" : ", after extra time"}.`); paint(roll); };

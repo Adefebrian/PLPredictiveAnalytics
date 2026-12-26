@@ -11,7 +11,7 @@ import { alone } from "../record.ts";
 import type { LiveRecord } from "../../../contracts/live.ts";
 import { entitle } from "../lib/sections.ts";
 import { broken } from "../lib/broken.ts";
-import { DRAWINGS, FILES } from "../lib/where.ts";
+import { FILES } from "../lib/where.ts";
 import { plan, planOf } from "../match/plan.ts";
 import { playedOf } from "../match/played.ts";
 import { waiting } from "../match/waiting.ts";
@@ -40,10 +40,10 @@ export function matchView(s: Shared): View {
       // the same cut-out crests as in the season: some files bring a white sheet along
       const cuts = Promise.all([d.screen.home, d.screen.away].map(async (c) => { c.crest = await cutout(c.slug).catch(() => c.crest); }));
       room.gpu &&= s.gpu(); was.play = !reduced.matches && !q.has("still"); const view = q.get("view"); was.whole = view === "report"; if (view === "2d") was.mode = "2d"; else if (view === "report") { was.mode = "analysis"; } else if (season != null || was.mode === "analysis") was.mode = "3d";
-      const way = (x: Drawing) => (x.season && W ? onward(W, id, q.get("club")) : `<button type="button" id="another">Simulate again</button>`);
+      const can = d.ready ?? [0], way = (x: Drawing) => (x.season && W ? onward(W, id, q.get("club")) : FILES && can.length < 2 ? "" : `<button type="button" id="another">Simulate again</button>`); // published, only what can be watched at once is offered
       const show = async (sample: number): Promise<void> => {
         const quiet = FILES ? () => {} : follow(id, sample, season, () => mine === turn), [x] = await Promise.all([loadDrawing(id, sample, season, q.get("club")).catch(() => null), cuts]); quiet(); if (mine !== turn) return; if (!x) { page(played(d.fixture)); return; }
-        const by = x.season ? `This is how it goes in simulated season ${x.season.n + 1} of ${x.season.of}. The score belongs to that season; the rest is drawn from the forecast for this match.` : x.sample < x.given ? "Shots, goals, cards and minutes come from the model." : `The model stored ${x.given} matches for this fixture; this one is drawn here from the same chances.`;
+        const by = x.season ? `This is how it goes in ${x.season.of > 1 ? `simulated season ${x.season.n + 1} of ${x.season.of}` : "the simulated season"}. The score belongs to that season; the rest is drawn from the forecast for this match.` : x.sample < x.given ? "Shots, goals, cards and minutes come from the model." : `The model stored ${x.given} matches for this fixture; this one is drawn here from the same chances.`;
         const note = [real ? `Real result: ${real.home}-${real.away}. The forecast was made before the match, and the match shown here is a simulation.` : "", by, `Movement${x.tl.events.some((e) => (e.type === "yellow" || e.type === "red") && !e.victim) ? ", and who was fouled," : ""} is illustrated.`, x.drawn ? "Whether a chance came from a corner or was headed is drawn from real shots taken at the same spot." : "", ...d.screen!.kitNotes].filter(Boolean).join(" ");
         const D = { ...d.screen!, ...x, real }, key = `${chosen} ${id} ${sample} ${season ?? ""}`; if (!D.patience && !(D.patience = planOf(key))) {
           // nobody has staged this one: it is worked out here, beside the page, and the analysis is open meanwhile
@@ -51,9 +51,9 @@ export function matchView(s: Shared): View {
         }
         end(); if (!s.stage.contains(room.host)) s.stage.append(room.host); if (!room.ground) document.body.classList.remove("ready");
         const open = lib.openMatch(s.app, D, room, was, { note, against: before(id), way: way(x), club: x.season ? q.get("club") : null }, { ready: () => { document.body.classList.add("lit"); if (s.world) void wait(350).then(() => { if (mine === turn) s.drop(); }); } }); shut = open.close;
-        const again = document.getElementById("another") as HTMLButtonElement | null; again?.addEventListener("click", () => { again.disabled = true; again.textContent = "Drawing"; was.play = true; was.whole = false; show(FILES ? (sample + 1) % DRAWINGS : sample + 1).catch(broken); });
+        const again = document.getElementById("another") as HTMLButtonElement | null; again?.addEventListener("click", () => { again.disabled = true; again.textContent = "Drawing"; was.play = true; was.whole = false; show(FILES ? can[(can.indexOf(sample) + 1) % can.length]! : sample + 1).catch(broken); });
       };
-      await show(FILES ? Math.min(DRAWINGS - 1, Math.max(0, Math.floor(Number(q.get("sample")) || 0))) : Math.max(0, Number(q.get("sample")) || 0));
+      await show(FILES ? (can.includes(Number(q.get("sample") ?? NaN)) ? Number(q.get("sample")) : can[0] ?? 0) : Math.max(0, Number(q.get("sample")) || 0));
     },
     leave: () => { turn++; end(); L?.closeGround(room); room.host.remove(); delete document.body.dataset.mode; document.body.classList.remove("lit", "ready", "bare"); s.dress("app"); },
   };

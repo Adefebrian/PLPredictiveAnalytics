@@ -18,6 +18,7 @@ import { carried } from "./takes.ts";
 import { type Drawing, lineupsOf, onThePitch, seated, type Sources } from "./match-data.ts";
 import { drawMatch, type Settled } from "./src/match/sample.ts";
 import { playedOf, type Played } from "./src/match/played.ts";
+import { type Ready, toPlay } from "./standin.ts";
 import { walker } from "./walk.ts";
 import { badgeFile, PLAIN } from "./badge.ts";
 
@@ -70,11 +71,28 @@ const F = {
 };
 
 const { walk } = walker();
-/** Whole seasons to walk through: the engine's file when it is there, the stand-in until then. */
-const season = async (n: number) => { const [season, fixtures, players, reports] = await Promise.all([F.season(), F.fixtures(), F.players(), F.reports()]); return walk(n, [join(dir, "journeys.json")], { season, fixtures, players, reports }, join(here, ".cache")); };
+/**
+ * The matches that can be watched at once, fixture by fixture. Live: whatever it keeps played out. The base: its first
+ * drawing, which is stored for all of them before a base is published. Looked up again after ten minutes, so the seasons
+ * made of them do not change under a visitor while more matches are being played out.
+ */
+let seen: { at: number; map: Promise<Map<string, Ready[]>> } | null = null;
+const ready = () => { if (!seen || Date.now() - seen.at > 600e3) { const map = look(); seen = { at: Date.now(), map }; map.catch(() => (seen = null)); } return seen.map; };
+async function look() {
+  const map = new Map<string, Ready[]>(), of = (sample: number, tl: Drawing["tl"]): Ready => ({ sample, home: tl.score.home, away: tl.score.away, goals: tl.events.filter((e) => e.type === "goal").map((e) => ({ t: e.t, side: e.side === "home" ? 0 : 1, player: e.player!, ...(e.assist ? { assist: e.assist } : {}) })) });
+  for (const f of toPlay(await F.fixtures())) {
+    const list: Ready[] = []; if (held) for (const sample of [...new Set((await held.all(f.id)).map((k) => k.sample))].sort((a, b) => a - b)) { const k = await kept(f.id, sample); if (k) list.push(of(sample, k.drawing.tl)); }
+    if (!held) { const P = await drawn(f.id, 0, null); if (P) list.push(of(0, P.tl)); } if (list.length) map.set(f.id, list);
+  }
+  return map;
+}
+/** Whole seasons to walk through, made of the matches that can be watched; the engine's own file or the stand-in alone only while there are none. */
+const season = async (n: number) => { const [season, fixtures, players, reports, can] = await Promise.all([F.season(), F.fixtures(), F.players(), F.reports(), ready()]); return walk(n, [join(dir, "journeys.json")], { season, fixtures, players, reports, ready: can }, join(here, ".cache")); };
+/** The match an example season shows, when it is one of those that can be watched at once. */
+const source = async (id: string, inSeason: number) => { const W = await season(inSeason), m = W?.matches.find((x) => x.id === id); return W && m?.d != null ? { sample: m.d, season: { n: W.season, of: W.of } } : null; };
 
 /** What happens in one possible match: the model's own while it has one, then drawn from its published chances, or the one a season settled. */
-async function played(id: string, sample: number, inSeason: number | null) {
+async function drawn(id: string, sample: number, inSeason: number | null) {
   const [placement, fixtures, timelines, reports, squads, heatmaps, physique, maps, traits, takeons, gifts, kinds] = await Promise.all([F.placement(), F.fixtures(), F.timelines(), F.reports(), F.squads(), F.heatmaps(), F.physique(), F.maps(), F.traits(), F.takeons(), F.gifts(), json<Table | null>(join(DATA, "chance-kinds.json"), null)]);
   const f = fixtures.find((x) => x.id === id), R = reports.find((x) => x.fixture_id === id); if (!f?.forecast || !R) return null;
   const stored = timelines.filter((t) => t.fixture_id === id), W = inSeason == null ? null : await season(inSeason), m = W?.matches.find((x) => x.id === id);
@@ -85,6 +103,13 @@ async function played(id: string, sample: number, inSeason: number | null) {
   const there = raw.lineups ? filled.events : onThePitch(filled.events, lineups), events = placement ? aimed(there, placement, seed) : there, seats = seated(seed, { events, lineups, subs: raw.subs }, f, R, physique, maps, traits, { takeons, gifts, first: !from && raw === stored[0] });
   return { f, R, tl: { ...raw, events: events as typeof raw.events, lineups }, ...seats, drawn: filled.drawn, given: stored.length, season: m ? { n: W!.season, of: W!.of } : null };
 }
+type Drawn = NonNullable<Awaited<ReturnType<typeof drawn>>>;
+/** The same for a match of an example season, which is one of the drawings when it can be watched at once. */
+async function played(id: string, sample: number, inSeason: number | null): Promise<Drawn | null> {
+  const at = inSeason == null ? null : await source(id, inSeason); if (!at) return drawn(id, sample, inSeason);
+  const k = await kept(id, at.sample); if (!k) { const P = await drawn(id, at.sample, null); return P && { ...P, season: at.season }; }
+  const { patience: _p, sample: _s, ...rest } = k.drawing, [fixtures, reports] = await Promise.all([F.fixtures(), F.reports()]); return { ...rest, f: fixtures.find((x) => x.id === id)!, R: reports.find((x) => x.fixture_id === id)!, season: at.season } as Drawn;
+}
 /** Which forecast an answer came from, read from the folder and what is in it: a page that meets another one starts again. */
 const mark = () => Bun.hash(`${dir} ${Bun.file(join(dir, "season.json")).lastModified}`).toString(36);
 /** Matches that were played out before, for this forecast or an earlier one (carry.ts). Only Live has them; the base is never drawn anew. */
@@ -94,7 +119,7 @@ async function kept(id: string, sample: number): Promise<{ drawing: Drawing; bro
   const [fixtures, reports] = await Promise.all([F.fixtures(), F.reports()]), f = fixtures.find((x) => x.id === id), R = reports.find((x) => x.fixture_id === id); if (!f?.forecast || !R) return null;
   const k = all.find((x) => !lapsed(x, f, R)); return k ? { broken: k.broken, drawing: { ...k.drawing, sample, tl: { ...k.drawing.tl, win_probability: moved(k.drawing.tl.win_probability, f.forecast) } } } : null;
 }
-return { dir, F, season, played, kept, mark };
+return { dir, F, season, source, ready, played, kept, mark };
 }
 export type Model = ReturnType<typeof open>;
 

@@ -29,7 +29,7 @@ export function createRun(W: Walk) {
   return { W, M, D, ix, league, dayOf, nextDay, span, together, at, table, clubDays };
 }
 
-/** The season that opens when nobody has chosen one, always the same: its matches are stored beforehand (stage.ts). An address without a season means this one. */
+/** The season that opens when nobody has chosen one: the most ordinary of them. An address without a season means this one. */
 export const FIRST = 0;
 /** The choice made at the start, as the address keeps it. */
 export type Choice = { mode: "walk" | "end"; season: number; club: string | null; at: number; /** The end of the season as the forecast sees it. Only an address that names a simulated season shows how that one ends. */ forecast?: boolean };

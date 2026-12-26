@@ -58,6 +58,8 @@ export async function seasonView(s: Shared): Promise<View> {
   const asks = seg<Ask>("Chance shown on the right", (Object.keys(ASKS) as Ask[]).map((a) => [a, ASKS[a].label]), "top", (a) => setAsk(a));
   const full = h("a", { class: "btn", href: "/tables" }, "Full tables");
   const says = h("div", { class: "says" }), dock = h("section", { class: "dock cut", "aria-label": "Season controls" }, says, h("div", { class: "tools" }, h("div", { class: "grp" }, play, h("label", { class: "week" }, when, slider)), asks, full));
+  // the example seasons shown here are made of the matches that can be watched, not of the engine's own journeys
+  const notes = season.season.limits.filter((l) => !/^A journey is|^Play-off dates in the journeys/.test(l));
   const tail = h("section", { class: "after" },
     h("div", { class: "wrap" },
       h("h2", null, "More to see"),
@@ -67,7 +69,7 @@ export async function seasonView(s: Shared): Promise<View> {
         h("a", { href: "/awards" }, h("strong", null, "The awards"), h("span", null, "Top scorer, most assists and player of the season"))),
       h("h2", { class: "next" }, "How far to trust it"),
       h("ul", { class: "mind" }, minds().map((l) => h("li", null, l))),
-      h("details", { class: "how" }, h("summary", null, `Read all ${season.season.limits.length} technical notes`), h("ul", { class: "limits" }, season.season.limits.map((l) => h("li", null, l)))),
+      h("details", { class: "how" }, h("summary", null, `Read all ${notes.length} technical notes`), h("ul", { class: "limits" }, notes.map((l) => h("li", null, l)))),
       h("p", { class: "fine" }, `Model ${season.season.model}, ${sims} simulated seasons, results up to ${new Date(season.season.data_through).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. `, there() ? [h("a", { href: "/record" }, "Track record"), ", "] : null, h("a", { href: "/credits" }, "sources and credits"), ".")));
 
   /** The few things a reader has to know, in plain words. Every figure is read from the forecast; a note that is not in it is not said. */

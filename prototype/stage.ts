@@ -1,11 +1,9 @@
 /**
  * Stages matches before anybody opens them, into the store the server and the export read (.cache/staged/<version>/).
  *   bun run stage                       what a visitor meets first comes first, each part by date: the first drawing of every match
- *                                       still to play, the season "Match by match" opens, the second and third drawing, and then
- *                                       the other seasons, until it is stopped
+ *                                       still to play, then the second and the third. The example seasons are made of these
  *   bun run stage --limit 10            the same for the next ten matches
  *   bun run stage --workers 4 --sample 1     only the second drawing
- *   bun run stage --season 0 --limit 21      only the first season, its next 21 matches
  *   bun run stage --live                the live forecast instead of the published one
  *   bun run stage --pool                nothing is staged: what the published forecast has ready is put among the matches live
  *                                       mode keeps (carry.ts). Once per base, and whenever more of the base has been staged
@@ -22,11 +20,10 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { base, here, jobOf, keep, live } from "./forecast.ts";
 import { DRAWINGS } from "./src/lib/where.ts";
-import { FIRST } from "./src/season/run.ts";
 import { battery, createStaging, held, RUN, version } from "./staging.ts";
 
 const flag = (name: string, fallback: number) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : Math.max(0, Number(process.argv[i + 1]) || 0); }; // -1 stands for "not said"
-const limit = flag("limit", 0) || Infinity, workers = Math.min(8, flag("workers", 3) || 1), one = flag("sample", -1), only = flag("season", -1), given = (name: string) => process.argv.includes(`--${name}`), cache = join(here, ".cache"), code = version(), start = Date.now(), staging = createStaging(cache, workers);
+const limit = flag("limit", 0) || Infinity, workers = Math.min(8, flag("workers", 3) || 1), one = flag("sample", -1), given = (name: string) => process.argv.includes(`--${name}`), cache = join(here, ".cache"), code = version(), start = Date.now(), staging = createStaging(cache, workers);
 if (held(cache)) { console.error("Storing is on hold. Remove .cache/staged/hold to go on."); process.exit(1); }
 const B = await base(), M = given("live") ? await live(B) : B; if (!M) { console.error("There is no live forecast now."); process.exit(1); }
 const { dir, F, played } = M;
@@ -35,8 +32,8 @@ if (given("pool")) {
   console.log(`${put} matches put among those live mode keeps, ${had} were there, ${none} are not played out yet`); process.exit();
 }
 const next = (await F.fixtures()).filter((f) => f.status === "scheduled" && f.forecast).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || a.id.localeCompare(b.id)).slice(0, limit);
-const drawing = (sample: number) => ({ sample, season: null as number | null }), inSeason = (season: number) => ({ sample: 0, season: season as number | null }), upTo = (from: number, to: number) => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
-const turns = one >= 0 ? [drawing(one)] : only >= 0 ? [inSeason(only)] : [drawing(0), inSeason(FIRST), ...upTo(1, DRAWINGS).map(drawing), ...upTo(0, (await M.season(0))?.of ?? 0).filter((n) => n !== FIRST).map(inSeason)];
+// the example seasons are made of these drawings (standin.ts), so there is nothing to stage for them
+const turns = (one >= 0 ? [one] : Array.from({ length: DRAWINGS }, (_, k) => k)).map((sample) => ({ sample, season: null as number | null }));
 const list = turns.flatMap((t) => next.map((f) => ({ f, ...t }))), called = (t: { sample: number; season: number | null }) => (t.season == null ? `drawing ${t.sample}` : `season ${t.season + 1}`);
 console.log(`${list.length} matches (${next.length} fixtures, ${turns.map(called).join(", ")}), forecast ${dir}, version ${code}, ${workers} workers`);
 mkdirSync(join(cache, "staged"), { recursive: true }); writeFileSync(RUN(cache), String(process.pid)); process.on("exit", () => rmSync(RUN(cache), { force: true }));

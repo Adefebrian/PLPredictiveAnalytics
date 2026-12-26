@@ -15,7 +15,7 @@ export type Season = { season: SeasonForecast; clubs: ClubInfo[]; bracket: Brack
 export type FixtureLite = { id: string; competition: Competition; matchweek: number; kickoff_utc: string; home: string; away: string; p: [number, number, number] | null; likeliest: { home: number; away: number; p: number } | null; sampled: boolean; /** The real score, once it has been played. */ score?: [number, number] };
 export type { Walk, WalkMatch, Goal, Leader } from "../../walk.ts";
 /** Everything about one fixture that does not depend on which drawing of it is shown. */
-export type NightData = { screen: Omit<Screen, keyof Drawing> | null; fixture: { id: string; home: string; away: string; kickoff_utc: string; score: { home: number; away: number } | null } };
+export type NightData = { /** The drawings of it that can be watched at once. */ ready: number[]; screen: Omit<Screen, keyof Drawing> | null; fixture: { id: string; home: string; away: string; kickoff_utc: string; score: { home: number; away: number } | null } };
 export type ClubFixture = { id: string; matchweek: number; kickoff_utc: string; home: string; away: string; status: "played" | "scheduled"; score?: { home: number; away: number }; p: [number, number, number] | null; leverage: { club: string; event: string; swing: number }[] | null; sampled: boolean };
 export type ClubData = { club: ClubForecast; squad: Squad | null; players: ClubPlayer[]; photos: Photo[]; fixtures: ClubFixture[]; /** The club's next match, and what each man is expected to do in it. */ next: { id: string; against: string; side: "home" | "away"; kickoff_utc: string; men: (ReportPlayer & { tries: Tries | null })[] } | null };
 /** `rated`: his average over the matches left. `best`: his chance of being player of the season, Premier League only. */
@@ -41,14 +41,19 @@ export const loadSeason = async () => {
 export const loadFixtures = () => get<FixtureLite[]>("/api/fixtures");
 /** The whole season, played matches included. */
 export const loadCalendar = () => get<FixtureLite[]>("/api/fixtures?all");
-export const loadWalk = (n: number) => get<Walk>(`/api/walk/${n}`);
+/** An address may name an example season that is no longer there: how many there are depends on how many matches can be watched. Then it is the first one. */
+export const loadWalk = async (n: number): Promise<Walk> => { if (!n) return get<Walk>("/api/walk/0"); const first = await get<Walk>("/api/walk/0"); return n < first.of ? get<Walk>(`/api/walk/${n}`) : first; };
 /** A match that has been played has no screen, only its score, and the published site keeps no file for it. */
 export const loadNight = async (id: string): Promise<NightData | null> => {
   if (!FILES) return get<NightData>(`/api/night/${id}`); const f = (await loadCalendar()).find((x) => x.id === id); if (!f) return null;
-  return f.p ? get<NightData>(`/api/night/${id}`) : { screen: null, fixture: { id, home: f.home, away: f.away, kickoff_utc: f.kickoff_utc, score: f.score ? { home: f.score[0], away: f.score[1] } : null } };
+  return f.p ? get<NightData>(`/api/night/${id}`) : { ready: [], screen: null, fixture: { id, home: f.home, away: f.away, kickoff_utc: f.kickoff_utc, score: f.score ? { home: f.score[0], away: f.score[1] } : null } };
 };
 const drawingOf = (id: string, sample: number) => `/api/night/${id}/${sample}`;
-export const loadDrawing = (id: string, sample: number, season: number | null, club: string | null = null) => get<Drawing | null>(`${drawingOf(id, sample)}${season == null ? "" : `?season=${season}${club ? `&club=${club}` : ""}`}`);
+export const loadDrawing = async (id: string, sample: number, season: number | null, club: string | null = null): Promise<Drawing | null> => {
+  // published, a match of an example season is one of its drawings and has no file of its own
+  const W = FILES && season != null ? await loadWalk(season) : null, d = W?.matches.find((m) => m.id === id)?.d; if (W && d != null) { const x = await get<Drawing | null>(drawingOf(id, d)); return x && { ...x, season: { n: W.season, of: W.of } }; }
+  return get<Drawing | null>(`${drawingOf(id, sample)}${season == null ? "" : `?season=${season}${club ? `&club=${club}` : ""}`}`);
+};
 /** How far the server is with it. Asked anew each time. */
 export const loadProgress = async (id: string, sample: number, season: number | null, /** Start on it behind whatever somebody is waiting for. */ prepare = false) => (await (await ask(`${drawingOf(id, sample)}/progress?${season == null ? "" : `season=${season}`}${prepare ? "&prepare" : ""}`)).json()) as Progress;
 export const loadCredits = () => get<Credits>("/api/credits");

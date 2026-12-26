@@ -16,7 +16,7 @@ const at = process.env.URL ?? "http://localhost:3417", shots = process.env.SHOTS
   get = async (p: string) => (await fetch(at + (now ? `/live/${now.stamp}/${plain(p, true).replace(/^live\//, "")}` : files ? `${files}/${plain(p)}` : live && !base ? `${p}?forecast=live` : p))).json(); // the published site answers from files
 type Listed = { id: string; competition: string; home: string; kickoff_utc: string; p: unknown };
 const fixtures = ((await get("/api/fixtures")) as Listed[]).filter((f) => f.p).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc)), first = (league: string) => fixtures.find((f) => f.competition === league)!;
-const ids = process.argv[3]?.split(","), games = ids ? ids.map((id) => fixtures.find((f) => f.id === id)!) : [first("Premier League"), first("Championship")], walk = (await get("/api/walk/2")) as { matches: { id: string; c: number; h: string }[] };
+const ids = process.argv[3]?.split(","), games = ids ? ids.map((id) => fixtures.find((f) => f.id === id)!) : [first("Premier League"), first("Championship")], many = ((await get("/api/walk/0")) as { of: number }).of, /** The last example season there is. */ N = Math.min(2, many - 1), walk = (await get(`/api/walk/${N}`)) as { matches: { id: string; c: number; h: string }[] };
 
 /** What is done on a page once it stands. It answers with what is wrong. */
 type Use = (p: Page) => Promise<string[]>;
@@ -101,8 +101,8 @@ const followed: Use = async (p) => {
 const pages: [string, string, Use?][] = [];
 for (const g of games) { const league = g.competition === "Championship" ? "Ch" : "PL"; pages.push([`${league} 3D`, `/match/${g.id}`, panel], [`${league} 2D`, `/match/${g.id}?view=2d`, panel], [`${league} analysis`, `/match/${g.id}?view=report`, analysis(g.id)], [`${league} bodycam`, `/match/${g.id}`, bodycam]); }
 if (!ids) {
-  for (const [league, c] of [["PL", 0], ["Ch", 1]] as const) { const m = walk.matches.find((x) => x.c === c)!, q = `?season=2&club=${m.h}`; pages.push([`${league} in a season`, `/match/${m.id}${q}`, panel], [`${league} its analysis`, `/match/${m.id}${q}&view=report`, analysis(`${m.id} in a season`)], [`${league} club`, `/club/${m.h}`, players], [`${league} walk of a club`, `/season/walk${q}`, onOneClub(c ? "Promoted" : "Top four")]); }
-  pages.push(["start", "/", start], ["walk", "/season/walk?season=2", steps], ["end", "/season/end", same], ["end of an example", "/season/end?season=2", down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["one club", "/tables", followed], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
+  for (const [league, c] of [["PL", 0], ["Ch", 1]] as const) { const m = walk.matches.find((x) => x.c === c)!, q = `?season=${N}&club=${m.h}`; pages.push([`${league} in a season`, `/match/${m.id}${q}`, panel], [`${league} its analysis`, `/match/${m.id}${q}&view=report`, analysis(`${m.id} in a season`)], [`${league} club`, `/club/${m.h}`, players], [`${league} walk of a club`, `/season/walk${q}`, onOneClub(c ? "Promoted" : "Top four")]); }
+  pages.push(["start", "/", start], ["walk", `/season/walk?season=${N}`, steps], ["end", "/season/end", same], ["end of an example", `/season/end?season=${N}`, down], ["awards", "/awards", tabs], ["play-offs", "/play-offs"], ["tables", "/tables", tables], ["one club", "/tables", followed], ["fixtures", "/fixtures", list], ["old address", "/match", list], ["credits", "/credits", down]);
 }
 
 const only = process.env.ONLY; if (only) pages.splice(0, pages.length, ...pages.filter(([n]) => (only.startsWith("!") ? !only.slice(1).split("|").some((x) => n.includes(x)) : n.includes(only))));

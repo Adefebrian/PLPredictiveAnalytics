@@ -78,6 +78,7 @@ const { stage, progress, stored } = createStaging(CACHE);
 const spare = async () => !held(CACHE) && ((await battery()) ?? 100) > 25;
 /** The same, with how the players get where they have to be. */
 async function drawing(M: Model, id: string, sample: number, inSeason: number | null, ahead = false, /** Only what is stored: the reader's browser works out the rest. */ only = false): Promise<Drawing | null> {
+  const at = inSeason == null ? null : await M.source(id, inSeason); if (at) { const d = await drawing(M, id, at.sample, null, ahead, only); return d && { ...d, season: at.season }; }
   const had = inSeason == null ? await M.kept(id, sample) : null; if (had) return had.drawing;
   if (ahead && !(await spare())) return null; const P = await M.played(id, sample, inSeason); if (!P) return null; const { f: _f, R: _R, ...rest } = P;
   return { ...rest, patience: (await (only ? stored(jobOf(P)) : stage(jobOf(P), ahead)))?.patience ?? null, sample };
@@ -87,7 +88,7 @@ const bests = new WeakMap<MatchReport[], Map<string, (Best & { photo: Photo | nu
 app.get("/api/best/:n/:a/:b", async (c) => {
   const { F, season, played } = c.var.M, [W, reports, maps, scale, photos] = await Promise.all([season(Math.max(0, Number(c.req.param("n")) || 0)), F.reports(), F.maps(), F.scale(), F.photos()]); if (!W) return data(c, null);
   const known = bests.get(reports) ?? new Map<string, (Best & { photo: Photo | null }) | null>(); bests.set(reports, known); const a = Math.max(0, Number(c.req.param("a")) || 0), b = Math.min(W.matches.length, a + 60, Math.max(a, Number(c.req.param("b")) || 0)), out: unknown[] = [];
-  for (let i = a; i < b; i++) { const id = W.matches[i]!.id, key = `${W.season}:${id}`; if (!known.has(key)) { const P = await played(id, 0, W.season), m = P && manOfTheMatch(P.f, P.R, P.tl, { maps, scale }); known.set(key, m ? { ...m, photo: photos.find((p) => p.player === m.player && p.club === P!.f[m.side ? "away" : "home"]) ?? null } : null); await Bun.sleep(0); } out.push(known.get(key)); }
+  for (let i = a; i < b; i++) { const { id, d } = W.matches[i]!, key = `${W.season}:${id}:${d ?? ""}`; if (!known.has(key)) { const P = await played(id, 0, W.season), m = P && manOfTheMatch(P.f, P.R, P.tl, { maps, scale }); known.set(key, m ? { ...m, photo: photos.find((p) => p.player === m.player && p.club === P!.f[m.side ? "away" : "home"]) ?? null } : null); await Bun.sleep(0); } out.push(known.get(key)); }
   return data(c, out);
 });
 app.get("/api/night/:id", async (c) => {
@@ -95,11 +96,11 @@ app.get("/api/night/:id", async (c) => {
   const [fixtures, reports, season, clubs, squads, heatmaps, photos, kits, looks, physique, maps, scale, placement, shotsOf, availability, takeons] = await Promise.all([F.fixtures(), F.reports(), F.season(), F.clubs(), F.squads(), F.heatmaps(), F.photos(), F.kits(), F.looks(), F.physique(), F.maps(), F.scale(), F.placement(), F.shotsOf(), F.availability(), F.takeons()]);
   const fixture = fixtures.find((f) => f.id === id), report = reports.find((r) => r.fixture_id === id);
   if (!fixture) return data(c, null);
-  return data(c, { fixture: { id, home: fixture.home, away: fixture.away, kickoff_utc: fixture.kickoff_utc, score: fixture.score ?? null }, screen: fixture.forecast && report ? matchScreen(fixture, report, { season, clubs, squads, heatmaps, photos, kits, looks, physique, maps, scale, fixtures, placement, shotsOf, availability, takeons }) : null });
+  return data(c, { ready: ((await c.var.M.ready()).get(id) ?? []).map((r) => r.sample), fixture: { id, home: fixture.home, away: fixture.away, kickoff_utc: fixture.kickoff_utc, score: fixture.score ?? null }, screen: fixture.forecast && report ? matchScreen(fixture, report, { season, clubs, squads, heatmaps, photos, kits, looks, physique, maps, scale, fixtures, placement, shotsOf, availability, takeons }) : null });
 });
 /** Which drawing a page asks for: the fixture, which drawing of it, and the season it belongs to when it belongs to one. */
 const wanted = (c: Ask) => { const q = c.req.query("season"); return [c.req.param("id")!, Math.min(999, Math.max(0, Number(c.req.param("sample")) || 0)), q == null ? null : Math.max(0, Number(q) || 0)] as const; };
-app.get("/api/night/:id/:sample/progress", async (c) => { const P = await c.var.M.played(...wanted(c)), job = P && jobOf(P); if (job && c.req.query("prepare") != null && (await spare())) void stage(job, true); return data(c, job && progress(job)); });
+app.get("/api/night/:id/:sample/progress", async (c) => { const M = c.var.M, [id, n, inSeason] = wanted(c), at = inSeason == null ? null : await M.source(id, inSeason), sample = at ? at.sample : n; if ((at || inSeason == null) && (await M.kept(id, sample))) return data(c, null); const P = await M.played(id, sample, at ? null : inSeason), job = P && jobOf(P); if (job && c.req.query("prepare") != null && (await spare())) void stage(job, true); return data(c, job && progress(job)); });
 app.get("/api/night/:id/:sample", async (c) => {
   const M = c.var.M, [id, sample, inSeason] = wanted(c), d = await drawing(M, id, sample, inSeason, false, c.req.query("stored") != null);
   if (c.req.query("alone") != null) return data(c, d); // a check that opens many matches wants nothing but these

@@ -6,7 +6,6 @@
 import type { live } from "../forecast.ts";
 import { app } from "../app.ts";
 import type { base } from "../forecast.ts";
-import { FIRST } from "../src/season/run.ts";
 import { DRAWINGS, plain } from "../src/lib/where.ts";
 
 export type Put = (name: string, body: Uint8Array) => Promise<unknown>;
@@ -26,7 +25,7 @@ export async function answers(of: NonNullable<Awaited<ReturnType<typeof live>>> 
   const answer = async (url: string, body?: Uint8Array) => { const b = body ?? (await ask(asked(url))); await put(plain(url, isLive), b); return b; };
   for (const u of ["season", "fixtures", "fixtures?all", "awards", "credits", "photos"]) await answer(`/api/${u}`);
   for (const c of await of.F.clubs()) await answer(`/api/club/${c.slug}`);
-  const list = (await read<Listed[]>(asked("/api/fixtures"))).filter((f) => f.p), walks = (await of.season(0))?.of ?? 0, staged = new Map<string, number>();
+  const list = (await read<Listed[]>(asked("/api/fixtures"))).filter((f) => f.p), walks = (await of.season(0))?.of ?? 0, ready = await of.ready(), staged = new Map<string, number>(); let watched = 0, alone = 0;
   const had = async (url: string, kind: string) => { const b = await ask(asked(`${url}${url.includes("?") ? "&" : "?"}alone&stored`)); if (!/"patience":null/.test(text(b))) staged.set(kind, (staged.get(kind) ?? 0) + 1); await answer(url, b); };
   for (let n = 0; n < walks; n++) {
     const W = JSON.parse(text(await answer(`/api/walk/${n}`))) as { matches: unknown[] }, best: unknown[] = []; for (let a = 0; a < W.matches.length; a += 60) best.push(...(await read<unknown[]>(asked(`/api/best/${n}/${a}/${a + 60}`))));
@@ -34,8 +33,10 @@ export async function answers(of: NonNullable<Awaited<ReturnType<typeof live>>> 
   }
   await crew(hands)(list.map((f) => asked(`/api/night/${f.id}`)), (b, i) => answer(`/api/night/${list[i]!.id}`, b)); console.log(`${isLive ? "live" : "base"}: ${list.length} analyses, ${Math.round((Date.now() - start) / 1000)} s`);
   for (const f of list) {
-    for (let k = 0; k < DRAWINGS; k++) await had(`/api/night/${f.id}/${k}`, `drawing ${k}`); for (let n = 0; n < walks; n++) await had(`/api/night/${f.id}/0?season=${n}`, n === FIRST ? "first season" : "seasons");
+    const can = ready.get(f.id) ?? []; if (can.length) watched++; for (const k of can.length ? can.map((r) => r.sample) : [0]) await had(`/api/night/${f.id}/${k}`, `drawing ${k}`);
+    // a match of an example season is one of these drawings; only one that is not gets a file of its own
+    for (let n = 0; n < walks; n++) if ((await of.season(n))!.matches.find((m) => m.id === f.id)?.d == null) { alone++; await had(`/api/night/${f.id}/0?season=${n}`, "seasons"); }
   }
   if (isLive) { await answer("/api/live"); await answer("/api/live/record"); }
-  return { open: list, told: `${isLive ? "Live" : "Base"}: ${list.length} matches to play. Staged beforehand: ${Array.from({ length: DRAWINGS }, (_, k) => `${staged.get(`drawing ${k}`) ?? 0} of ${list.length} in drawing ${k}`).join(", ")}, ${staged.get("first season") ?? 0} of ${list.length} in the season that opens first, ${staged.get("seasons") ?? 0} of ${list.length * Math.max(0, walks - 1)} in the other ${walks - 1}. The rest is made in the reader's browser.` };
+  return { open: list, told: `${isLive ? "Live" : "Base"}: ${list.length} matches to play, ${watched} of them ready to watch (${Array.from({ length: DRAWINGS }, (_, k) => `${staged.get(`drawing ${k}`) ?? 0} in drawing ${k}`).join(", ")}). ${walks} example ${walks === 1 ? "season" : "seasons"}, ${alone ? `${alone} matches in them have to be worked out in the reader's browser, ${staged.get("seasons") ?? 0} do not` : "every match in them ready to watch"}.` };
 }

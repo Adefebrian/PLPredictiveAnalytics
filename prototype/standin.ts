@@ -6,6 +6,10 @@
  * seasons from the table of that day, starting from the forecast's own chances today. The engine knows more (form, strength that
  * drifts, unlikely events weighed properly), so nothing here is a forecast, and the
  * interface says that these seasons are stand-ins.
+ *
+ * Matches that have been played out on the pitch are drawn from the same score grids, one by one. So a season is put
+ * together from those: whatever happens in it can be watched at once, in 3D and on the 2D board, and is the very match its
+ * own page shows. Only a match nobody has played out yet still gets a score of its own here.
  */
 import type { BracketTie, FixtureForecast, Journey, JourneyClub, SeasonForecast } from "../contracts/forecast.ts";
 
@@ -15,9 +19,18 @@ export const rng = (seed: number) => { let s = seed >>> 0; return () => { s = (s
 export const toPlay = (fixtures: FixtureForecast[]) => fixtures.filter((f) => f.status === "scheduled" && f.forecast).sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || a.id.localeCompare(b.id));
 export const dateOf = (f: { kickoff_utc: string }) => f.kickoff_utc.slice(0, 10);
 
+/** A match that can be watched at once: which drawing of it, its score and its goals. */
+export type Ready = { sample: number; home: number; away: number; goals: { t: number; side: 0 | 1; player: string; assist?: string }[] };
+export type Settled = Journey["results"][number] & { /** The drawing this result is taken from. */ drawing?: number };
+const pickOf = (s: string) => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return (x ^ (x >>> 15)) >>> 0; };
+/** Which of the matches ready to watch season j takes. The first seasons, as many as there are drawings, share no match at all; the later ones mix them anew. */
+export const taken = (have: Ready[], id: string, j: number, sets: number): Ready | undefined => have[(j < sets ? j : pickOf(`${id}:${j}`)) % (have.length || 1)];
+/** How many drawings most matches have ready. */
+export const setsOf = (have: Ready[][]) => have.map((h) => h.length).sort((a, b) => a - b)[have.length >> 1] ?? 0;
+
 type Tie = { example: BracketTie["example"]; high: number; low: number; winner: number };
 
-export async function standIn(season: SeasonForecast, fixtures: FixtureForecast[]): Promise<Journey[]> {
+export async function standIn(season: SeasonForecast, fixtures: FixtureForecast[], ready?: Map<string, Ready[]>): Promise<Journey[]> {
   const clubs = [...season.clubs].sort((a, b) => (a.competition === b.competition ? a.now.position - b.now.position : a.competition === "Premier League" ? -1 : 1)), C = clubs.length, P = clubs.filter((c) => c.competition === "Premier League").length;
   const at = new Map(clubs.map((c, i) => [c.slug, i])), left = toPlay(fixtures), n = left.length, home = left.map((f) => at.get(f.home)!), away = left.map((f) => at.get(f.away)!);
   const dates = [...new Set(left.map(dateOf))], D = dates.length, end = dates.map((d) => left.findLastIndex((f) => dateOf(f) === d) + 1), from = (d: number) => (d ? end[d - 1]! : 0), r = rng(SEED);
@@ -27,17 +40,22 @@ export async function standIn(season: SeasonForecast, fixtures: FixtureForecast[
   left.forEach((f, k) => { const grid = f.forecast!.grid, w = grid[0]!.length, cdf: number[] = []; let sum = 0; for (const row of grid) for (const p of row) cdf.push((sum += p)); for (let s = 0; s < SIMS; s++) { const u = r() * sum; let c = 0; while (c < cdf.length - 1 && cdf[c]! < u) c++; score[s * n + k] = ((c / w) | 0) * 16 + (c % w); } });
 
   const pts = new Int16Array(SIMS * C), dif = new Int16Array(SIMS * C), gf = new Int16Array(SIMS * C);
-  const play = (s: number, k: number, P1: Int16Array, D1: Int16Array, G1: Int16Array, base: number) => { const v = score[s * n + k]!, h = v >> 4, a = v & 15, i = base + home[k]!, j = base + away[k]!; P1[i] = P1[i]! + (h > a ? 3 : h === a ? 1 : 0); P1[j] = P1[j]! + (a > h ? 3 : h === a ? 1 : 0); D1[i] = D1[i]! + h - a; D1[j] = D1[j]! + a - h; G1[i] = G1[i]! + h; G1[j] = G1[j]! + a; };
+  const add = (v: number, k: number, P1: Int16Array, D1: Int16Array, G1: Int16Array, base: number) => { const h = v >> 4, a = v & 15, i = base + home[k]!, j = base + away[k]!; P1[i] = P1[i]! + (h > a ? 3 : h === a ? 1 : 0); P1[j] = P1[j]! + (a > h ? 3 : h === a ? 1 : 0); D1[i] = D1[i]! + h - a; D1[j] = D1[j]! + a - h; G1[i] = G1[i]! + h; G1[j] = G1[j]! + a; }, play = (s: number, k: number, P1: Int16Array, D1: Int16Array, G1: Int16Array, base: number) => add(score[s * n + k]!, k, P1, D1, G1, base);
 
   // how ordinary a season is: how far its final points sit from the average, club by club
   const whole = new Int16Array(SIMS * C), junk = new Int16Array(SIMS * C); for (let s = 0; s < SIMS; s++) for (let k = 0; k < n; k++) play(s, k, whole, junk, junk, s * C);
   const mean = clubs.map((_, c) => { let m = 0; for (let s = 0; s < SIMS; s++) m += whole[s * C + c]!; return m / SIMS; }), far = Float64Array.from({ length: SIMS }, (_, s) => { let d = 0; for (let c = 0; c < C; c++) d += (whole[s * C + c]! - mean[c]!) ** 2; return d; });
-  let best = 0; far.forEach((v, s) => { if (v < far[best]!) best = s; }); const chosen = [best, ...Array.from({ length: SIMS }, (_, s) => s).filter((s) => s !== best).slice(0, SEASONS - 1)];
+  let best = 0; far.forEach((v, s) => { if (v < far[best]!) best = s; }); const have = left.map((f) => ready?.get(f.id) ?? []), sets = setsOf(have);
+  // with one drawing of each match there is one season to be made of them; the first season is always the most ordinary
+  const chosen = [best, ...Array.from({ length: SIMS }, (_, s) => s).filter((s) => s !== best).slice(0, (sets === 1 ? 1 : SEASONS) - 1)].map((s, j) => {
+    const res = left.map((f, k): Settled & { v: number } => { const t = sets ? taken(have[k]!, f.id, j, sets) : undefined, v = t ? t.home * 16 + t.away : score[s * n + k]!; return { fixture_id: f.id, home: v >> 4, away: v & 15, ...(t ? { drawing: t.sample } : {}), v }; });
+    const p = new Int16Array(C), rest = new Int16Array(C); res.forEach((x, k) => add(x.v, k, p, rest, rest, 0)); let d = 0; for (let c = 0; c < C; c++) d += (p[c]! - mean[c]!) ** 2; return { s, res, far: d };
+  }).sort((a, b) => a.far - b.far);
 
   // the table of each chosen season after each day
   const J = chosen.length, now = (f: (c: (typeof clubs)[number]) => number) => { const a = new Int16Array(J * (D + 1) * C); for (let j = 0; j < J; j++) clubs.forEach((c, i) => { a[(j * (D + 1)) * C + i] = f(c); }); return a; };
   const tp = now((c) => c.now.points), td = now((c) => c.now.goals_for - c.now.goals_against), tg = now((c) => c.now.goals_for), base = (j: number, d: number) => (j * (D + 1) + d) * C;
-  for (let j = 0; j < J; j++) for (let d = 1; d <= D; d++) { const a = base(j, d - 1), b = base(j, d); for (let c = 0; c < C; c++) { tp[b + c] = tp[a + c]!; td[b + c] = td[a + c]!; tg[b + c] = tg[a + c]!; } for (let k = from(d - 1); k < end[d - 1]!; k++) play(chosen[j]!, k, tp, td, tg, b); }
+  for (let j = 0; j < J; j++) for (let d = 1; d <= D; d++) { const a = base(j, d - 1), b = base(j, d); for (let c = 0; c < C; c++) { tp[b + c] = tp[a + c]!; td[b + c] = td[a + c]!; tg[b + c] = tg[a + c]!; } for (let k = from(d - 1); k < end[d - 1]!; k++) add(chosen[j]!.res[k]!.v, k, tp, td, tg, b); }
   const games = Array.from({ length: D + 1 }, (_, d) => { const g = new Array<number>(C).fill(0); for (let k = d ? end[d - 1]! : 0; k < n; k++) { g[home[k]!]!++; g[away[k]!]!++; } return g; });
 
   /* play-offs: goals at the rate the forecast's own expected goals follow from attack and defence */
@@ -87,7 +105,7 @@ export async function standIn(season: SeasonForecast, fixtures: FixtureForecast[
   const logit = (p: number) => Math.log(p / (1 - p)), back = (x: number) => 1 / (1 + Math.exp(-x)), said = new Map(clubs.map((c) => [c.slug, { title: c.events.title, relegation: c.events.relegation, top4: c.events.top4, promotion: c.events.promotion }]));
   for (const list of days) { const first = structuredClone(list[0]!.clubs); for (const d of list) for (const [slug, v] of Object.entries(d.clubs)) for (const e of ["title", "relegation", "top4", "promotion"] as const) { const p = v[e], a = first[slug]![e], f = said.get(slug)![e]; if (p == null || a == null || !f) continue; if (d.day === 0) v[e] = f.possible ? f.p || f.hi / 3 : 0; else if (p > 0 && p < 1 && a > 0 && a < 1 && f.p > 0 && f.p < 1) v[e] = back(logit(p) + (logit(f.p) - logit(a)) * (1 - d.day / D)); } }
 
-  return chosen.map((s, j) => {
+  return chosen.map(({ s, res, far: own }, j) => {
     const q = rng(SEED + 7 * j + 1), o = order(base(j, D)), name = (i: number) => clubs[i]!.slug, draw = (l: number) => { const v = pois(l); let u = q(), k = 0; while (k < 10 && (u -= v[k]!) > 0) k++; return k; };
     const tie = (high: number, lower: number, legs: 1 | 2, neutral = false): Tie => {
       const leg = (i: number, k: number) => ({ home: name(i), away: name(k), score: { home: draw(rate(i, k, neutral ? N : H)), away: draw(rate(k, i, neutral ? N : A)) } }), L = legs === 2 ? [leg(lower, high), leg(high, lower)] : [leg(high, lower)], last = L.at(-1)!;
@@ -96,9 +114,9 @@ export async function standIn(season: SeasonForecast, fixtures: FixtureForecast[
       const winner = g > 0 ? high : lower; return { high, low: lower, winner, example: { home: name(high), away: name(lower), legs: L, decided_by: how, winner: name(winner) } };
     };
     const L = o.slice(P), place = (i: number) => L.indexOf(i), e1 = tie(L[4]!, L[7]!, 1), e2 = tie(L[5]!, L[6]!, 1), [good, bad] = place(e1.winner) < place(e2.winner) ? [e1.winner, e2.winner] : [e2.winner, e1.winner], s3 = tie(L[2]!, bad, 2), s4 = tie(L[3]!, good, 2), f = place(s3.winner) < place(s4.winner) ? tie(s3.winner, s4.winner, 1, true) : tie(s4.winner, s3.winner, 1, true);
-    let less = 0; far.forEach((v) => { if (v > far[s]!) less++; });
+    let less = 0; far.forEach((v) => { if (v > own) less++; });
     return {
-      id: j, seed: SEED + s, typical: +(less / SIMS).toFixed(4), results: left.map((x, k) => ({ fixture_id: x.id, home: score[s * n + k]! >> 4, away: score[s * n + k]! & 15 })), days: days[j]!, playoffs: [e1, e2, s3, s4, f].map((t) => t.example),
+      id: j, seed: SEED + s, typical: +(less / SIMS).toFixed(4), results: res.map(({ v: _v, ...x }) => x), days: days[j]!, playoffs: [e1, e2, s3, s4, f].map((t) => t.example),
       outcome: { champion: { "Premier League": name(o[0]!), Championship: name(L[0]!) }, relegated: { "Premier League": o.slice(P - 3, P).map(name), Championship: o.slice(-3).map(name) }, promoted: [name(L[0]!), name(L[1]!), f.example.winner] },
       top_scorers: [], top_assists: [], // counted from the goals once they have names (walk.ts)
     };
