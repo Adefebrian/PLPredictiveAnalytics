@@ -38,7 +38,9 @@ const drop = async (bucket: string, key: string) => { if (LOCAL) await rm(join(L
 const NOTES = /Ignoring unknown extended header keyword/;
 const tar = async (...a: string[]) => { const r = await run(["tar", ...a], ROOT, { COPYFILE_DISABLE: "1" }); if (r.code !== 0) stop(`tar: ${r.text.split("\n").filter((l) => !NOTES.test(l)).join("\n").slice(0, 1500)}`); };
 const pack = (file: string, paths: string[]) => tar("--no-xattrs", "--exclude=.DS_Store", "--use-compress-program", "zstd -9 -T0", "-cf", file, ...paths);
-const unpack = (file: string, to = ROOT) => tar("--use-compress-program", "zstd -d", "-xf", file, "-C", to);
+/** The published forecast is read-only, its folders too. GNU tar closes a folder as soon as the next one comes and then cannot put the rest in; it has to wait until the end. The Mac's tar does so by itself. */
+const GNU = process.platform === "linux" ? ["--delay-directory-restore", "--exclude=._*", "--warning=no-unknown-keyword"] : [];
+const unpack = (file: string, to = ROOT) => tar(...GNU, "--use-compress-program", "zstd -d", "-xf", file, "-C", to);
 
 /* ---------- what there is to do ---------- */
 type Calendar = { base: string; matches: [id: string, kickoff_utc: string][] };
