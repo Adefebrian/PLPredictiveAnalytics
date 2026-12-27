@@ -22,7 +22,8 @@ export const dateOf = (f: { kickoff_utc: string }) => f.kickoff_utc.slice(0, 10)
 /** A match that can be watched at once: which drawing of it, its score and its goals. */
 export type Ready = { sample: number; home: number; away: number; goals: { t: number; side: 0 | 1; player: string; assist?: string }[] };
 export type Settled = Journey["results"][number] & { /** The drawing this result is taken from. */ drawing?: number };
-const pickOf = (s: string) => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return (x ^ (x >>> 15)) >>> 0; };
+/** An even number for a name. The last steps matter: without them names that differ in one digit give numbers that are odd and even in turn, and seasons come out as twins. */
+export const pickOf = (s: string) => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return (x ^ (x >>> 16)) >>> 0; };
 /** Which of the matches ready to watch season j takes. The first seasons, as many as there are drawings, share no match at all; the later ones mix them anew. */
 export const taken = (have: Ready[], id: string, j: number, sets: number): Ready | undefined => have[(j < sets ? j : pickOf(`${id}:${j}`)) % (have.length || 1)];
 /** How many drawings most matches have ready. */

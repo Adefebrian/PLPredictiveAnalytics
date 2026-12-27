@@ -53,7 +53,7 @@ export function walker() {
 let made: { key: string; list: Promise<{ journeys: Journey[]; standin: boolean }> } | null = null; const walks = new Map<string, Walk>(); let cast0: PlayerForecast[] | null = null;
 /** `paths`: where journeys.json may be, first one that exists wins. */
 async function journeys(paths: string[], S: Src, cache: string) {
-  let path = "", stamp = `standin ${S.season.model} ${S.season.generated_at} ${S.fixtures.length} ${hash([...S.ready].map(([id, v]) => `${id}:${v.map((r) => `${r.sample}-${r.home}-${r.away}`).join("/")}`).join(" "))}`; if (!S.ready.size) for (const p of paths) { const f = Bun.file(p); if (await f.exists()) { path = p; stamp = `${p} ${f.lastModified}`; break; } }
+  let path = "", stamp = `standin 2 ${S.season.model} ${S.season.generated_at} ${S.fixtures.length} ${hash([...S.ready].map(([id, v]) => `${id}:${v.map((r) => `${r.sample}-${r.home}-${r.away}`).join("/")}`).join(" "))}`; if (!S.ready.size) for (const p of paths) { const f = Bun.file(p); if (await f.exists()) { path = p; stamp = `${p} ${f.lastModified}`; break; } }
   if (made?.key !== stamp) {
     walks.clear(); made = { key: stamp, list: (async () => {
       if (path) return { journeys: (await Bun.file(path).json()) as Journey[], standin: false };

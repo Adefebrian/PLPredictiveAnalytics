@@ -81,8 +81,9 @@ const ready = () => { if (!seen || Date.now() - seen.at > 600e3) { const map = l
 async function look() {
   const map = new Map<string, Ready[]>(), of = (sample: number, tl: Drawing["tl"]): Ready => ({ sample, home: tl.score.home, away: tl.score.away, goals: tl.events.filter((e) => e.type === "goal").map((e) => ({ t: e.t, side: e.side === "home" ? 0 : 1, player: e.player!, ...(e.assist ? { assist: e.assist } : {}) })) });
   for (const f of toPlay(await F.fixtures())) {
-    const list: Ready[] = []; if (held) for (const sample of [...new Set((await held.all(f.id)).map((k) => k.sample))].sort((a, b) => a - b)) { const k = await kept(f.id, sample); if (k) list.push(of(sample, k.drawing.tl)); }
-    if (!held) { const P = await drawn(f.id, 0, null); if (P) list.push(of(0, P.tl)); } if (list.length) map.set(f.id, list);
+    let list: Ready[] = []; const clean = new Set<number>(); if (held) for (const sample of [...new Set((await held.all(f.id)).map((k) => k.sample))].sort((a, b) => a - b)) { const k = await kept(f.id, sample); if (k) { list.push(of(sample, k.drawing.tl)); if (!k.broken.length) clean.add(sample); } }
+    if (!held) { const P = await drawn(f.id, 0, null); if (P) list.push(of(0, P.tl)); } if (clean.size) list = list.filter((r) => clean.has(r.sample)); // one in which somebody still breaks a law is shown only while there is no other
+    if (list.length) map.set(f.id, list);
   }
   return map;
 }
