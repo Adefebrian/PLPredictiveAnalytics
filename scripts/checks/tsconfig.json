@@ -1,1 +1,21 @@
-{"compilerOptions": {"target": "ESNext", "module": "ESNext", "moduleResolution": "bundler", "strict": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true, "noUncheckedIndexedAccess": true, "lib": ["ESNext", "DOM", "DOM.Iterable"], "typeRoots": ["/Users/brianeedsleep/Documents/PLPredictiveAnalytics/prototype/node_modules/@types"], "types": ["bun"], "paths": {"three/webgpu": ["/Users/brianeedsleep/Documents/PLPredictiveAnalytics/prototype/node_modules/@types/three/build/three.webgpu.d.ts"], "three/tsl": ["/Users/brianeedsleep/Documents/PLPredictiveAnalytics/prototype/node_modules/@types/three/build/three.tsl.d.ts"], "three": ["/Users/brianeedsleep/Documents/PLPredictiveAnalytics/prototype/node_modules/@types/three/build/three.module.d.ts"]}}, "include": ["/Users/brianeedsleep/Documents/PLPredictiveAnalytics/docs/design/night/*.ts", "/Users/brianeedsleep/Documents/PLPredictiveAnalytics/assets/footballer/*.ts"]}
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "typeRoots": ["../../prototype/node_modules/@types"],
+    "types": ["bun"],
+    "paths": {
+      "three/webgpu": ["../../prototype/node_modules/@types/three/build/three.webgpu.d.ts"],
+      "three/tsl": ["../../prototype/node_modules/@types/three/build/three.tsl.d.ts"],
+      "three": ["../../prototype/node_modules/@types/three/build/three.module.d.ts"]
+    }
+  },
+  "include": ["../../docs/design/night/*.ts", "../../assets/footballer/*.ts"]
+}

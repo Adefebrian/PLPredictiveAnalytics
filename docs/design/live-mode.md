@@ -1,9 +1,8 @@
 # Live mode: design for the next stage
 
-Status: in work since 2026-12-26, 13:08 WIB. The base is version 3 (`data/forecast/v3`,
-hash list `goal-model-v3.sha256`, ledger `2026-12-26-engine-v3.json`). Decided by default, the
-owner may change it: once a night or after a round, started by hand (no schedule is installed),
-no paid feed.
+Written 2026-12-26. The base is version 3 (`data/forecast/v3`,
+hash list `goal-model-v3.sha256`, ledger `2026-12-26-engine-v3.json`). It started as a run by
+hand after each round and now runs on a schedule in GitHub Actions. No paid feed.
 
 ## Intent
 
@@ -48,7 +47,7 @@ version with a new locked exam.
 
 ## Flow
 
-1. A Bun job, started by hand after a round (`bun scripts/live/run.ts`; no schedule without the owner's yes), fetches new results.
+1. A Bun job, started by hand after a round (`bun scripts/live/run.ts`), fetches new results.
 2. A match counts when it is marked finished and its numbers pass the existing
    checks (`verify-sources.ts`). Anything odd is held back and listed.
 3. The engine scores the forecasts it logged for that match, then updates, then
@@ -70,8 +69,3 @@ version with a new locked exam.
   with base on exact score, 1X2, final points and calibration. These matches were
   seen while building v2, so the replay finds faults; it does not prove anything.
 - Proof comes from matches played after the start date, logged with a hash before kick-off.
-
-## Decisions for the owner
-
-1. Is once a night enough to start with? (Recommended: yes.)
-2. For updates during a match: pay for a licensed feed, or type in scores by hand?

@@ -5,74 +5,745 @@
 @import "../../docs/design/night/analysis.css";
 @import "./site.css";
 
-:root { --bar: 44px; --tabs: 0px; --pad: 12px; --hit: var(--tap); --text: var(--ink); --well: var(--raise); }
-html { color-scheme: dark; }
-#app { position: relative; z-index: 1; } #app > main { outline: 0; }
-.night { position: absolute; inset: 0; z-index: 1; }
-#stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } #stage picture { position: absolute; inset: 0; } .lit #stage picture { display: none; }
-.setting { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid var(--line); padding: 12px 16px; font-weight: 600; font-size: var(--t3); text-align: center; } .setting small { display: block; min-height: 1.45em; font-weight: 500; font-size: 14px; color: var(--dim, #a9b2ba); font-variant-numeric: tabular-nums; }
+:root {
+  --bar: 44px;
+  --tabs: 0px;
+  --pad: 12px;
+  --hit: var(--tap);
+  --text: var(--ink);
+  --well: var(--raise);
+}
+html {
+  color-scheme: dark;
+}
+#app {
+  position: relative;
+  z-index: 1;
+}
+#app > main {
+  outline: 0;
+}
+.night {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#stage .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#stage picture {
+  position: absolute;
+  inset: 0;
+}
+.lit #stage picture {
+  display: none;
+}
+.setting {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: var(--t3);
+  text-align: center;
+}
+.setting small {
+  display: block;
+  min-height: 1.45em;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--dim, #a9b2ba);
+  font-variant-numeric: tabular-nums;
+}
 
-.note > a, .note .made { white-space: nowrap; }
-/* the logo a source asks for, unchanged and with room around it */ .sb { display: inline-flex; align-items: center; padding: 0 12px; min-height: 22px; vertical-align: middle; } .sb img { display: block; width: 92px; height: 14px; } /* a finger gets 44 px, the line keeps its height */ @media (pointer: coarse), (max-width: 1024px) { .sb { position: relative; } .sb::after { content: ""; position: absolute; inset: -11px 0; } }
+.note > a,
+.note .made {
+  white-space: nowrap;
+}
+/* the logo a source asks for, unchanged and with room around it */
+.sb {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  min-height: 22px;
+  vertical-align: middle;
+}
+.sb img {
+  display: block;
+  width: 92px;
+  height: 14px;
+} /* a finger gets 44 px, the line keeps its height */
+@media (pointer: coarse), (max-width: 1024px) {
+  .sb {
+    position: relative;
+  }
+  .sb::after {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
+}
 /* while this browser works out the movement: one line over the analysis, or over the pitch on the 2D board */
-.wait { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; padding: 12px 16px; background: var(--raise); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; } .wait p { margin: 0; min-width: 0; } .wait b { font-weight: 700; } .wait span { color: var(--soft); } .wait .clock { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
-.wait.over { position: sticky; top: 16px; z-index: 3; } .wait button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: var(--ink); color: #0a0b0d; font-weight: 700; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+.wait {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wait p {
+  margin: 0;
+  min-width: 0;
+}
+.wait b {
+  font-weight: 700;
+}
+.wait span {
+  color: var(--soft);
+}
+.wait .clock {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wait.over {
+  position: sticky;
+  top: 16px;
+  z-index: 3;
+}
+.wait button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--ink);
+  color: #0a0b0d;
+  font-weight: 700;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
 /* the pitch has a place of its own here, under that line, so neither covers the other */
-#hud > .mid { grid-area: 2 / 3; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--gap); min-width: 0; min-height: 0; } .mid .wait { margin: 0; position: static; } .mid .wait .rest { display: none; } #plain { display: block; width: 100%; height: 100%; min-height: 0; } [data-mode="analysis"] .mid { display: none; }
-.early .left > .fine { margin: 0; }
-.way .code { display: none; } .split > div { gap: 4px; }
-@media (max-width: 1420px) { .where span { display: none; } } .where strong { color: var(--ink); }
-/* the score on top is of a simulation: it says so where it is read */ .minute { min-width: 76px; align-content: center; line-height: 1.1; } .minute small { font-size: 12px; font-weight: 600; }
+#hud > .mid {
+  grid-area: 2 / 3;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+  min-height: 0;
+}
+.mid .wait {
+  margin: 0;
+  position: static;
+}
+.mid .wait .rest {
+  display: none;
+}
+#plain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+[data-mode="analysis"] .mid {
+  display: none;
+}
+.early .left > .fine {
+  margin: 0;
+}
+.way .code {
+  display: none;
+}
+.split > div {
+  gap: 4px;
+}
+@media (max-width: 1420px) {
+  .where span {
+    display: none;
+  }
+}
+.where strong {
+  color: var(--ink);
+}
+/* the score on top is of a simulation: it says so where it is read */
+.minute {
+  min-width: 76px;
+  align-content: center;
+  line-height: 1.1;
+}
+.minute small {
+  font-size: 12px;
+  font-weight: 600;
+}
 /* beside the score: when and where, and the way on */
-.way { display: flex; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; } @media (min-width: 1241px) { .way { justify-self: end; max-width: calc(100% - 16px); } } /* only as wide as what it holds, so it never touches the score */ .way .where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 6px; }
-.way :is(a, button) { min-height: var(--tap); display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; border: 0; background: var(--line); color: var(--ink); font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%); }
-@media (hover: hover) { .way :is(a, button):hover { background: #394047; } }
-/* a match from a season has two links here, so the ground and then the date make room for them */ .way:has(a) .where span { display: none; } @media (max-width: 1420px) { .way:has(a) .where { display: none; } }
-/* names are never cut */ .leaders li p span { white-space: normal; overflow: visible; line-height: 1.2; }
-.res { display: inline-block; white-space: nowrap; } /* a name of two words takes two lines, so the three chances keep their distance */ .left .split { grid-template-columns: minmax(min-content, 1fr) max-content minmax(min-content, 1fr); gap: 2px 6px; } .left .split b { font-size: 16px; } .left .split span { white-space: normal; line-height: 1.2; } .left .split b.long { font-size: var(--t2); line-height: 1.3; }
-.right .three { grid-template-columns: repeat(3, auto); } .right .three b { white-space: nowrap; font-size: var(--t2); } .right .three > div:nth-child(2) { text-align: center; } .right .three > div:nth-child(3) { text-align: right; }
-@media (min-width: 1340px) { #hud { grid-template-columns: var(--edge) 204px minmax(0, 1fr) 244px var(--edge); } }
+.way {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+@media (min-width: 1241px) {
+  .way {
+    justify-self: end;
+    max-width: calc(100% - 16px);
+  }
+} /* only as wide as what it holds, so it never touches the score */
+.way .where {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 6px;
+}
+.way :is(a, button) {
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+}
+@media (hover: hover) {
+  .way :is(a, button):hover {
+    background: #394047;
+  }
+}
+/* a match from a season has two links here, so the ground and then the date make room for them */
+.way:has(a) .where span {
+  display: none;
+}
+@media (max-width: 1420px) {
+  .way:has(a) .where {
+    display: none;
+  }
+}
+/* names are never cut */
+.leaders li p span {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.2;
+}
+.res {
+  display: inline-block;
+  white-space: nowrap;
+} /* a name of two words takes two lines, so the three chances keep their distance */
+.left .split {
+  grid-template-columns: minmax(min-content, 1fr) max-content minmax(min-content, 1fr);
+  gap: 2px 6px;
+}
+.left .split b {
+  font-size: 16px;
+}
+.left .split span {
+  white-space: normal;
+  line-height: 1.2;
+}
+.left .split b.long {
+  font-size: var(--t2);
+  line-height: 1.3;
+}
+.right .three {
+  grid-template-columns: repeat(3, auto);
+}
+.right .three b {
+  white-space: nowrap;
+  font-size: var(--t2);
+}
+.right .three > div:nth-child(2) {
+  text-align: center;
+}
+.right .three > div:nth-child(3) {
+  text-align: right;
+}
+@media (min-width: 1340px) {
+  #hud {
+    grid-template-columns: var(--edge) 204px minmax(0, 1fr) 244px var(--edge);
+  }
+}
 /* the range steps under its number when both do not fit beside each other */
-.right .course :is(th, td) + :is(th, td) { padding-left: 6px; } .right .course td:last-child { white-space: normal; } .right .course td:last-child :is(b, span) { white-space: nowrap; display: inline-block; }
+.right .course :is(th, td) + :is(th, td) {
+  padding-left: 6px;
+}
+.right .course td:last-child {
+  white-space: normal;
+}
+.right .course td:last-child :is(b, span) {
+  white-space: nowrap;
+  display: inline-block;
+}
 /* what has happened so far, newest first */
-.told :is(ol, ul), ol.told { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 6px; } .told li:not(.fine) { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: baseline; } .told b { font-weight: 600; color: var(--soft); } .told li > span { line-height: 1.25; display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 6px; align-items: baseline; } .told small { grid-column: 2; font-size: var(--t1); color: var(--soft); } .told .mark { margin: 0; }
-.mine ol.told { gap: 8px; } .mine .told li:not(.fine) { grid-template-columns: 38px minmax(0, 1fr); } .mine .versus { width: 100%; } .mine .versus :is(th, td) { padding: 8px 0; } .mine .told + h3 { margin-top: 24px; }
-/* the bodycam: who wears it, above what he sees; a check opens under the bar, or, with the side panels away, at the right edge, out of his sight */ .wearing[data-mode="3d"] .check { margin-top: 84px; } @media (min-width: 901px) { .wearing.bare[data-mode="3d"] .check { grid-column: left-start / right-end; justify-self: end; margin-top: 0; } }
-.note strong { color: var(--ink); font-weight: 600; } .note a { color: inherit; text-underline-offset: 3px; } .seg button:disabled { color: #6d767e; cursor: not-allowed; }
+.told :is(ol, ul),
+ol.told {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.told li:not(.fine) {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+}
+.told b {
+  font-weight: 600;
+  color: var(--soft);
+}
+.told li > span {
+  line-height: 1.25;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: baseline;
+}
+.told small {
+  grid-column: 2;
+  font-size: var(--t1);
+  color: var(--soft);
+}
+.told .mark {
+  margin: 0;
+}
+.mine ol.told {
+  gap: 8px;
+}
+.mine .told li:not(.fine) {
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+.mine .versus {
+  width: 100%;
+}
+.mine .versus :is(th, td) {
+  padding: 8px 0;
+}
+.mine .told + h3 {
+  margin-top: 24px;
+}
+/* the bodycam: who wears it, above what he sees; a check opens under the bar, or, with the side panels away, at the right edge, out of his sight */
+.wearing[data-mode="3d"] .check {
+  margin-top: 84px;
+}
+@media (min-width: 901px) {
+  .wearing.bare[data-mode="3d"] .check {
+    grid-column: left-start / right-end;
+    justify-self: end;
+    margin-top: 0;
+  }
+}
+.note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.seg button:disabled {
+  color: #6d767e;
+  cursor: not-allowed;
+}
 
 @media (min-width: 901px) {
-  #hud { top: var(--bar); } .foot { display: none; }
+  #hud {
+    top: var(--bar);
+  }
+  .foot {
+    display: none;
+  }
 }
-/* a laptop screen: every row of the player, and whose photo it is, without scrolling */ @media (min-width: 901px) and (max-height: 860px) { .right .course :is(th, td) { padding-block: 2px; } }
-@media (max-width: 1240px) and (min-width: 901px) { .bar { grid-template-columns: auto 1fr auto; } .bar .score { justify-self: center; } }
+/* a laptop screen: every row of the player, and whose photo it is, without scrolling */
+@media (min-width: 901px) and (max-height: 860px) {
+  .right .course :is(th, td) {
+    padding-block: 2px;
+  }
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+  }
+  .bar .score {
+    justify-self: center;
+  }
+}
 @media (max-width: 900px) {
-  :root { --bar: 52px; }
-  /* a control reached by keyboard stops clear of the score on top and the pages at the foot */ html { scroll-padding: 160px 0 calc(var(--tabs) + 8px); }
+  :root {
+    --bar: 52px;
+  }
+  /* a control reached by keyboard stops clear of the score on top and the pages at the foot */
+  html {
+    scroll-padding: 160px 0 calc(var(--tabs) + 8px);
+  }
   /* the pitch scrolls away with the page, so nothing shines through between the panels */
-  #stage, #flat, #veil, #tag { position: absolute; top: var(--bar); } .setting { top: calc(var(--bar) + 31svh); }
+  #stage,
+  #flat,
+  #veil,
+  #tag {
+    position: absolute;
+    top: var(--bar);
+  }
+  .setting {
+    top: calc(var(--bar) + 31svh);
+  }
   /* the first row is the pitch: score on top, a check under it, the call at the foot; nothing below moves when one appears */
-  #hud { display: grid; grid-template: minmax(calc(62svh - 8px), auto) auto auto auto / minmax(0, 1fr); } #hud > :is(.bar, .goal, .check, .worn) { grid-area: 1 / 1; margin-top: 0; } #hud > .bar { align-self: start; } #hud > .goal { align-self: end; }
-  #hud > .check { align-self: start; justify-self: end; width: 184px; margin-top: calc(var(--over, 90px) + 8px); } .check header { padding: 6px 8px; } .check header b { display: none; } .check p { padding: 6px 12px 8px 8px; font-size: 14px; }
-  #hud > .worn { align-self: start; justify-self: stretch; margin-top: calc(var(--over, 90px) + 8px); } .worn { grid-template-columns: minmax(0, 1fr) auto; } /* the name needs the width; the label stays for screen readers */ .worn label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .wearing[data-mode="3d"] #hud > .check { margin-top: calc(var(--over, 90px) + 118px); }
-  #hud > .time { grid-area: 2 / 1; } #hud > .left { grid-area: 3 / 1; } #hud > .right { grid-area: 4 / 1; }
-  /* while the page scrolls the score goes under the top bar and the views stay whole below it */ .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; top: calc(var(--bar) - 46px); } .bar .score { grid-column: 1 / -1; order: 1; } .bar .modes { order: 2; }
-  .way { order: 3; display: flex; gap: 8px; align-items: stretch; } .way .where { display: none; } .way :is(a, button) { min-height: 44px; } .way:has(a) { grid-column: 1 / -1; padding: 6px 12px; } .way a { flex: 1; }
-  .time .tools :is(.views, .layers) { grid-column: 1 / -1; }
-  .note .made { display: none; } .made a { min-height: 44px; }
-  /* without movement the pitch is one part of the page among the others */ #hud.early { grid-template-rows: repeat(5, auto); } #hud.early > .bar { grid-area: 1 / 1; } #hud.early > .mid { grid-area: 2 / 1; grid-template-rows: auto auto; } .early #plain { height: auto; aspect-ratio: 111.4 / 74.4; } #hud.early > .time { grid-area: 3 / 1; } #hud.early > .left { grid-area: 4 / 1; } #hud.early > .right { grid-area: 5 / 1; }
+  #hud {
+    display: grid;
+    grid-template: minmax(calc(62svh - 8px), auto) auto auto auto / minmax(0, 1fr);
+  }
+  #hud > :is(.bar, .goal, .check, .worn) {
+    grid-area: 1 / 1;
+    margin-top: 0;
+  }
+  #hud > .bar {
+    align-self: start;
+  }
+  #hud > .goal {
+    align-self: end;
+  }
+  #hud > .check {
+    align-self: start;
+    justify-self: end;
+    width: 184px;
+    margin-top: calc(var(--over, 90px) + 8px);
+  }
+  .check header {
+    padding: 6px 8px;
+  }
+  .check header b {
+    display: none;
+  }
+  .check p {
+    padding: 6px 12px 8px 8px;
+    font-size: 14px;
+  }
+  #hud > .worn {
+    align-self: start;
+    justify-self: stretch;
+    margin-top: calc(var(--over, 90px) + 8px);
+  }
+  .worn {
+    grid-template-columns: minmax(0, 1fr) auto;
+  } /* the name needs the width; the label stays for screen readers */
+  .worn label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .wearing[data-mode="3d"] #hud > .check {
+    margin-top: calc(var(--over, 90px) + 118px);
+  }
+  #hud > .time {
+    grid-area: 2 / 1;
+  }
+  #hud > .left {
+    grid-area: 3 / 1;
+  }
+  #hud > .right {
+    grid-area: 4 / 1;
+  }
+  /* while the page scrolls the score goes under the top bar and the views stay whole below it */
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    top: calc(var(--bar) - 46px);
+  }
+  .bar .score {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .bar .modes {
+    order: 2;
+  }
+  .way {
+    order: 3;
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .way .where {
+    display: none;
+  }
+  .way :is(a, button) {
+    min-height: 44px;
+  }
+  .way:has(a) {
+    grid-column: 1 / -1;
+    padding: 6px 12px;
+  }
+  .way a {
+    flex: 1;
+  }
+  .time .tools :is(.views, .layers) {
+    grid-column: 1 / -1;
+  }
+  .note .made {
+    display: none;
+  }
+  .made a {
+    min-height: 44px;
+  }
+  /* without movement the pitch is one part of the page among the others */
+  #hud.early {
+    grid-template-rows: repeat(5, auto);
+  }
+  #hud.early > .bar {
+    grid-area: 1 / 1;
+  }
+  #hud.early > .mid {
+    grid-area: 2 / 1;
+    grid-template-rows: auto auto;
+  }
+  .early #plain {
+    height: auto;
+    aspect-ratio: 111.4 / 74.4;
+  }
+  #hud.early > .time {
+    grid-area: 3 / 1;
+  }
+  #hud.early > .left {
+    grid-area: 4 / 1;
+  }
+  #hud.early > .right {
+    grid-area: 5 / 1;
+  }
   /* the analysis has no pitch above it */
-  [data-mode="analysis"] #hud { grid-template-rows: auto auto; } [data-mode="analysis"] #hud > .check { display: none; } #hud > #analysis { min-width: 0; }
+  [data-mode="analysis"] #hud {
+    grid-template-rows: auto auto;
+  }
+  [data-mode="analysis"] #hud > .check {
+    display: none;
+  }
+  #hud > #analysis {
+    min-width: 0;
+  }
 }
 @media (max-width: 560px) {
   /* the player tables: the name stays while the numbers move under it, and leaves room for them */
-  .people { min-width: 880px; } .people :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--ground); width: 164px; min-width: 164px; max-width: 164px; padding-right: 8px; white-space: normal; }
-  .people .man { display: grid; grid-template-columns: 32px 8px minmax(0, 1fr); column-gap: 8px; align-items: center; line-height: 1.2; } .people .man > :first-child { grid-row: 1 / 3; } .people .man > b { align-self: end; } .people .man > .mark { align-self: start; margin-top: 4px; } .people .man > :last-child { grid-column: 2 / 4; align-self: start; font-size: var(--t1); }
+  .people {
+    min-width: 880px;
+  }
+  .people :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--ground);
+    width: 164px;
+    min-width: 164px;
+    max-width: 164px;
+    padding-right: 8px;
+    white-space: normal;
+  }
+  .people .man {
+    display: grid;
+    grid-template-columns: 32px 8px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+    line-height: 1.2;
+  }
+  .people .man > :first-child {
+    grid-row: 1 / 3;
+  }
+  .people .man > b {
+    align-self: end;
+  }
+  .people .man > .mark {
+    align-self: start;
+    margin-top: 4px;
+  }
+  .people .man > :last-child {
+    grid-column: 2 / 4;
+    align-self: start;
+    font-size: var(--t1);
+  }
 }
-@media (max-width: 900px) { .bar .modes button { flex: 1 0 auto; min-width: 44px; } .tools .pace { grid-template-columns: repeat(3, minmax(44px, 1fr)); } .tools .pace + .seg { display: flex; } .time .tools { grid-template-columns: minmax(136px, 1fr) minmax(0, auto); } .time .tools button { white-space: normal; line-height: 1.15; } .time .tools .pace + .seg button { flex: 1 1 auto; min-width: 44px; } .time .tools :is(.views, .layers) { display: flex; flex-wrap: wrap; } .time .tools :is(.views, .layers) button { flex: 1 1 22%; min-width: min-content; } }
-@media (max-width: 374px) { .time .tools { grid-template-columns: minmax(0, 1fr); } .time .tools :is(.views, .layers) button { flex-basis: 45%; } .right .course :is(th, td) { white-space: normal; } }
-@media (max-width: 480px) { .way .full { display: none; } .way .code { display: inline; } .way a { gap: 4px; } .club { padding: 0 8px; gap: 6px; font-size: 14px; } .club span { overflow: visible; white-space: normal; line-height: 1.1; min-width: 0; overflow-wrap: anywhere; } .club.long { font-size: 12px; } .club.a { text-align: right; } .minute { min-width: 44px; padding: 0 4px; font-size: 18px; } .minute small { font-size: 11px; } }
-@media (max-width: 374px) { /* the speed steps under the name */ .worn { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 359px) { .club .mark, .score .mark { display: none; } .club { padding: 0 4px; gap: 4px; font-size: 13px; } .club.long { font-size: 11px; } .way:has(a) { flex-wrap: wrap; } }
-.crowned { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; max-width: 420px; margin-bottom: 24px; padding-right: 12px; background: var(--raise); } .crowned img { width: 52px; height: 60px; object-fit: cover; object-position: 50% 12%; display: block; } .crowned .none { width: 52px; height: 60px; display: grid; place-items: center; font-weight: 700; color: var(--soft); background: var(--line); } .crowned p { margin: 0; padding: 8px 0 8px 12px; } .crowned :is(img, .none) + p { padding-left: 0; } .crowned small { display: block; color: var(--soft); } .crowned p b { font-size: var(--t3); display: flex; align-items: center; gap: 8px; } .crowned .rate { font-size: 18px; min-width: 42px; height: 30px; }
-/* what is said under the chances keeps its distance from the bar */ .left .split + .fine { margin-top: 8px; }
-.ended { display: none; } @media (max-width: 900px) { .bar .ended { order: 4; grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 6px 12px; border-top: 1px solid var(--line); } }
+@media (max-width: 900px) {
+  .bar .modes button {
+    flex: 1 0 auto;
+    min-width: 44px;
+  }
+  .tools .pace {
+    grid-template-columns: repeat(3, minmax(44px, 1fr));
+  }
+  .tools .pace + .seg {
+    display: flex;
+  }
+  .time .tools {
+    grid-template-columns: minmax(136px, 1fr) minmax(0, auto);
+  }
+  .time .tools button {
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .time .tools .pace + .seg button {
+    flex: 1 1 auto;
+    min-width: 44px;
+  }
+  .time .tools :is(.views, .layers) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .time .tools :is(.views, .layers) button {
+    flex: 1 1 22%;
+    min-width: min-content;
+  }
+}
+@media (max-width: 374px) {
+  .time .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .time .tools :is(.views, .layers) button {
+    flex-basis: 45%;
+  }
+  .right .course :is(th, td) {
+    white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  .way .full {
+    display: none;
+  }
+  .way .code {
+    display: inline;
+  }
+  .way a {
+    gap: 4px;
+  }
+  .club {
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .club span {
+    overflow: visible;
+    white-space: normal;
+    line-height: 1.1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .club.long {
+    font-size: 12px;
+  }
+  .club.a {
+    text-align: right;
+  }
+  .minute {
+    min-width: 44px;
+    padding: 0 4px;
+    font-size: 18px;
+  }
+  .minute small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 374px) {
+  /* the speed steps under the name */
+  .worn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 359px) {
+  .club .mark,
+  .score .mark {
+    display: none;
+  }
+  .club {
+    padding: 0 4px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .club.long {
+    font-size: 11px;
+  }
+  .way:has(a) {
+    flex-wrap: wrap;
+  }
+}
+.crowned {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  max-width: 420px;
+  margin-bottom: 24px;
+  padding-right: 12px;
+  background: var(--raise);
+}
+.crowned img {
+  width: 52px;
+  height: 60px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  display: block;
+}
+.crowned .none {
+  width: 52px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--soft);
+  background: var(--line);
+}
+.crowned p {
+  margin: 0;
+  padding: 8px 0 8px 12px;
+}
+.crowned :is(img, .none) + p {
+  padding-left: 0;
+}
+.crowned small {
+  display: block;
+  color: var(--soft);
+}
+.crowned p b {
+  font-size: var(--t3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crowned .rate {
+  font-size: 18px;
+  min-width: 42px;
+  height: 30px;
+}
+/* what is said under the chances keeps its distance from the bar */
+.left .split + .fine {
+  margin-top: 8px;
+}
+.ended {
+  display: none;
+}
+@media (max-width: 900px) {
+  .bar .ended {
+    order: 4;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 12px;
+    border-top: 1px solid var(--line);
+  }
+}

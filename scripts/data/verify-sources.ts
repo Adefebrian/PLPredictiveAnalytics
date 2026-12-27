@@ -74,10 +74,7 @@ for (const r of archive) {
 const fixtures = await readCsv(join(RAW, "nightly/matches.csv"));
 for (const r of fixtures)
   if (r.status === "played")
-    nightly.set(
-      key(LEAGUE[r.competition!]!, r.season!, r.home!, r.away!),
-      `${r.home_score}-${r.away_score}`,
-    );
+    nightly.set(key(LEAGUE[r.competition!]!, r.season!, r.home!, r.away!), `${r.home_score}-${r.away_score}`);
 
 const footballDatasets: Scores = new Map();
 for (const f of readdirSync(join(RAW, "football-datasets"))) {
@@ -132,14 +129,26 @@ const of2627 = seasons(openfootball, (s) => s === SEASON);
 
 compare("PL 2026/27 scores: nightly vs season-2627", nowPL, seasonFile);
 compare("PL 2026/27 scores: nightly vs odds-2627", nowPL, odds2627);
-compare("PL 2026/27 scores: nightly vs openfootball", nowPL, seasons(of2627, (_, l) => l === "PL"));
-compare("CH 2026/27 scores: nightly vs openfootball", nowCH, seasons(of2627, (_, l) => l === "CH"));
+compare(
+  "PL 2026/27 scores: nightly vs openfootball",
+  nowPL,
+  seasons(of2627, (_, l) => l === "PL"),
+);
+compare(
+  "CH 2026/27 scores: nightly vs openfootball",
+  nowCH,
+  seasons(of2627, (_, l) => l === "CH"),
+);
 
 const past = (m: Scores, league: string) => seasons(m, (s, l) => s < SEASON && l === league);
 compare("PL 2010-2025 scores: nightly vs football-datasets", past(nightly, "PL"), footballDatasets, 0.999);
 compare("PL 2010-2025 scores: nightly vs openfootball", past(nightly, "PL"), past(openfootball, "PL"), 0.999);
 compare("PL 2012-2025 scores: nightly vs transfermarkt", past(nightly, "PL"), transfermarkt, 0.999);
-compare("PL 2025/26 scores: nightly vs odds-2526", seasons(nightly, (s, l) => s === 2025 && l === "PL"), odds2526);
+compare(
+  "PL 2025/26 scores: nightly vs odds-2526",
+  seasons(nightly, (s, l) => s === 2025 && l === "PL"),
+  odds2526,
+);
 compare("CH 2018-2025 scores: nightly vs openfootball", past(nightly, "CH"), past(openfootball, "CH"), 0.995);
 
 /* ---------- league tables rebuilt from the matches ---------- */
@@ -150,7 +159,10 @@ const rebuilt: Scores = new Map();
   for (const [k, score] of now) {
     const [league, , home, away] = k.split("|") as [string, string, string, string];
     const [h, a] = score.split("-").map(Number) as [number, number];
-    for (const [name, gf, ga] of [[home, h, a], [away, a, h]] as const) {
+    for (const [name, gf, ga] of [
+      [home, h, a],
+      [away, a, h],
+    ] as const) {
       const id = `${league}|${name}`;
       const row = t.get(id) ?? { p: 0, gf: 0, ga: 0, pts: 0 };
       row.p++;
@@ -194,15 +206,12 @@ const add = (m: Map<string, number>, k: string, n: number) => m.set(k, (m.get(k)
 const asScores = (m: Map<string, number>): Scores =>
   new Map([...m].filter(([, n]) => n > 0).map(([k, n]) => [k, String(n)]));
 
-const goalRows = (await readCsv(join(RAW, "nightly/goals.csv"))).filter(
-  (r) => r.season === String(SEASON),
-);
+const goalRows = (await readCsv(join(RAW, "nightly/goals.csv"))).filter((r) => r.season === String(SEASON));
 const kinds = new Map<string, number>();
 for (const r of goalRows) add(kinds, r.goal_kind!, 1);
 const scorers = new Map<string, number>();
 for (const r of goalRows)
-  if (r.competition === "Premier League" && !/own/i.test(r.goal_kind!))
-    add(scorers, playerKey(r.scorer!, r.club!), 1);
+  if (r.competition === "Premier League" && !/own/i.test(r.goal_kind!)) add(scorers, playerKey(r.scorer!, r.club!), 1);
 
 const seasonGoals = new Map<string, number>();
 const seasonAssists = new Map<string, number>();
@@ -265,7 +274,7 @@ for (const r of await readCsv(join(RAW, "shots-1421/shots_dataset_cleaned.csv"))
   const final = `${Number(r.h_goals)}-${Number(r.a_goals)}`;
   shotScores.set(key("PL", r.season!, r.h_team!, r.a_team!), final);
   if (!rosterMatches.has(id)) continue;
-  const g = shotGoals.get(id) ?? [...(ownGoals.get(id) ?? [0, 0])] as [number, number];
+  const g = shotGoals.get(id) ?? ([...(ownGoals.get(id) ?? [0, 0])] as [number, number]);
   if (r.result === "1") g[r.h_a === "h" ? 0 : 1]++;
   shotGoals.set(id, g);
   shotFinal.set(id, final);
@@ -281,16 +290,33 @@ compare("PL shots 2014-2021: final scores vs nightly", shotScores, past(nightly,
 /* ---------- line-ups: club season articles vs match records ---------- */
 
 const articleSquads = Map.groupBy(await readCsv(join(RAW, "wikipedia-2627/squads.csv")), (r) => r.club!);
-const slugs = new Map(((await Bun.file(join(ROOT, "data/clubs.json")).json()) as { slug: string; name: string }[]).map((c) => [c.name, c.slug]));
-const gamesPlayed = new Map((await readCsv(join(RAW, "nightly/table.csv"))).map((r) => [slugs.get(club(r.club!))!, Number(r.played)]));
+const slugs = new Map(
+  ((await Bun.file(join(ROOT, "data/clubs.json")).json()) as { slug: string; name: string }[]).map((c) => [
+    c.name,
+    c.slug,
+  ]),
+);
+const gamesPlayed = new Map(
+  (await readCsv(join(RAW, "nightly/table.csv"))).map((r) => [slugs.get(club(r.club!))!, Number(r.played)]),
+);
 const elevens = new Map<string, string>();
 for (const [side, list] of articleSquads) {
   // One club publishes appearances without separating starts.
   if (list.every((r) => !r.starts)) continue;
   const starts = list.reduce((n, r) => n + Number(r.starts), 0);
-  elevens.set(side, Math.abs(starts - 11 * gamesPlayed.get(side)!) <= 11 ? "adds up" : `${starts} starts in ${gamesPlayed.get(side)} matches`);
+  elevens.set(
+    side,
+    Math.abs(starts - 11 * gamesPlayed.get(side)!) <= 11
+      ? "adds up"
+      : `${starts} starts in ${gamesPlayed.get(side)} matches`,
+  );
 }
-compare("2026/27 starts add up to eleven per match, within one match", elevens, new Map([...elevens.keys()].map((k) => [k, "adds up"])), 1);
+compare(
+  "2026/27 starts add up to eleven per match, within one match",
+  elevens,
+  new Map([...elevens.keys()].map((k) => [k, "adds up"])),
+  1,
+);
 
 const [fromArticle, fromMatches] = [new Map<string, string>(), new Map<string, string>()];
 for (const r of await readCsv(join(RAW, "nightly/squads.csv"))) {
@@ -300,13 +326,23 @@ for (const r of await readCsv(join(RAW, "nightly/squads.csv"))) {
   if (!hit) continue;
   const k = `${side}|${r.player}`;
   fromMatches.set(k, "agrees");
-  const gap = Math.abs(Number(hit.appearances) - Number(r.appearances)) + (hit.starts ? Math.abs(Number(hit.starts) - Number(r.starts)) : 0);
-  fromArticle.set(k, gap <= 2 ? "agrees" : `article ${hit.starts}/${hit.appearances}, matches ${r.starts}/${r.appearances}`);
+  const gap =
+    Math.abs(Number(hit.appearances) - Number(r.appearances)) +
+    (hit.starts ? Math.abs(Number(hit.starts) - Number(r.starts)) : 0);
+  fromArticle.set(
+    k,
+    gap <= 2 ? "agrees" : `article ${hit.starts}/${hit.appearances}, matches ${r.starts}/${r.appearances}`,
+  );
 }
 compare("PL 2026/27 starts and appearances per player: articles vs match records", fromArticle, fromMatches, 0.99);
 
 const [articleGoals, matchGoals] = [new Map<string, string>(), new Map<string, string>()];
-const scoredBy = Map.groupBy((await readCsv(join(RAW, "nightly/goals.csv"))).filter((r) => r.season === "2026" && r.competition === "Championship" && r.goal_kind !== "own goal"), (r) => `${slugs.get(club(r.club!))}|${r.scorer}`);
+const scoredBy = Map.groupBy(
+  (await readCsv(join(RAW, "nightly/goals.csv"))).filter(
+    (r) => r.season === "2026" && r.competition === "Championship" && r.goal_kind !== "own goal",
+  ),
+  (r) => `${slugs.get(club(r.club!))}|${r.scorer}`,
+);
 for (const [k, goals] of scoredBy) {
   const [side, player] = k.split("|") as [string, string];
   const hit = same(player, articleSquads.get(side) ?? [], (x) => x.player!);

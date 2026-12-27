@@ -1,6 +1,6 @@
 /**
  * Live mode: a second forecast that starts from the base and learns from every new match.
- * Design: docs/superpowers/specs/2026-12-26-live-mode-design.md. The base is never touched.
+ * Design: docs/design/live-mode.md. The base is never touched.
  *
  * Producer: the live job (not built yet). Consumer: prototype/ and, later, the web app.
  *
@@ -56,11 +56,15 @@ export type LiveProof = {
 export type Shift = { base: number; live: number; clear: boolean };
 
 /** The names of a club's chances are those of ClubForecast["events"]. */
-export type ClubEvent = "title" | "top4" | "top6" | "automatic_promotion" | "playoffs" | "playoff_winner" | "promotion" | "relegation";
+export type ClubEvent =
+  "title" | "top4" | "top6" | "automatic_promotion" | "playoffs" | "playoff_winner" | "promotion" | "relegation";
 
 export type LiveShifts = {
   /** By club slug. Every chance the club has in season.json is here too. */
-  clubs: Record<string, Partial<Record<ClubEvent, Shift>> & { /** Expected points at the end. */ points: { base: number; live: number } }>;
+  clubs: Record<
+    string,
+    Partial<Record<ClubEvent, Shift>> & { /** Expected points at the end. */ points: { base: number; live: number } }
+  >;
   /** By fixture id, for every match still to play. */
   fixtures: Record<string, { home: Shift; draw: Shift; away: Shift }>;
   /** By award id, then "club|name" of the candidate. */

@@ -2,7 +2,7 @@
 # 1. The goal model with the running shots-on-target total started again where the source changed what it counts (diagnosis of a fault, not a proposal).
 # 2. Match statistics as they would have been published for past Premier League matches, with what came.
 set -e
-E=${CARGO_TARGET_DIR:-/private/tmp/claude-501/s/512298988283/scratchpad/target}/release/engine
+E=${CARGO_TARGET_DIR:-audit/engine-copy/target}/release/engine
 export ENGINE_THREADS=3
 AUDIT_OFF=break nice $E audit dump release off-break 2>/dev/null
 O=$PWD/results/dumps/match-stats.csv

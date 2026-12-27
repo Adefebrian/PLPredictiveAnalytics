@@ -1,7 +1,7 @@
 # Premier League and Championship forecaster: design
 
-Status: direction draft, 2026-12-25. Two workstreams run in parallel against one
-data contract. The visual direction is still the owner's pick.
+Written 2026-12-25, before the first engine run. The engine and the site share one
+data contract.
 
 ## Intent
 
@@ -39,13 +39,12 @@ is this project's own, learned from what actions were worth in real matches.
 
 ## Contract
 
-`contracts/forecast.ts` is the only interface between the two workstreams, and
+`contracts/forecast.ts` is the only interface between the engine and the site, and
 `bun contracts/check.ts <folder>` must pass for any forecast. `data/forecast/v0`
 is a real baseline (Dixon-Coles, 20,000 seasons) so the interface never needs
 placeholder numbers. The engine writes `data/forecast/v1` in the same shape.
-Contract changes go through the lead.
 
-## Workstream A: forecasting engine (`engine/`, Rust)
+## Forecasting engine (`engine/`, Rust)
 
 Seven layers. Each closes a named weakness of public models.
 
@@ -63,7 +62,7 @@ A change is kept only when it lowers walk-forward log loss by more than noise
 (paired bootstrap interval excludes zero). Tuning stops when five consecutive
 candidates fail. If nothing beats the baseline, that is the finding.
 
-## Workstream B: experience prototype (`prototype/`)
+## Site (`prototype/`)
 
 Bun, Hono, TypeScript, Three.js on WebGPU with a WebGL 2 fallback, GSAP.
 
@@ -96,8 +95,3 @@ Names are never cut. Works at 320 px, with reduced motion, and without a GPU.
 | Rust engine | Go; all TypeScript; Python | Fast enough for repeated backtests and compiles to WebAssembly for in-browser "what if". Go adds a language without adding a capability. Python would need its own runtime in the product |
 | Layered ensemble with a learned gate | One large neural network | About 20,000 matches exist across both divisions, too few for one large network to beat structured models. Deep learning is used where data is plentiful: every recorded shot of six leagues over seven seasons, and 640,000 on-ball events |
 | Sampled matches drive the 3D view | Hand-made animation | The match people watch is a real draw from the forecast |
-
-## Left to the builders
-
-Libraries inside each stack, file layout inside each folder, hyper-parameters,
-shader technique, camera work.

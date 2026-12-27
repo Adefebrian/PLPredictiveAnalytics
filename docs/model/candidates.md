@@ -492,7 +492,7 @@ kernel* (arXiv 1609.01176). No published test of a line-up graph against a stron
 loss was found. No new library is needed, so the frozen `Cargo.lock` keeps its hash.
 
 **Results.** All have run except 7, whose own rule was not met. Of 1 to 9 only the two with named elevens passed (2 and 4);
-of the repairs, 100, 101 and 102. Nothing known before the team sheet beats v2. Numbers: `CHECKPOINT.md`.
+of the repairs, 100, 101 and 102. Nothing known before the team sheet beats v2.
 
 ## Match facts on top of v2 (`ideas`)
 

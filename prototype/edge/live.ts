@@ -8,7 +8,10 @@ export type Now = {
   base: string;
   /** The match code the stored movements were made with. */
   code: string;
-  generated_at: string; learned_at: string | null; learned_from: number; matches_left: number;
+  generated_at: string;
+  learned_at: string | null;
+  learned_from: number;
+  matches_left: number;
 };
 /** live/<stamp>.json: offset and length of every answer in live/<stamp>.pack. */
 export type Places = Record<string, [offset: number, length: number]>;

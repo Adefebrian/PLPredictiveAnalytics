@@ -31,14 +31,12 @@ const kaggle = (ref: string): Entry[] => [
   { url: `https://www.kaggle.com/api/v1/datasets/download/${ref}`, file: "archive.zip" },
 ];
 
-const seasonsFrom = (first: number, last: number) =>
-  Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const seasonsFrom = (first: number, last: number) => Array.from({ length: last - first + 1 }, (_, i) => first + i);
 const two = (y: number) => String(y % 100).padStart(2, "0");
 
 const STATSBOMB = "https://raw.githubusercontent.com/statsbomb/open-data/master/data";
 const OPENFOOTBALL = "https://raw.githubusercontent.com/openfootball/football.json/master";
-const FOOTBALL_DATASETS =
-  "https://raw.githubusercontent.com/datasets/football-datasets/main/datasets/premier-league";
+const FOOTBALL_DATASETS = "https://raw.githubusercontent.com/datasets/football-datasets/main/datasets/premier-league";
 
 const SOURCES: Source[] = [
   {
@@ -62,8 +60,7 @@ const SOURCES: Source[] = [
   },
   {
     id: "understat-rosters",
-    origin:
-      "https://www.kaggle.com/datasets/yarknyorulmaz/understat-match-roster-metrics-dataset-epl-15-24",
+    origin: "https://www.kaggle.com/datasets/yarknyorulmaz/understat-match-roster-metrics-dataset-epl-15-24",
     licence: "ODbL 1.0 (contents: original authors)",
     files: () => kaggle("yarknyorulmaz/understat-match-roster-metrics-dataset-epl-15-24"),
   },
@@ -87,8 +84,7 @@ const SOURCES: Source[] = [
   },
   {
     id: "touchline",
-    origin:
-      "https://www.kaggle.com/datasets/touchlinewire/premier-league-2026-27-referees-and-player-props",
+    origin: "https://www.kaggle.com/datasets/touchlinewire/premier-league-2026-27-referees-and-player-props",
     licence: "CC BY 4.0",
     files: () => kaggle("touchlinewire/premier-league-2026-27-referees-and-player-props"),
     // Player totals here follow Fantasy assist rules (e.g. Wirtz 8 instead of 6),
@@ -271,9 +267,7 @@ const args = process.argv.slice(2);
 const force = args.includes("--force");
 const only = args.filter((a) => !a.startsWith("--"));
 const manifestPath = join(RAW, "manifest.json");
-const manifest: Record<string, Awaited<ReturnType<typeof fetchSource>>> = (await Bun.file(
-  manifestPath,
-).exists())
+const manifest: Record<string, Awaited<ReturnType<typeof fetchSource>>> = (await Bun.file(manifestPath).exists())
   ? await Bun.file(manifestPath).json()
   : {};
 

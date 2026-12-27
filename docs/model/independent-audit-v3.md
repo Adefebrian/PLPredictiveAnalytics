@@ -13,7 +13,7 @@ But the statement that the data ends on 20 December is false: one file already h
 **1. The data does not end on 20 December.** `data/raw/fbref-2627` (saved 23 December) covers 320 match sides in the Premier League; the results on file give 318. The extra match belongs to Chelsea and Aston Villa, the pair of 21 December.
 I found it because the goalkeepers of both clubs have one clean sheet more in `awards.json` (5 and 4) than their clubs have on file (4 and 3). I then counted starts only, and did not read the score.
 - *Who reads it:* `roster.rs:270` (assists, shots, tackles, fouls), `offside.rs:260`, `awards.rs:259` (clean sheets). The goal model does not.
-- *Harm:* that match is forecast as unplayed and drawn again, so its clean sheets, and any assists, can count twice for the men of these two clubs. `data_through`, `CHECKPOINT.md` ("Data on disk ends on 20 December 2026") and the note on that match in `coverage.md` are wrong.
+- *Harm:* that match is forecast as unplayed and drawn again, so its clean sheets, and any assists, can count twice for the men of these two clubs. `data_through`, the working notes ("Data on disk ends on 20 December 2026") and the note on that match in `coverage.md` are wrong.
 - *No harm to the ledger test:* the match is marked as not counting, and the file was saved before the first match that counts.
 - *Repair:* take the match out of the totals, or say plainly that they run to 21 December.
 
@@ -90,7 +90,7 @@ Season and match chances now agree: the largest gap in points is 0.02, it was 0.
 **As a test, not yet.**
 1. It cannot decide about the challengers (finding 2).
 2. **Nobody outside can confirm the time.** The files are not in git and the hash is not published anywhere with a date. This can still be repaired today: put `b453d3461d2f77b67d641626d84149ef897e935f8f18b3eaf43fc135d667e0f5` in a public, dated place **before 19:30 WIB**.
-3. **The judge is not frozen.** `ledger.rs` holds the test and may be changed, as `CHECKPOINT.md` says. The rule in words is safe, its code is not.
+3. **The judge is not frozen.** `ledger.rs` holds the test and may be changed, as the working notes say. The rule in words is safe, its code is not.
 4. **A look can be taken twice.** "After 200 matches" means the first 200 that have a result on the day the command is run (`ledger.rs`, `test`). A postponed match that is played later changes that set, so running again is a new look. The last look needs all 508 results, so one abandoned match means it never comes. Store the list of matches the first time.
 5. **The main questions have no rule.** Nothing says when version 3 counts as better than version 2 or v0, and v0's chances are not in the ledger. Version 3 against 2 cannot be settled this way at all: if v3 is right, proof would need some 176,000 Premier League matches.
 6. **What version 3 really improved is not in the ledger:** line-ups, start chances, counts, cards. The hashes below make them testable, if they too get a public date.
@@ -116,7 +116,7 @@ ec92884397a7380681abf884b0a7877af55c5d4eb2cf04db5f701f011a624e09  data/forecast/
 
 # How to run it again
 
-From the project folder with `python3 -I`, about two seconds. It gives findings 1, 2 (one measure at the last look), 3, 5 and 7 and the headed shares. The other scripts were not stored in the project, because only this report was to be written; they are in `/private/tmp/claude-501/s/512298988283/scratchpad/`, which is temporary, and can be copied to `audit/` on request.
+From the project folder with `python3 -I`, about two seconds. It gives findings 1, 2 (one measure at the last look), 3, 5 and 7 and the headed shares. The other scripts are in `audit/v3/`.
 
 ```python
 import csv, json, math, collections

@@ -1,5 +1,0 @@
-// The plugin's own audit, with its findings grouped so they can be read: uiaudit.ts url [profile] [budget]
-const { runAudit } = await import("/Users/brianeedsleep/.claude/plugins/cache/jal-aidev-marketplace/jal-aidev/1.2.0/mcp/jal-design/audit.ts");
-const [url, profile = "immersive", budget = "55"] = process.argv.slice(2), r: any = await runAudit(url!, { mode: "quick", profile, timeoutMs: Number(budget) * 1000 } as any);
-const group = (l: any[]) => { const m = new Map<string, { n: number; w: Set<number>; d: string }>(); for (const v of l) { const k = `${v.rule} | ${v.selector}`, o = m.get(k) ?? { n: 0, w: new Set(), d: v.detail }; o.n++; o.w.add(v.width); m.set(k, o); } return [...m].map(([k, o]) => `${k} | ${[...o.w].join(",")} | ${o.d.slice(0, 150)}`); };
-console.log(r.status, "violations", r.violations.length, "score", r.score, r.reason ?? "", "\nran", (r.ran ?? []).join("; ")); console.log(group(r.violations).slice(0, 60).join("\n")); console.log("WARN\n" + group(r.warnings ?? []).slice(0, 12).join("\n")); process.exit(0);

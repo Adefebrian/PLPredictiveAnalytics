@@ -95,7 +95,8 @@ export type PlayerChance = {
 export type Range = Quantiles & { mean: number };
 
 /** The moment a shot comes from. The free kick here is one struck straight at goal. */
-export type Origin = "open play" | "corner" | "free kick cross" | "direct free kick" | "penalty" | "throw-in" | "counter attack";
+export type Origin =
+  "open play" | "corner" | "free kick cross" | "direct free kick" | "penalty" | "throw-in" | "counter attack";
 /** What strikes the ball. */
 export type Contact = "right foot" | "left foot" | "header" | "other";
 /** How it is struck. "overhead kick" is the bicycle kick. */
@@ -232,7 +233,14 @@ export type MatchEvent = {
   goal_struck_off?: boolean;
   /** VAR only: what was looked at and what came of it. The final decision is already in the other events and in the score. */
   check?: "goal" | "penalty" | "red card";
-  decision?: "stands" | "goal struck off" | "goal given" | "penalty given" | "penalty taken back" | "red card given" | "red card taken back";
+  decision?:
+    | "stands"
+    | "goal struck off"
+    | "goal given"
+    | "penalty given"
+    | "penalty taken back"
+    | "red card given"
+    | "red card taken back";
   reason?: "offside" | "handball" | "foul" | "ball out of play";
   /** Player fouled, for cards and free kicks. */
   victim?: string;
@@ -260,13 +268,21 @@ export type MatchTimeline = {
 export type Sub = { t: number; off: string; on: string; reason: "tactical" | "injury" };
 /** One man's time on the pitch: `on` is 0 for a starter, `off` is 90 unless he was replaced or sent off. */
 export type Spell = {
-  player: string; position: string; on: number; off: number;
+  player: string;
+  position: string;
+  on: number;
+  off: number;
   /** His rating in this drawn match, 1 to 10, from what he does in it plus a drawn part no count can see. */
   rating?: number;
   /** What the rating was built from, besides the goals, assists, shots and saves in `events`. Both sides' lists
    * agree: fouls by one side are the times the other side was fouled. In the Championship tackles, interceptions
    * and crosses come from the average of his position, because nobody records them per man there. */
-  fouls?: number; fouled?: number; tackles_won?: number; interceptions?: number; crosses?: number; saves?: number;
+  fouls?: number;
+  fouled?: number;
+  tackles_won?: number;
+  interceptions?: number;
+  crosses?: number;
+  saves?: number;
 };
 
 export type Squad = {
@@ -358,7 +374,17 @@ export type ReportPlayer = {
    * Chance of scoring at least once in this way. Every way is present for every
    * player who can score at all, however small; none is ever zero.
    */
-  scores_by?: { open_play: number; corner: number; free_kick_cross: number; direct_free_kick: number; penalty: number; header: number; overhead_kick: number; volley: number; outside_box: number };
+  scores_by?: {
+    open_play: number;
+    corner: number;
+    free_kick_cross: number;
+    direct_free_kick: number;
+    penalty: number;
+    header: number;
+    overhead_kick: number;
+    volley: number;
+    outside_box: number;
+  };
   /** Share of his side's corners, direct free kicks and penalties he takes while on the pitch. */
   takes?: { corners: number; direct_free_kicks: number; penalties: number };
   /** Chance of an assist from a corner or a free kick. */
@@ -430,9 +456,15 @@ export type Journey = {
   top_assists: { player: string; club: string; competition: Competition; assists: number }[];
 };
 export type JourneyClub = {
-  position: number; points: number; goals_for: number; goals_against: number;
+  position: number;
+  points: number;
+  goals_for: number;
+  goals_against: number;
   /** Chances from this day on. Zero only when arithmetic rules the event out. */
-  title: number; relegation: number; top4?: number; promotion?: number;
+  title: number;
+  relegation: number;
+  top4?: number;
+  promotion?: number;
   /** Expected final points from this day on. */
   points_mean: number;
 };
@@ -443,7 +475,13 @@ export type JourneyClub = {
  * forecast from how past votes followed the numbers, so `kind` is always shown.
  */
 export type Award = {
-  id: "golden-boot" | "playmaker" | "golden-glove" | "player-of-the-season" | "young-player-of-the-season" | "manager-of-the-season";
+  id:
+    | "golden-boot"
+    | "playmaker"
+    | "golden-glove"
+    | "player-of-the-season"
+    | "young-player-of-the-season"
+    | "manager-of-the-season";
   competition: "premier-league";
   kind: "counted" | "voted";
   /** What decides it, in plain words. */
@@ -468,7 +506,17 @@ export type Award = {
 
 /** Zones in metres, attacking toward x = 105. Together they cover the last 45 metres; every zone is listed, however rare. */
 export type DeadBalls = {
-  free_kicks: { x0: number; x1: number; y0: number; y1: number; /** Expected in this match. */ expected: number; /** Of one given here: struck at goal, swung in, played short. Sums to 1. */ direct: number; cross: number; short: number; /** Of one struck at goal from here: scored. */ goal: number }[];
+  free_kicks: {
+    x0: number;
+    x1: number;
+    y0: number;
+    y1: number;
+    /** Expected in this match. */ expected: number;
+    /** Of one given here: struck at goal, swung in, played short. Sums to 1. */ direct: number;
+    cross: number;
+    short: number;
+    /** Of one struck at goal from here: scored. */ goal: number;
+  }[];
   /** Metres from the goal of a free kick struck at goal. */
   distance: Quantiles;
   /** Everyone who might take it, likeliest first; for each kind the chances sum to 1. */
@@ -511,11 +559,22 @@ export type Availability = {
    * confirmed move, the day is drawn evenly from the window.
    */
   leaving?: {
-    kind: string; status: "confirmed" | "agreed" | "reported" | "estimated";
-    to?: string; to_club?: string; last_day?: string; chance: number; source?: string;
+    kind: string;
+    status: "confirmed" | "agreed" | "reported" | "estimated";
+    to?: string;
+    to_club?: string;
+    last_day?: string;
+    chance: number;
+    source?: string;
   };
   /** Coming back to this club in January, and not able to play for it before first_day. */
-  arriving?: { kind: string; status: "confirmed" | "agreed" | "reported"; first_day?: string; chance: number; source: string };
+  arriving?: {
+    kind: string;
+    status: "confirmed" | "agreed" | "reported";
+    first_day?: string;
+    chance: number;
+    source: string;
+  };
   /** Away with his country. Empty in 2026/27: no tournament falls inside the season. */
   called_up?: { tournament: string; country: string; from: string; back: string; source: string };
 };
